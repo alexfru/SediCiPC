@@ -1,0 +1,72 @@
+tst_palette.c:30     0000  A000    li16(r0, START_SP),
+tst_palette.c:30     0002  A101  
+tst_palette.c:31     0004  9800    addi(sp, r0, 0),
+tst_palette.c:32     0006  A500    li(r1, 0x80),
+tst_palette.c:33     0008  A008    li(r0, 4),
+tst_palette.c:34     000A  E41E    msr(r0, r1),
+tst_palette.c:36     000C  D818    jal_label(msg_end)
+tst_palette.c:37     000E  6854    const8x8('T','h','i','s',' ','w','i','l'),
+tst_palette.c:37     0010  7369  
+tst_palette.c:37     0012  7720  
+tst_palette.c:37     0014  6C69  
+tst_palette.c:38     0016  206C    const8x8('l',' ','i','n','v','e','r','t'),
+tst_palette.c:38     0018  6E69  
+tst_palette.c:38     001A  6576  
+tst_palette.c:38     001C  7472  
+tst_palette.c:39     001E  6520    const8x8(' ','e','a','c','h',' ','R',','),
+tst_palette.c:39     0020  6361  
+tst_palette.c:39     0022  2068  
+tst_palette.c:39     0024  2C52  
+tst_palette.c:40     0026  4720    const8x8(' ','G',',',' ','a','n','d',' '),
+tst_palette.c:40     0028  202C  
+tst_palette.c:40     002A  6E61  
+tst_palette.c:40     002C  2064  
+tst_palette.c:41     002E  2042    const8x8('B',' ','i','n',' ','p','a','l'),
+tst_palette.c:41     0030  6E69  
+tst_palette.c:41     0032  7020  
+tst_palette.c:41     0034  6C61  
+tst_palette.c:42     0036  7465    const8x8('e','t','t','e','.','\r','\n','\0'),
+tst_palette.c:42     0038  6574  
+tst_palette.c:42     003A  0D2E  
+tst_palette.c:42     003C  000A  
+tst_palette.c:44     003E  E29D    mov(r0, r5),
+tst_palette.c:45     0040  D817    jal_label(uart_print_pstr)
+tst_palette.c:48     0042  A020    li16(r0, VGA_BASE_ADDR + VGA_REG_PALETTE0),
+tst_palette.c:48     0044  A01D  
+tst_palette.c:49     0046  A420    li(r1, 16),
+tst_palette.c:51     0048  E81F      mrs(r2, r0),
+tst_palette.c:52     004A  EB8F      cpl(r2),
+tst_palette.c:53     004C  E81E      msr(r0, r2),
+tst_palette.c:54     004E  8001      addi(r0, r0, 1),
+tst_palette.c:55     0050  84FF      addi(r1, r1, -1),
+tst_palette.c:56     0052  FE89      jnz_label(pal_loop)
+tst_palette.c:59     0054  3F80    j_abs(0),
+tst_palette.c:59     0056  0000  
+inc/uart_print_char.h:11     0058  E7E7    push(r1),
+inc/uart_print_char.h:12     005A  E3E7    push(r0),
+inc/uart_print_char.h:14     005C  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_print_char.h:14     005E  A415  
+inc/uart_print_char.h:17     0060  E09F      mrs(r0, r1), // read UART status
+inc/uart_print_char.h:18     0062  1802      andi(r0, 2), // check tx_ready
+inc/uart_print_char.h:19     0064  FF41      jz_label(uart_print_char_wait_tx_ready) // loop until can transmit data
+inc/uart_print_char.h:21     0066  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_print_char.h:23     0068  E3E3    pop(r0),
+inc/uart_print_char.h:24     006A  E09E    msr(r1, r0), // output char to UART
+inc/uart_print_char.h:26     006C  E7E3    pop(r1),
+inc/uart_print_char.h:27     006E  9E80    addi(pc, r5, 0),
+inc/uart_print_pstr.h:11     0070  9B7A    addi(sp, sp, -6),
+inc/uart_print_pstr.h:12     0072  7704    sw(r5, sp, 4),
+inc/uart_print_pstr.h:13     0074  6702    sw(r1, sp, 2),
+inc/uart_print_pstr.h:14     0076  6300    sw(r0, sp, 0),
+inc/uart_print_pstr.h:16     0078  E41D    mov(r1, r0),
+inc/uart_print_pstr.h:19     007A  E0E0      lbp(r0, r1),
+inc/uart_print_pstr.h:20     007C  E017      or(r0, r0),
+inc/uart_print_pstr.h:21     007E  E101      jz_label(uart_print_pstr_1)
+inc/uart_print_pstr.h:22     0080  8481      addi(r1, r1, 1),
+inc/uart_print_pstr.h:24     0082  D400      jal15_label(uart_print_char)
+inc/uart_print_pstr.h:24     0084  9ED5  
+inc/uart_print_pstr.h:25     0086  BFE5      j_label(uart_print_pstr_0)
+inc/uart_print_pstr.h:28     0088  2300    lw(r0, sp, 0),
+inc/uart_print_pstr.h:29     008A  2702    lw(r1, sp, 2),
+inc/uart_print_pstr.h:30     008C  3704    lw(r5, sp, 4),
+inc/uart_print_pstr.h:31     008E  BB86    last(6),

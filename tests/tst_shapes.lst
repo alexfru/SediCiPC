@@ -1,0 +1,965 @@
+tst_shapes.c:55     0000  A0E0    li16(r0, START_SP),
+tst_shapes.c:55     0002  A36F  
+tst_shapes.c:56     0004  9800    addi(sp, r0, 0),
+tst_shapes.c:58     0006  A006    li(r0, 3),
+tst_shapes.c:59     0008  E41F    mrs(r1, r0),
+tst_shapes.c:60     000A  84FE    expect_r16(r1, 0x82),
+tst_shapes.c:60     000C  A7FF  
+tst_shapes.c:60     000E  FFC9  
+tst_shapes.c:60     0010  A404  
+tst_shapes.c:60     0012  A403  
+tst_shapes.c:62     0014  A008    li(r0, 4),
+tst_shapes.c:63     0016  A400    li(r1, 0x00),
+tst_shapes.c:64     0018  E41E    msr(r0, r1),
+tst_shapes.c:66     001A  A00A    li(r0, 5),
+tst_shapes.c:67     001C  A500    li(r1, 0x80),
+tst_shapes.c:68     001E  E41E    msr(r0, r1),
+tst_shapes.c:69     0020  A00C    li(r0, 6),
+tst_shapes.c:70     0022  A502    li(r1, 0x81),
+tst_shapes.c:71     0024  E41E    msr(r0, r1),
+tst_shapes.c:72     0026  A00E    li(r0, 7),
+tst_shapes.c:73     0028  A504    li(r1, 0x82),
+tst_shapes.c:74     002A  E41E    msr(r0, r1),
+tst_shapes.c:76     002C  D814    jal_label(msg_help_end)
+tst_shapes.c:77     002E  6544    const8x8('D','e','m','o',' ','o','f',' '),
+tst_shapes.c:77     0030  6F6D  
+tst_shapes.c:77     0032  6F20  
+tst_shapes.c:77     0034  2066  
+tst_shapes.c:78     0036  7267    const8x8('g','r','a','p','h','i','c','s'),
+tst_shapes.c:78     0038  7061  
+tst_shapes.c:78     003A  6968  
+tst_shapes.c:78     003C  7363  
+tst_shapes.c:79     003E  6D20    const8x8(' ','m','o','d','e','.',' ','U'),
+tst_shapes.c:79     0040  646F  
+tst_shapes.c:79     0042  2E65  
+tst_shapes.c:79     0044  5520  
+tst_shapes.c:80     0046  6573    const8x8('s','e',' ','q',' ','t','o',' '),
+tst_shapes.c:80     0048  7120  
+tst_shapes.c:80     004A  7420  
+tst_shapes.c:80     004C  206F  
+tst_shapes.c:81     004E  7571    const8x8('q','u','i','t','.','\r','\n','\0'),
+tst_shapes.c:81     0050  7469  
+tst_shapes.c:81     0052  0D2E  
+tst_shapes.c:81     0054  000A  
+tst_shapes.c:83     0056  E29D    mov(r0, r5),
+tst_shapes.c:84     0058  D8E2    jal_label(uart_print_pstr)
+tst_shapes.c:96     005A  A00C    li(r0, VGA_MODE_320X240X4BPP),
+tst_shapes.c:98     005C  A400    li(r1, 0), // clear with black
+tst_shapes.c:99     005E  A800    li16(r2, VIDEO_BASE),
+tst_shapes.c:99     0060  A901  
+tst_shapes.c:100    0062  ACE0    li16(r3, GFX_MODE_PARAMS),
+tst_shapes.c:100    0064  AF6F  
+tst_shapes.c:101    0066  D8EB    jal_label(set_video_mode)
+tst_shapes.c:103    0068  7F81    pushi(1), // PRNG seed
+tst_shapes.c:106    006A  8300    addi(r0, sp, 0),
+tst_shapes.c:107    006C  D81A    jal_label(rand_pixel)
+tst_shapes.c:108    006E  D819    jal_label(rand_pixel)
+tst_shapes.c:109    0070  D818    jal_label(rand_pixel)
+tst_shapes.c:110    0072  D817    jal_label(rand_pixel)
+tst_shapes.c:111    0074  D816    jal_label(rand_pixel)
+tst_shapes.c:112    0076  D815    jal_label(rand_pixel)
+tst_shapes.c:113    0078  D814    jal_label(rand_pixel)
+tst_shapes.c:114    007A  D813    jal_label(rand_pixel)
+tst_shapes.c:115    007C  D82D    jal_label(rand_line)
+tst_shapes.c:116    007E  D82C    jal_label(rand_line)
+tst_shapes.c:117    0080  D82B    jal_label(rand_line)
+tst_shapes.c:118    0082  D82A    jal_label(rand_line)
+tst_shapes.c:119    0084  D878    jal_label(rand_hollow_box)
+tst_shapes.c:120    0086  D877    jal_label(rand_hollow_box)
+tst_shapes.c:121    0088  D850    jal_label(rand_solid_box)
+tst_shapes.c:125    008A  A002    li(r0, 1),
+tst_shapes.c:126    008C  D8AB    jal_label(uart_get_char)
+tst_shapes.c:127    008E  B4E2    cmpi9(r0, 'q'),
+tst_shapes.c:127    0090  E29C  
+tst_shapes.c:128    0092  FAC9    jne_label(main_loop)
+tst_shapes.c:130    0094  9B02    addi(sp, sp, 2), // remove PRNG seeds
+tst_shapes.c:132    0096  A000    li(r0, VGA_MODE_TEXT80X30),
+tst_shapes.c:133    0098  A400    li16(r1, 0x0F00), // fill/clear with white space on black
+tst_shapes.c:133    009A  A43D  
+tst_shapes.c:134    009C  D8D0    jal_label(set_video_mode)
+tst_shapes.c:137    009E  3F80    j_abs(0),
+tst_shapes.c:137    00A0  0000  
+tst_shapes.c:143    00A2  9B78    addi(sp, sp, -8),
+tst_shapes.c:144    00A4  7706    sw(r5, sp, 6),
+tst_shapes.c:145    00A6  6B04    sw(r2, sp, 4),
+tst_shapes.c:146    00A8  6702    sw(r1, sp, 2),
+tst_shapes.c:147    00AA  6300    sw(r0, sp, 0),
+tst_shapes.c:149    00AC  D88A    jal_label(prng_xorshift16)
+tst_shapes.c:150    00AE  2800    lw(r2, r0, 2-2), // color
+tst_shapes.c:152    00B0  D888    jal_label(prng_xorshift16)
+tst_shapes.c:153    00B2  2400    lw(r1, r0, 2-2),
+tst_shapes.c:154    00B4  B4FE    andi9(r1, 127),
+tst_shapes.c:154    00B6  E696  
+tst_shapes.c:155    00B8  84B8    addi(r1, r1, 56), // y
+tst_shapes.c:157    00BA  D883    jal_label(prng_xorshift16)
+tst_shapes.c:158    00BC  2000    lw(r0, r0, 2-2),
+tst_shapes.c:159    00BE  B5FE    andi9(r0, 255),
+tst_shapes.c:159    00C0  E296  
+tst_shapes.c:160    00C2  8020    addi(r0, r0, 32), // x
+tst_shapes.c:163    00C4  B4E0    li16(r5, GFX_MODE_PARAMS),
+tst_shapes.c:163    00C6  B76F  
+tst_shapes.c:165    00C8  3686    lw(r5, r5, 6), // colors - 1
+tst_shapes.c:166    00CA  EA96    and(r2, r5), // color
+tst_shapes.c:168    00CC  DACC    jal_label(set_pixel)
+tst_shapes.c:170    00CE  2300    lw(r0, sp, 0),
+tst_shapes.c:171    00D0  2702    lw(r1, sp, 2),
+tst_shapes.c:172    00D2  2B04    lw(r2, sp, 4),
+tst_shapes.c:173    00D4  3706    lw(r5, sp, 6),
+tst_shapes.c:174    00D6  BB88    last(8),
+tst_shapes.c:179    00D8  9B74    addi(sp, sp, -12),
+tst_shapes.c:180    00DA  770A    sw(r5, sp, 10),
+tst_shapes.c:181    00DC  7308    sw(r4, sp, 8),
+tst_shapes.c:182    00DE  6F06    sw(r3, sp, 6),
+tst_shapes.c:183    00E0  6B04    sw(r2, sp, 4),
+tst_shapes.c:184    00E2  6702    sw(r1, sp, 2),
+tst_shapes.c:185    00E4  6300    sw(r0, sp, 0),
+tst_shapes.c:187    00E6  D86D    jal_label(prng_xorshift16)
+tst_shapes.c:188    00E8  3000    lw(r4, r0, 2-2), // color
+tst_shapes.c:190    00EA  D86B    jal_label(prng_xorshift16)
+tst_shapes.c:191    00EC  2C00    lw(r3, r0, 2-2),
+tst_shapes.c:192    00EE  B4FE    andi9(r3, 127),
+tst_shapes.c:192    00F0  EE96  
+tst_shapes.c:193    00F2  8DB8    addi(r3, r3, 56), // y2
+tst_shapes.c:195    00F4  D866    jal_label(prng_xorshift16)
+tst_shapes.c:196    00F6  2800    lw(r2, r0, 2-2),
+tst_shapes.c:197    00F8  B5FE    andi9(r2, 255),
+tst_shapes.c:197    00FA  EA96  
+tst_shapes.c:198    00FC  8920    addi(r2, r2, 32), // x2
+tst_shapes.c:200    00FE  D861    jal_label(prng_xorshift16)
+tst_shapes.c:201    0100  2400    lw(r1, r0, 2-2),
+tst_shapes.c:202    0102  B4FE    andi9(r1, 127),
+tst_shapes.c:202    0104  E696  
+tst_shapes.c:203    0106  84B8    addi(r1, r1, 56), // y1
+tst_shapes.c:205    0108  D85C    jal_label(prng_xorshift16)
+tst_shapes.c:206    010A  2000    lw(r0, r0, 2-2),
+tst_shapes.c:207    010C  B5FE    andi9(r0, 255),
+tst_shapes.c:207    010E  E296  
+tst_shapes.c:208    0110  8020    addi(r0, r0, 32), // x1
+tst_shapes.c:211    0112  B4E0    li16(r5, GFX_MODE_PARAMS),
+tst_shapes.c:211    0114  B76F  
+tst_shapes.c:213    0116  3686    lw(r5, r5, 6), // colors - 1
+tst_shapes.c:214    0118  F296    and(r4, r5), // color
+tst_shapes.c:216    011A  DACA    jal_label(draw_line)
+tst_shapes.c:218    011C  2300    lw(r0, sp, 0),
+tst_shapes.c:219    011E  2702    lw(r1, sp, 2),
+tst_shapes.c:220    0120  2B04    lw(r2, sp, 4),
+tst_shapes.c:221    0122  2F06    lw(r3, sp, 6),
+tst_shapes.c:222    0124  3308    lw(r4, sp, 8),
+tst_shapes.c:223    0126  370A    lw(r5, sp, 10),
+tst_shapes.c:224    0128  BB8C    last(12),
+tst_shapes.c:229    012A  9B74    addi(sp, sp, -12),
+tst_shapes.c:230    012C  770A    sw(r5, sp, 10),
+tst_shapes.c:231    012E  7308    sw(r4, sp, 8),
+tst_shapes.c:232    0130  6F06    sw(r3, sp, 6),
+tst_shapes.c:233    0132  6B04    sw(r2, sp, 4),
+tst_shapes.c:234    0134  6702    sw(r1, sp, 2),
+tst_shapes.c:235    0136  6300    sw(r0, sp, 0),
+tst_shapes.c:237    0138  D844    jal_label(prng_xorshift16)
+tst_shapes.c:238    013A  3000    lw(r4, r0, 2-2), // color
+tst_shapes.c:240    013C  D842    jal_label(prng_xorshift16)
+tst_shapes.c:241    013E  2C00    lw(r3, r0, 2-2),
+tst_shapes.c:242    0140  B47E    andi9(r3, 63), // height
+tst_shapes.c:242    0142  EE96  
+tst_shapes.c:244    0144  D83E    jal_label(prng_xorshift16)
+tst_shapes.c:245    0146  2800    lw(r2, r0, 2-2),
+tst_shapes.c:246    0148  B47E    andi9(r2, 63), // width
+tst_shapes.c:246    014A  EA96  
+tst_shapes.c:248    014C  D83A    jal_label(prng_xorshift16)
+tst_shapes.c:249    014E  2400    lw(r1, r0, 2-2),
+tst_shapes.c:250    0150  B4FE    andi9(r1, 127),
+tst_shapes.c:250    0152  E696  
+tst_shapes.c:251    0154  8498    addi(r1, r1, 24), // y
+tst_shapes.c:253    0156  D835    jal_label(prng_xorshift16)
+tst_shapes.c:254    0158  2000    lw(r0, r0, 2-2),
+tst_shapes.c:255    015A  B5FE    andi9(r0, 255), // x
+tst_shapes.c:255    015C  E296  
+tst_shapes.c:258    015E  B4E0    li16(r5, GFX_MODE_PARAMS),
+tst_shapes.c:258    0160  B76F  
+tst_shapes.c:260    0162  3686    lw(r5, r5, 6), // colors - 1
+tst_shapes.c:261    0164  F296    and(r4, r5), // color
+tst_shapes.c:263    0166  D9F2    jal_label(draw_solid_box)
+tst_shapes.c:265    0168  2300    lw(r0, sp, 0),
+tst_shapes.c:266    016A  2702    lw(r1, sp, 2),
+tst_shapes.c:267    016C  2B04    lw(r2, sp, 4),
+tst_shapes.c:268    016E  2F06    lw(r3, sp, 6),
+tst_shapes.c:269    0170  3308    lw(r4, sp, 8),
+tst_shapes.c:270    0172  370A    lw(r5, sp, 10),
+tst_shapes.c:271    0174  BB8C    last(12),
+tst_shapes.c:276    0176  9B74    addi(sp, sp, -12),
+tst_shapes.c:277    0178  770A    sw(r5, sp, 10),
+tst_shapes.c:278    017A  7308    sw(r4, sp, 8),
+tst_shapes.c:279    017C  6F06    sw(r3, sp, 6),
+tst_shapes.c:280    017E  6B04    sw(r2, sp, 4),
+tst_shapes.c:281    0180  6702    sw(r1, sp, 2),
+tst_shapes.c:282    0182  6300    sw(r0, sp, 0),
+tst_shapes.c:284    0184  D81E    jal_label(prng_xorshift16)
+tst_shapes.c:285    0186  3000    lw(r4, r0, 2-2), // color
+tst_shapes.c:287    0188  D81C    jal_label(prng_xorshift16)
+tst_shapes.c:288    018A  2C00    lw(r3, r0, 2-2),
+tst_shapes.c:289    018C  B47E    andi9(r3, 63), // height
+tst_shapes.c:289    018E  EE96  
+tst_shapes.c:291    0190  D818    jal_label(prng_xorshift16)
+tst_shapes.c:292    0192  2800    lw(r2, r0, 2-2),
+tst_shapes.c:293    0194  B47E    andi9(r2, 63), // width
+tst_shapes.c:293    0196  EA96  
+tst_shapes.c:295    0198  D814    jal_label(prng_xorshift16)
+tst_shapes.c:296    019A  2400    lw(r1, r0, 2-2),
+tst_shapes.c:297    019C  B4FE    andi9(r1, 127),
+tst_shapes.c:297    019E  E696  
+tst_shapes.c:298    01A0  8498    addi(r1, r1, 24), // y
+tst_shapes.c:300    01A2  D80F    jal_label(prng_xorshift16)
+tst_shapes.c:301    01A4  2000    lw(r0, r0, 2-2),
+tst_shapes.c:302    01A6  B5FE    andi9(r0, 255), // x
+tst_shapes.c:302    01A8  E296  
+tst_shapes.c:305    01AA  B4E0    li16(r5, GFX_MODE_PARAMS),
+tst_shapes.c:305    01AC  B76F  
+tst_shapes.c:307    01AE  3686    lw(r5, r5, 6), // colors - 1
+tst_shapes.c:308    01B0  F296    and(r4, r5), // color
+tst_shapes.c:310    01B2  DA37    jal_label(draw_hollow_box)
+tst_shapes.c:312    01B4  2300    lw(r0, sp, 0),
+tst_shapes.c:313    01B6  2702    lw(r1, sp, 2),
+tst_shapes.c:314    01B8  2B04    lw(r2, sp, 4),
+tst_shapes.c:315    01BA  2F06    lw(r3, sp, 6),
+tst_shapes.c:316    01BC  3308    lw(r4, sp, 8),
+tst_shapes.c:317    01BE  370A    lw(r5, sp, 10),
+tst_shapes.c:318    01C0  BB8C    last(12),
+inc/prng_xorshift16.h:12     01C2  9B7C    addi(sp, sp, -4),
+inc/prng_xorshift16.h:13     01C4  6B02    sw(r2, sp, 2),
+inc/prng_xorshift16.h:14     01C6  6700    sw(r1, sp, 0),
+inc/prng_xorshift16.h:16     01C8  2400    lw(r1, r0, 0),
+inc/prng_xorshift16.h:18     01CA  E89D    mov(r2, r1),
+inc/prng_xorshift16.h:19     01CC  CD0F    sli(r2, 7),
+inc/prng_xorshift16.h:20     01CE  E515    xor(r1, r2),
+inc/prng_xorshift16.h:22     01D0  E89D    mov(r2, r1),
+inc/prng_xorshift16.h:23     01D2  C913    sri(r2, 9),
+inc/prng_xorshift16.h:24     01D4  E515    xor(r1, r2),
+inc/prng_xorshift16.h:26     01D6  E89D    mov(r2, r1),
+inc/prng_xorshift16.h:27     01D8  CD11    sli(r2, 8),
+inc/prng_xorshift16.h:28     01DA  E515    xor(r1, r2),
+inc/prng_xorshift16.h:30     01DC  6400    sw(r1, r0, 0),
+inc/prng_xorshift16.h:32     01DE  2700    lw(r1, sp, 0),
+inc/prng_xorshift16.h:33     01E0  2B02    lw(r2, sp, 2),
+inc/prng_xorshift16.h:34     01E2  BB84    last(4),
+inc/uart_get_char.h:12     01E4  E7E7    push(r1),
+inc/uart_get_char.h:13     01E6  E3E7    push(r0),
+inc/uart_get_char.h:15     01E8  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_get_char.h:15     01EA  A415  
+inc/uart_get_char.h:18     01EC  E09F      mrs(r0, r1), // read UART status
+inc/uart_get_char.h:19     01EE  1801      andi(r0, 1), // check rx_valid
+inc/uart_get_char.h:20     01F0  E149      jnz_label(uart_get_char_available)
+inc/uart_get_char.h:22     01F2  2300      lw(r0, sp, 0),
+inc/uart_get_char.h:23     01F4  E017      or(r0, r0),
+inc/uart_get_char.h:24     01F6  FE81      jz_label(uart_get_char_wait_rx_valid) // loop until data becomes available
+inc/uart_get_char.h:26     01F8  A3FE    li(r0, -1),
+inc/uart_get_char.h:27     01FA  BC09    j_label(uart_get_char_done)
+inc/uart_get_char.h:31     01FC  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_get_char.h:32     01FE  E09F    mrs(r0, r1), // get char from UART
+inc/uart_get_char.h:35     0200  E7E3    pop(r1), // original r0 value
+inc/uart_get_char.h:36     0202  E7E3    pop(r1),
+inc/uart_get_char.h:37     0204  9E80    addi(pc, r5, 0),
+inc/uart_print_char.h:11     0206  E7E7    push(r1),
+inc/uart_print_char.h:12     0208  E3E7    push(r0),
+inc/uart_print_char.h:14     020A  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_print_char.h:14     020C  A415  
+inc/uart_print_char.h:17     020E  E09F      mrs(r0, r1), // read UART status
+inc/uart_print_char.h:18     0210  1802      andi(r0, 2), // check tx_ready
+inc/uart_print_char.h:19     0212  FF41      jz_label(uart_print_char_wait_tx_ready) // loop until can transmit data
+inc/uart_print_char.h:21     0214  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_print_char.h:23     0216  E3E3    pop(r0),
+inc/uart_print_char.h:24     0218  E09E    msr(r1, r0), // output char to UART
+inc/uart_print_char.h:26     021A  E7E3    pop(r1),
+inc/uart_print_char.h:27     021C  9E80    addi(pc, r5, 0),
+inc/uart_print_pstr.h:11     021E  9B7A    addi(sp, sp, -6),
+inc/uart_print_pstr.h:12     0220  7704    sw(r5, sp, 4),
+inc/uart_print_pstr.h:13     0222  6702    sw(r1, sp, 2),
+inc/uart_print_pstr.h:14     0224  6300    sw(r0, sp, 0),
+inc/uart_print_pstr.h:16     0226  E41D    mov(r1, r0),
+inc/uart_print_pstr.h:19     0228  E0E0      lbp(r0, r1),
+inc/uart_print_pstr.h:20     022A  E017      or(r0, r0),
+inc/uart_print_pstr.h:21     022C  E101      jz_label(uart_print_pstr_1)
+inc/uart_print_pstr.h:22     022E  8481      addi(r1, r1, 1),
+inc/uart_print_pstr.h:24     0230  D400      jal15_label(uart_print_char)
+inc/uart_print_pstr.h:24     0232  9ED5  
+inc/uart_print_pstr.h:25     0234  BFE5      j_label(uart_print_pstr_0)
+inc/uart_print_pstr.h:28     0236  2300    lw(r0, sp, 0),
+inc/uart_print_pstr.h:29     0238  2702    lw(r1, sp, 2),
+inc/uart_print_pstr.h:30     023A  3704    lw(r5, sp, 4),
+inc/uart_print_pstr.h:31     023C  BB86    last(6),
+inc/set_video_mode.h:23     023E  9B76    addi(sp, sp, -10),
+inc/set_video_mode.h:24     0240  7708    sw(r5, sp, 8),
+inc/set_video_mode.h:25     0242  7306    sw(r4, sp, 6),
+inc/set_video_mode.h:26     0244  6F04    sw(r3, sp, 4), // parameter storage area for gfx modes
+inc/set_video_mode.h:27     0246  6B02    sw(r2, sp, 2), // video buffer address for gfx modes
+inc/set_video_mode.h:28     0248  6700    sw(r1, sp, 0), // char & attr or pixel color to fill screen with
+inc/set_video_mode.h:30     024A  B000    li16(r4, VGA_BASE_ADDR + VGA_REG_MODE_CNT),
+inc/set_video_mode.h:30     024C  B01D  
+inc/set_video_mode.h:31     024E  F61F    mrs(r5, r4),
+inc/set_video_mode.h:32     0250  E29C    cmp(r0, r5),
+inc/set_video_mode.h:33     0252  E040    jgeu8_label(set_video_mode_err) // mode number too big
+inc/set_video_mode.h:33     0254  BD15  
+inc/set_video_mode.h:35     0256  9201    addi(r4, r4, VGA_REG_MODE - VGA_REG_MODE_CNT),
+inc/set_video_mode.h:36     0258  E21E    msr(r4, r0), // set new mode
+inc/set_video_mode.h:38     025A  9201    addi(r4, r4, VGA_REG_V_LINES - VGA_REG_MODE),
+inc/set_video_mode.h:39     025C  B4C0    li16(r5, 480),
+inc/set_video_mode.h:39     025E  B407  
+inc/set_video_mode.h:40     0260  F61E    msr(r4, r5), // set 480 visible lines
+inc/set_video_mode.h:42     0262  978A    larpc15_label(r5, set_video_mode_default_palette)
+inc/set_video_mode.h:42     0264  B403  
+inc/set_video_mode.h:43     0266  B03E    li16(r4, VGA_BASE_ADDR + VGA_REG_PALETTE15),
+inc/set_video_mode.h:43     0268  B01D  
+inc/set_video_mode.h:45     026A  EEE1    lwp(r3, r5),
+inc/set_video_mode.h:46     026C  EE1E    msr(r4, r3),
+inc/set_video_mode.h:47     026E  9682    addi(r5, r5, 2),
+inc/set_video_mode.h:48     0270  927F    addi(r4, r4, -1),
+inc/set_video_mode.h:49     0272  ED97    or(r3, r3), // last is black, all zeros
+inc/set_video_mode.h:50     0274  FE89    jnz_label(set_video_mode_palette_loop) // set default palette
+inc/set_video_mode.h:52     0276  B040    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_MODE),
+inc/set_video_mode.h:52     0278  B01D  
+inc/set_video_mode.h:53     027A  F61F    mrs(r5, r4), // get new mode info
+inc/set_video_mode.h:54     027C  F697    or(r5, r5),
+inc/set_video_mode.h:55     027E  E2CA    jns_label(set_video_mode_gfx)
+inc/set_video_mode.h:59     0280  E09D    mov(r0, r1), // char & attr to fill/clear with
+inc/set_video_mode.h:60     0282  D408    jal15_label(text_clear_screen)
+inc/set_video_mode.h:60     0284  9ED3  
+inc/set_video_mode.h:62     0286  A002    li(r0, 1), // cursor shape: underbar
+inc/set_video_mode.h:63     0288  D406    jal15_label(text_set_cursor_shape)
+inc/set_video_mode.h:63     028A  9ED3  
+inc/set_video_mode.h:65     028C  A000    li(r0, 0), // left
+inc/set_video_mode.h:66     028E  A400    li(r1, 0), // top
+inc/set_video_mode.h:67     0290  D404    jal15_label(text_set_cursor_pos)
+inc/set_video_mode.h:67     0292  9EDF  
+inc/set_video_mode.h:69     0294  BC8D    j_label(set_video_mode_success)
+inc/set_video_mode.h:74     0296  9264    addi(r4, r4, VGA_REG_BLINKER_V_START - VGA_REG_INFO_MODE),
+inc/set_video_mode.h:75     0298  B40E    li(r5, 7),
+inc/set_video_mode.h:76     029A  F61E    msr(r4, r5),
+inc/set_video_mode.h:77     029C  9202    addi(r4, r4, VGA_REG_BLINKER_V_STOP - VGA_REG_BLINKER_V_START),
+inc/set_video_mode.h:78     029E  B400    li(r5, 0),
+inc/set_video_mode.h:79     02A0  F61E    msr(r4, r5), // cursor shape: hidden (start > stop)
+inc/set_video_mode.h:81     02A2  2F04    lw(r3, sp, 4), // parameter storage area for gfx modes
+inc/set_video_mode.h:82     02A4  979A    larpc15_label(r5, video_mode_params_dt_ptr)
+inc/set_video_mode.h:82     02A6  B403  
+inc/set_video_mode.h:83     02A8  EEE5    swp(r3, r5), // save video buffer address
+inc/set_video_mode.h:85     02AA  6980    sw(r2, r3, 0), // store video buffer address in param area
+inc/set_video_mode.h:86     02AC  8D82    addi(r3, r3, 2),
+inc/set_video_mode.h:88     02AE  907D    addi(r4, r0, -VGA_MODE_320X240X1BPP),
+inc/set_video_mode.h:89     02B0  F21A    add(r4, r4),
+inc/set_video_mode.h:90     02B2  8384    larpc15_label(r0, video_mode_params_ptrs)
+inc/set_video_mode.h:90     02B4  A003  
+inc/set_video_mode.h:91     02B6  F01A    add(r4, r0),
+inc/set_video_mode.h:92     02B8  F261    lwp(r4, r4),
+inc/set_video_mode.h:93     02BA  8048    addi16(r0, -video_mode_params_ptrs * 2),
+inc/set_video_mode.h:93     02BC  A3F5  
+inc/set_video_mode.h:94     02BE  F01A    add(r4, r0), // r4 = video_mode_params_ptrs[new_graphics_mode]
+inc/set_video_mode.h:95     02C0  B40E    li(r5, 7),
+inc/set_video_mode.h:97     02C2  E261    lwp(r0, r4),
+inc/set_video_mode.h:98     02C4  6180    sw(r0, r3, 0),
+inc/set_video_mode.h:99     02C6  9202    addi(r4, r4, 2),
+inc/set_video_mode.h:100    02C8  8D82    addi(r3, r3, 2),
+inc/set_video_mode.h:101    02CA  96FF    addi(r5, r5, -1),
+inc/set_video_mode.h:102    02CC  FE89    jnz_label(set_video_mode_copy_params_loop)
+inc/set_video_mode.h:104    02CE  F09D    mov(r4, r1), // color
+inc/set_video_mode.h:105    02D0  A000    li(r0, 0), // x
+inc/set_video_mode.h:106    02D2  A400    li(r1, 0), // y
+inc/set_video_mode.h:107    02D4  29F2    lw(r2, r3, -16 + 2), // width
+inc/set_video_mode.h:108    02D6  2DF4    lw(r3, r3, -16 + 4), // height
+inc/set_video_mode.h:109    02D8  D40A    jal15_label(draw_solid_box) // fill/clear screen
+inc/set_video_mode.h:109    02DA  9EF3  
+inc/set_video_mode.h:112    02DC  A000    li(r0, 0),
+inc/set_video_mode.h:113    02DE  BC05    j_label(set_video_mode_done)
+inc/set_video_mode.h:116    02E0  A3FE    li(r0, -1),
+inc/set_video_mode.h:119    02E2  2700    lw(r1, sp, 0),
+inc/set_video_mode.h:120    02E4  2B02    lw(r2, sp, 2),
+inc/set_video_mode.h:121    02E6  2F04    lw(r3, sp, 4),
+inc/set_video_mode.h:122    02E8  3306    lw(r4, sp, 6),
+inc/set_video_mode.h:123    02EA  3708    lw(r5, sp, 8),
+inc/set_video_mode.h:124    02EC  BB8A    last(10),
+inc/set_video_mode.h:128    02EE  7FFF    const16(0x7FFF), // 15 White
+inc/set_video_mode.h:129    02F0  7FE0    const16(0x7FE0), // 14 Bright Yellow
+inc/set_video_mode.h:130    02F2  7C1F    const16(0x7C1F), // 13 Bright Magenta
+inc/set_video_mode.h:131    02F4  7C00    const16(0x7C00), // 12 Bright Red
+inc/set_video_mode.h:132    02F6  03FF    const16(0x03FF), // 11 Bright Cyan
+inc/set_video_mode.h:133    02F8  03E0    const16(0x03E0), // 10 Bright Green
+inc/set_video_mode.h:134    02FA  001F    const16(0x001F), //  9 Bright Blue
+inc/set_video_mode.h:135    02FC  2D6B    const16(0x2D6B), //  8 Dark Gray
+inc/set_video_mode.h:136    02FE  56B5    const16(0x56B5), //  7 Bright Gray
+inc/set_video_mode.h:137    0300  56A0    const16(0x56A0), //  6 Yellow
+inc/set_video_mode.h:138    0302  5415    const16(0x5415), //  5 Magenta
+inc/set_video_mode.h:139    0304  5400    const16(0x5400), //  4 Red
+inc/set_video_mode.h:140    0306  02B5    const16(0x02B5), //  3 Cyan
+inc/set_video_mode.h:141    0308  02A0    const16(0x02A0), //  2 Green
+inc/set_video_mode.h:142    030A  0015    const16(0x0015), //  1 Blue
+inc/set_video_mode.h:143    030C  0000    const16(0x0000), //  0 Black
+inc/set_video_mode.h:147    030E  0140    const16(0x0140), //  +2: width in pixels (equal to (5 << sh), where 6 <= sh <= 7)
+inc/set_video_mode.h:148    0310  00F0    const16(0x00F0), //  +4: height in pixels
+inc/set_video_mode.h:149    0312  0101    const16(0x0101), //  +6: colors - 1;
+inc/set_video_mode.h:151    0314  0300    const16(0x0300), //  +8: log2(bits per pixel);
+inc/set_video_mode.h:153    0316  0708    const16(0x0708), // +10: pixels per byte;
+inc/set_video_mode.h:155    0318  0028    const16(0x0028), // +12: width in bytes
+inc/set_video_mode.h:156    031A  0003    const16(0x0003), // +14: sh - log2(pixels per byte) (see sh in width comment);
+inc/set_video_mode.h:161    031C  0140    const16(0x0140), //  +2: width in pixels (equal to (5 << sh), where 6 <= sh <= 7)
+inc/set_video_mode.h:162    031E  00F0    const16(0x00F0), //  +4: height in pixels
+inc/set_video_mode.h:163    0320  0203    const16(0x0203), //  +6: colors - 1;
+inc/set_video_mode.h:165    0322  0201    const16(0x0201), //  +8: log2(bits per pixel);
+inc/set_video_mode.h:167    0324  0304    const16(0x0304), // +10: pixels per byte;
+inc/set_video_mode.h:169    0326  0050    const16(0x0050), // +12: width in bytes
+inc/set_video_mode.h:170    0328  0004    const16(0x0004), // +14: sh - log2(pixels per byte) (see sh in width comment);
+inc/set_video_mode.h:175    032A  0140    const16(0x0140), //  +2: width in pixels (equal to (5 << sh), where 6 <= sh <= 7)
+inc/set_video_mode.h:176    032C  00F0    const16(0x00F0), //  +4: height in pixels
+inc/set_video_mode.h:177    032E  040F    const16(0x040F), //  +6: colors - 1;
+inc/set_video_mode.h:179    0330  0102    const16(0x0102), //  +8: log2(bits per pixel);
+inc/set_video_mode.h:181    0332  0102    const16(0x0102), // +10: pixels per byte;
+inc/set_video_mode.h:183    0334  00A0    const16(0x00A0), // +12: width in bytes
+inc/set_video_mode.h:184    0336  0005    const16(0x0005), // +14: sh - log2(pixels per byte) (see sh in width comment);
+inc/set_video_mode.h:188    0338  030E    const16(video_mode_params_320x240x1bpp * 2), // VGA_MODE_320X240X1BPP
+inc/set_video_mode.h:189    033A  031C    const16(video_mode_params_320x240x2bpp * 2), // VGA_MODE_320X240X2BPP_WARM
+inc/set_video_mode.h:190    033C  031C    const16(video_mode_params_320x240x2bpp * 2), // VGA_MODE_320X240X2BPP_COOL
+inc/set_video_mode.h:191    033E  032A    const16(video_mode_params_320x240x4bpp * 2), // VGA_MODE_320X240X4BPP
+inc/set_video_mode.h:194    0340  0000    const16(0x0000), // address (in logical data space) of gfx mode parameter area
+inc/text_get_effective_rows.h:11     0342  9B7C    addi(sp, sp, -4),
+inc/text_get_effective_rows.h:12     0344  7302    sw(r4, sp, 2),
+inc/text_get_effective_rows.h:13     0346  6F00    sw(r3, sp, 0),
+inc/text_get_effective_rows.h:15     0348  B044    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_V_DIM),
+inc/text_get_effective_rows.h:15     034A  B01D  
+inc/text_get_effective_rows.h:16     034C  EE1F    mrs(r3, r4), // vertical dimension (30 or 60)
+inc/text_get_effective_rows.h:17     034E  5D9E    cmpi(r3, 30),
+inc/text_get_effective_rows.h:18     0350  E0C1    je_label(text_get_effective_rows_1)
+inc/text_get_effective_rows.h:19     0352  A000    li(r0, 0), // return 0 if unexpected vertical dimension
+inc/text_get_effective_rows.h:20     0354  5DBC    cmpi(r3, 60),
+inc/text_get_effective_rows.h:21     0356  E249    jne_label(text_get_effective_rows_done)
+inc/text_get_effective_rows.h:24     0358  9260    addi(r4, r4, VGA_REG_V_LINES - VGA_REG_INFO_V_DIM),
+inc/text_get_effective_rows.h:25     035A  E21F    mrs(r0, r4), // visible pixel lines
+inc/text_get_effective_rows.h:26     035C  C807    sri(r0, 3), // visible rows of text, if chars are 8 pixels tall
+inc/text_get_effective_rows.h:27     035E  5DBC    cmpi(r3, 60),
+inc/text_get_effective_rows.h:28     0360  E041    je_label(text_get_effective_rows_2)
+inc/text_get_effective_rows.h:29     0362  C803    sri(r0, 1), // visible rows of text, if chars are 16 pixels tall
+inc/text_get_effective_rows.h:32     0364  E19C    cmp(r0, r3),
+inc/text_get_effective_rows.h:33     0366  E040    jlu_label(text_get_effective_rows_done)
+inc/text_get_effective_rows.h:34     0368  E19D    mov(r0, r3), // actual visible rows of text
+inc/text_get_effective_rows.h:37     036A  2F00    lw(r3, sp, 0),
+inc/text_get_effective_rows.h:38     036C  3302    lw(r4, sp, 2),
+inc/text_get_effective_rows.h:39     036E  BB84    last(4),
+inc/text_set_cursor_pos.h:12     0370  9B76    addi(sp, sp, -10),
+inc/text_set_cursor_pos.h:13     0372  7308    sw(r4, sp, 8),
+inc/text_set_cursor_pos.h:14     0374  6F06    sw(r3, sp, 6),
+inc/text_set_cursor_pos.h:15     0376  6B04    sw(r2, sp, 4),
+inc/text_set_cursor_pos.h:16     0378  6702    sw(r1, sp, 2),
+inc/text_set_cursor_pos.h:17     037A  6300    sw(r0, sp, 0),
+inc/text_set_cursor_pos.h:19     037C  B040    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_MODE),
+inc/text_set_cursor_pos.h:19     037E  B01D  
+inc/text_set_cursor_pos.h:20     0380  EE1F    mrs(r3, r4), // bit 15=text=!gfx, bit4...bit0=bits per pixel
+inc/text_set_cursor_pos.h:21     0382  ED97    or(r3, r3),
+inc/text_set_cursor_pos.h:22     0384  E94A    jns_label(text_set_cursor_pos_done) // not text mode
+inc/text_set_cursor_pos.h:25     0386  9201    addi(r4, r4, VGA_REG_INFO_H_DIM - VGA_REG_INFO_MODE),
+inc/text_set_cursor_pos.h:26     0388  EE1F    mrs(r3, r4), // columns (80 or 40)
+inc/text_set_cursor_pos.h:28     038A  CC07    sli(r0, 3), // new_x = column * 8
+inc/text_set_cursor_pos.h:29     038C  A40E    li(r1, 7), // mask = 7
+inc/text_set_cursor_pos.h:30     038E  5DA8    cmpi(r3, 40),
+inc/text_set_cursor_pos.h:31     0390  E089    jne_label(text_set_cursor_pos_not40cols)
+inc/text_set_cursor_pos.h:32     0392  E01A    add(r0, r0), // new_x = column * 16
+inc/text_set_cursor_pos.h:33     0394  5888    xori(r1, 8), // mask = 15
+inc/text_set_cursor_pos.h:38     0396  9262    addi(r4, r4, VGA_REG_BLINKER_H_START - VGA_REG_INFO_H_DIM),
+inc/text_set_cursor_pos.h:39     0398  EA1F    mrs(r2, r4), // 0 <= old_x_start < 640
+inc/text_set_cursor_pos.h:40     039A  E896    and(r2, r1),
+inc/text_set_cursor_pos.h:41     039C  E817    or(r2, r0),
+inc/text_set_cursor_pos.h:42     039E  EA1E    msr(r4, r2),
+inc/text_set_cursor_pos.h:43     03A0  9202    addi(r4, r4, VGA_REG_BLINKER_H_STOP - VGA_REG_BLINKER_H_START),
+inc/text_set_cursor_pos.h:44     03A2  EA1F    mrs(r2, r4), // 0 <= old_x_stop < 640
+inc/text_set_cursor_pos.h:45     03A4  E896    and(r2, r1),
+inc/text_set_cursor_pos.h:46     03A6  E817    or(r2, r0),
+inc/text_set_cursor_pos.h:47     03A8  EA1E    msr(r4, r2),
+inc/text_set_cursor_pos.h:50     03AA  921D    addi(r4, r4, VGA_REG_INFO_V_DIM - VGA_REG_BLINKER_H_STOP),
+inc/text_set_cursor_pos.h:51     03AC  EE1F    mrs(r3, r4), // rows (30 or 60)
+inc/text_set_cursor_pos.h:53     03AE  2302    lw(r0, sp, 2), // row
+inc/text_set_cursor_pos.h:54     03B0  CC07    sli(r0, 3), // new_y = row * 8
+inc/text_set_cursor_pos.h:55     03B2  A40E    li(r1, 7), // mask = 7
+inc/text_set_cursor_pos.h:56     03B4  5D9E    cmpi(r3, 30),
+inc/text_set_cursor_pos.h:57     03B6  E089    jne_label(text_set_cursor_pos_not30rows)
+inc/text_set_cursor_pos.h:58     03B8  E01A    add(r0, r0), // new_y = row * 16
+inc/text_set_cursor_pos.h:59     03BA  5888    xori(r1, 8), // mask = 15
+inc/text_set_cursor_pos.h:64     03BC  9262    addi(r4, r4, VGA_REG_BLINKER_V_START - VGA_REG_INFO_V_DIM),
+inc/text_set_cursor_pos.h:65     03BE  EA1F    mrs(r2, r4), // 0 <= old_y_start < 480
+inc/text_set_cursor_pos.h:66     03C0  E896    and(r2, r1),
+inc/text_set_cursor_pos.h:67     03C2  E817    or(r2, r0),
+inc/text_set_cursor_pos.h:68     03C4  EA1E    msr(r4, r2),
+inc/text_set_cursor_pos.h:69     03C6  9202    addi(r4, r4, VGA_REG_BLINKER_V_STOP - VGA_REG_BLINKER_V_START),
+inc/text_set_cursor_pos.h:70     03C8  EA1F    mrs(r2, r4), // 0 <= old_y_stop < 480
+inc/text_set_cursor_pos.h:71     03CA  E896    and(r2, r1),
+inc/text_set_cursor_pos.h:72     03CC  E817    or(r2, r0),
+inc/text_set_cursor_pos.h:73     03CE  EA1E    msr(r4, r2),
+inc/text_set_cursor_pos.h:76     03D0  2300    lw(r0, sp, 0),
+inc/text_set_cursor_pos.h:77     03D2  2702    lw(r1, sp, 2),
+inc/text_set_cursor_pos.h:78     03D4  2B04    lw(r2, sp, 4),
+inc/text_set_cursor_pos.h:79     03D6  2F06    lw(r3, sp, 6),
+inc/text_set_cursor_pos.h:80     03D8  3308    lw(r4, sp, 8),
+inc/text_set_cursor_pos.h:81     03DA  BB8A    last(10),
+inc/text_set_cursor_shape.h:14     03DC  9B76    addi(sp, sp, -10),
+inc/text_set_cursor_shape.h:15     03DE  7308    sw(r4, sp, 8),
+inc/text_set_cursor_shape.h:16     03E0  6F06    sw(r3, sp, 6),
+inc/text_set_cursor_shape.h:17     03E2  6B04    sw(r2, sp, 4),
+inc/text_set_cursor_shape.h:18     03E4  6702    sw(r1, sp, 2),
+inc/text_set_cursor_shape.h:19     03E6  6300    sw(r0, sp, 0), // shape
+inc/text_set_cursor_shape.h:21     03E8  B040    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_MODE),
+inc/text_set_cursor_shape.h:21     03EA  B01D  
+inc/text_set_cursor_shape.h:22     03EC  EE1F    mrs(r3, r4), // bit 15=text=!gfx, bit4...bit0=bits per pixel
+inc/text_set_cursor_shape.h:23     03EE  ED97    or(r3, r3),
+inc/text_set_cursor_shape.h:24     03F0  EB0A    jns_label(text_set_cursor_shape_done) // not text mode
+inc/text_set_cursor_shape.h:27     03F2  9201    addi(r4, r4, VGA_REG_INFO_H_DIM - VGA_REG_INFO_MODE),
+inc/text_set_cursor_shape.h:28     03F4  EE1F    mrs(r3, r4), // columns (80 or 40)
+inc/text_set_cursor_shape.h:30     03F6  A40E    li(r1, 7), // mask = 7
+inc/text_set_cursor_shape.h:31     03F8  5DA8    cmpi(r3, 40),
+inc/text_set_cursor_shape.h:32     03FA  E049    jne_label(text_set_cursor_shape_not40cols)
+inc/text_set_cursor_shape.h:33     03FC  1C88    ori(r1, 8), // mask = 15
+inc/text_set_cursor_shape.h:37     03FE  9262    addi(r4, r4, VGA_REG_BLINKER_H_START - VGA_REG_INFO_H_DIM),
+inc/text_set_cursor_shape.h:38     0400  E21F    mrs(r0, r4),
+inc/text_set_cursor_shape.h:39     0402  E097    or(r0, r1),
+inc/text_set_cursor_shape.h:40     0404  E095    xor(r0, r1), // 0
+inc/text_set_cursor_shape.h:41     0406  E21E    msr(r4, r0),
+inc/text_set_cursor_shape.h:42     0408  9202    addi(r4, r4, VGA_REG_BLINKER_H_STOP - VGA_REG_BLINKER_H_START),
+inc/text_set_cursor_shape.h:43     040A  E21F    mrs(r0, r4),
+inc/text_set_cursor_shape.h:44     040C  E097    or(r0, r1), // 7 or 15
+inc/text_set_cursor_shape.h:45     040E  E21E    msr(r4, r0),
+inc/text_set_cursor_shape.h:48     0410  921D    addi(r4, r4, VGA_REG_INFO_V_DIM - VGA_REG_BLINKER_H_STOP),
+inc/text_set_cursor_shape.h:49     0412  EE1F    mrs(r3, r4), // rows (30 or 60)
+inc/text_set_cursor_shape.h:51     0414  A40E    li(r1, 7), // mask = 7
+inc/text_set_cursor_shape.h:52     0416  E89D    mov(r2, r1), // 7
+inc/text_set_cursor_shape.h:53     0418  5D9E    cmpi(r3, 30),
+inc/text_set_cursor_shape.h:54     041A  E089    jne_label(text_set_cursor_shape_not30rows)
+inc/text_set_cursor_shape.h:55     041C  1C88    ori(r1, 8), // mask = 15
+inc/text_set_cursor_shape.h:56     041E  88FF    addi(r2, r1, -1), // 14
+inc/text_set_cursor_shape.h:59     0420  EC9D    mov(r3, r1),
+inc/text_set_cursor_shape.h:68     0422  2300    lw(r0, sp, 0), // shape
+inc/text_set_cursor_shape.h:69     0424  5C01    cmpi(r0, 1), // underbar
+inc/text_set_cursor_shape.h:70     0426  E141    je_label(text_set_cursor_shape_upd)
+inc/text_set_cursor_shape.h:72     0428  5C02    cmpi(r0, 2), // block
+inc/text_set_cursor_shape.h:73     042A  E089    jne_label(text_set_cursor_shape_hide)
+inc/text_set_cursor_shape.h:74     042C  A800    li(r2, 0),
+inc/text_set_cursor_shape.h:75     042E  BC05    j_label(text_set_cursor_shape_upd)
+inc/text_set_cursor_shape.h:79     0430  AC00    li(r3, 0),
+inc/text_set_cursor_shape.h:84     0432  9262    addi(r4, r4, VGA_REG_BLINKER_V_START - VGA_REG_INFO_V_DIM),
+inc/text_set_cursor_shape.h:85     0434  E21F    mrs(r0, r4),
+inc/text_set_cursor_shape.h:86     0436  E097    or(r0, r1),
+inc/text_set_cursor_shape.h:87     0438  E095    xor(r0, r1),
+inc/text_set_cursor_shape.h:88     043A  E117    or(r0, r2),
+inc/text_set_cursor_shape.h:89     043C  E21E    msr(r4, r0),
+inc/text_set_cursor_shape.h:90     043E  9202    addi(r4, r4, VGA_REG_BLINKER_V_STOP - VGA_REG_BLINKER_V_START),
+inc/text_set_cursor_shape.h:91     0440  E21F    mrs(r0, r4),
+inc/text_set_cursor_shape.h:92     0442  E097    or(r0, r1),
+inc/text_set_cursor_shape.h:93     0444  E095    xor(r0, r1),
+inc/text_set_cursor_shape.h:94     0446  E197    or(r0, r3),
+inc/text_set_cursor_shape.h:95     0448  E21E    msr(r4, r0),
+inc/text_set_cursor_shape.h:98     044A  2300    lw(r0, sp, 0),
+inc/text_set_cursor_shape.h:99     044C  2702    lw(r1, sp, 2),
+inc/text_set_cursor_shape.h:100    044E  2B04    lw(r2, sp, 4),
+inc/text_set_cursor_shape.h:101    0450  2F06    lw(r3, sp, 6),
+inc/text_set_cursor_shape.h:102    0452  3308    lw(r4, sp, 8),
+inc/text_set_cursor_shape.h:103    0454  BB8A    last(10),
+inc/text_clear_screen.h:12     0456  9B76    addi(sp, sp, -10),
+inc/text_clear_screen.h:13     0458  7708    sw(r5, sp, 8),
+inc/text_clear_screen.h:14     045A  6F06    sw(r3, sp, 6),
+inc/text_clear_screen.h:15     045C  6B04    sw(r2, sp, 4),
+inc/text_clear_screen.h:16     045E  6702    sw(r1, sp, 2),
+inc/text_clear_screen.h:17     0460  6300    sw(r0, sp, 0), // char & attr
+inc/text_clear_screen.h:19     0462  D7FC    jal15_label(text_get_effective_rows)
+inc/text_clear_screen.h:19     0464  9EDF  
+inc/text_clear_screen.h:20     0466  E017    or(r0, r0), // r0 = rows
+inc/text_clear_screen.h:21     0468  E381    jz_label(text_clear_screen_end) // not text mode
+inc/text_clear_screen.h:23     046A  AC42    li16(r3, VGA_BASE_ADDR + VGA_REG_INFO_H_DIM),
+inc/text_clear_screen.h:23     046C  AC1D  
+inc/text_clear_screen.h:24     046E  E59F    mrs(r1, r3), // r1 = columns (80 or 40)
+inc/text_clear_screen.h:26     0470  EC1D    mov(r3, r0),
+inc/text_clear_screen.h:27     0472  EDA2    sac(r3, r3, 2), // rows * 5
+inc/text_clear_screen.h:28     0474  CD87    sli(r3, 3), // word_count = rows * 40
+inc/text_clear_screen.h:29     0476  5CA8    cmpi(r1, 40),
+inc/text_clear_screen.h:30     0478  E041    je_label(text_clear_screen_40)
+inc/text_clear_screen.h:31     047A  ED9A    add(r3, r3), // word_count = rows * 80
+inc/text_clear_screen.h:34     047C  A000    li(r0, 0), // dst_ofs
+inc/text_clear_screen.h:35     047E  A500    li(r1, 0x80), // dst_block
+inc/text_clear_screen.h:36     0480  2B00    lw(r2, sp, 0), // char & attr
+inc/text_clear_screen.h:37     0482  D400    jal15_label(word_block_set)
+inc/text_clear_screen.h:37     0484  9E8F  
+inc/text_clear_screen.h:40     0486  2300    lw(r0, sp, 0),
+inc/text_clear_screen.h:41     0488  2702    lw(r1, sp, 2),
+inc/text_clear_screen.h:42     048A  2B04    lw(r2, sp, 4),
+inc/text_clear_screen.h:43     048C  2F06    lw(r3, sp, 6),
+inc/text_clear_screen.h:44     048E  3708    lw(r5, sp, 8),
+inc/text_clear_screen.h:45     0490  BB8A    last(10),
+inc/word_block_set.h:14     0492  9B70    addi(sp, sp, -16),
+inc/word_block_set.h:17     0494  770A    sw(r5, sp, 10),
+inc/word_block_set.h:18     0496  7308    sw(r4, sp, 8),
+inc/word_block_set.h:19     0498  6F06    sw(r3, sp, 6), // word_count
+inc/word_block_set.h:20     049A  6B04    sw(r2, sp, 4), // value
+inc/word_block_set.h:21     049C  6702    sw(r1, sp, 2), // dst_block
+inc/word_block_set.h:22     049E  6300    sw(r0, sp, 0), // dst_ofs
+inc/word_block_set.h:24     04A0  ED97    or(r3, r3),
+inc/word_block_set.h:25     04A2  E641    jz_label(word_block_set_done)
+inc/word_block_set.h:39     04A4  B400    li16(r5, 40960),
+inc/word_block_set.h:39     04A6  B681  
+inc/word_block_set.h:40     04A8  9300    addi(r4, sp, 0),
+inc/word_block_set.h:41     04AA  F61C    cmp(r5, r4),
+inc/word_block_set.h:42     04AC  B00A    li(r4, 5),
+inc/word_block_set.h:43     04AE  E040    jlu_label(word_block_set_dst_sel)
+inc/word_block_set.h:44     04B0  B00E    li(r4, 7),
+inc/word_block_set.h:46     04B2  730C    sw(r4, sp, 12),
+inc/word_block_set.h:47     04B4  E21F    mrs(r0, r4),
+inc/word_block_set.h:48     04B6  630E    sw(r0, sp, 14),
+inc/word_block_set.h:49     04B8  2302    lw(r0, sp, 2),
+inc/word_block_set.h:50     04BA  E21E    msr(r4, r0), // sel[5 or 7] = dst_block
+inc/word_block_set.h:53     04BC  3700    lw(r5, sp, 0), // dst_ofs
+inc/word_block_set.h:54     04BE  CE85    sli(r5, 2),
+inc/word_block_set.h:55     04C0  CA85    sri(r5, 2),
+inc/word_block_set.h:56     04C2  F62E    sac(r5, r4, 14),
+inc/word_block_set.h:58     04C4  2F06    lw(r3, sp, 6), // word_count
+inc/word_block_set.h:59     04C6  2B04    lw(r2, sp, 4), // value
+inc/word_block_set.h:61     04C8  6A80      sw(r2, r5, 0),
+inc/word_block_set.h:62     04CA  9682      addi(r5, r5, 2),
+inc/word_block_set.h:63     04CC  8DFF      addi(r3, r3, -1),
+inc/word_block_set.h:64     04CE  FF09      jnz_label(word_block_set_1)
+inc/word_block_set.h:66     04D0  330C    lw(r4, sp, 12),
+inc/word_block_set.h:67     04D2  230E    lw(r0, sp, 14),
+inc/word_block_set.h:68     04D4  E21E    msr(r4, r0), // sel[5 or 7] = dst_old_block
+inc/word_block_set.h:71     04D6  2300    lw(r0, sp, 0),
+inc/word_block_set.h:72     04D8  2702    lw(r1, sp, 2),
+inc/word_block_set.h:73     04DA  2B04    lw(r2, sp, 4),
+inc/word_block_set.h:74     04DC  2F06    lw(r3, sp, 6),
+inc/word_block_set.h:75     04DE  3308    lw(r4, sp, 8),
+inc/word_block_set.h:76     04E0  370A    lw(r5, sp, 10),
+inc/word_block_set.h:77     04E2  BB90    last(16),
+inc/split_line_helper.h:34     04E4  9B72    addi(sp, sp, -14),
+inc/split_line_helper.h:39     04E6  7704    sw(r5, sp, 4),
+inc/split_line_helper.h:40     04E8  7302    sw(r4, sp, 2),
+inc/split_line_helper.h:41     04EA  6F00    sw(r3, sp, 0),
+inc/split_line_helper.h:44     04EC  97D2    larpc15_label(r5, video_mode_params_dt_ptr)
+inc/split_line_helper.h:44     04EE  B7FB  
+inc/split_line_helper.h:45     04F0  F6E1    lwp(r5, r5),
+inc/split_line_helper.h:47     04F2  8881    addi(r2, r1, 1),
+inc/split_line_helper.h:48     04F4  E81B    sub(r2, r0), // len = xmax + 1 - xmin
+inc/split_line_helper.h:49     04F6  6B06    sw(r2, sp, 6),
+inc/split_line_helper.h:51     04F8  EC1D    mov(r3, r0),
+inc/split_line_helper.h:52     04FA  EC95    xor(r3, r1), // xmin ^ xmax
+inc/split_line_helper.h:53     04FC  6F08    sw(r3, sp, 8),
+inc/split_line_helper.h:55     04FE  128B    lb(r4, r5, 11), // pixels per byte - 1
+inc/split_line_helper.h:56     0500  0E88    lb(r3, r5, 8), // log2(bits per pixel)
+inc/split_line_helper.h:58     0502  8481    addi(r1, r1, 1),
+inc/split_line_helper.h:59     0504  E616    and(r1, r4), // r1 = l3 = (xmax + 1) & (pixels per byte - 1)
+inc/split_line_helper.h:60     0506  670A    sw(r1, sp, 10),
+inc/split_line_helper.h:62     0508  E3CF    neg(r0),
+inc/split_line_helper.h:63     050A  E216    and(r0, r4), // r0 = l1 = -xmin & (pixels per byte - 1)
+inc/split_line_helper.h:64     050C  630C    sw(r0, sp, 12),
+inc/split_line_helper.h:66     050E  E141    jz_label(split_line_helper_m1_done)
+inc/split_line_helper.h:67     0510  E191    sl(r0, r3),
+inc/split_line_helper.h:68     0512  E81D    mov(r2, r0),
+inc/split_line_helper.h:69     0514  A1FE    li(r0, 0xFF),
+inc/split_line_helper.h:70     0516  E111    sl(r0, r2),
+inc/split_line_helper.h:71     0518  E38E    zxtb(r0), // r0 = m1 = 0xFF << (l1 << log2(bits per pixel))
+inc/split_line_helper.h:74     051A  E497    or(r1, r1),
+inc/split_line_helper.h:75     051C  E101    jz_label(split_line_helper_m3_done)
+inc/split_line_helper.h:76     051E  E591    sl(r1, r3),
+inc/split_line_helper.h:77     0520  E89D    mov(r2, r1),
+inc/split_line_helper.h:78     0522  A5FE    li(r1, 0xFF),
+inc/split_line_helper.h:79     0524  E510    sr(r1, r2), // r1 = m3 = 0xFF >> (l3 << log2(bits per pixel))
+inc/split_line_helper.h:82     0526  2B06    lw(r2, sp, 6), // r2 = len = xmax - xmin + 1
+inc/split_line_helper.h:83     0528  2F08    lw(r3, sp, 8), // r3 = xmin ^ xmax
+inc/split_line_helper.h:84     052A  ED17    or(r3, r2),
+inc/split_line_helper.h:85     052C  EE1C    cmp(r3, r4), // ((xmin ^ xmax) | len) > (pixels per byte - 1) ?
+inc/split_line_helper.h:86     052E  E10B    jgu_label(split_line_helper_not_same_byte)
+inc/split_line_helper.h:88     0530  E097    or(r0, r1), // r0 = m1 |= m3
+inc/split_line_helper.h:89     0532  A400    li(r1, 0), // r1 = m3 = 0
+inc/split_line_helper.h:90     0534  A800    li(r2, 0), // r2 = len = 0
+inc/split_line_helper.h:91     0536  BC19    j_label(split_line_helper_done)
+inc/split_line_helper.h:95     0538  2F0C    lw(r3, sp, 12), // l1
+inc/split_line_helper.h:96     053A  330A    lw(r4, sp, 10), // l3
+inc/split_line_helper.h:97     053C  1689    lb(r5, r5, 9), // r5 = log2(pixels per byte)
+inc/split_line_helper.h:98     053E  E99B    sub(r2, r3),
+inc/split_line_helper.h:99     0540  EA1B    sub(r2, r4), // r2 = l2 = len - l1 - l3
+inc/split_line_helper.h:100    0542  EA90    sr(r2, r5), // r2 = l2 >> log2(pixels per byte)
+inc/split_line_helper.h:103    0544  2F00    lw(r3, sp, 0),
+inc/split_line_helper.h:104    0546  3302    lw(r4, sp, 2),
+inc/split_line_helper.h:105    0548  3704    lw(r5, sp, 4),
+inc/split_line_helper.h:106    054A  BB8E    last(14),
+inc/draw_solid_box.h:22     054C  9B68    addi(sp, sp, -24),
+inc/draw_solid_box.h:29     054E  770A    sw(r5, sp, 10),
+inc/draw_solid_box.h:30     0550  7308    sw(r4, sp, 8), // color
+inc/draw_solid_box.h:31     0552  6F06    sw(r3, sp, 6), // height
+inc/draw_solid_box.h:32     0554  6B04    sw(r2, sp, 4), // width
+inc/draw_solid_box.h:33     0556  6702    sw(r1, sp, 2), // y
+inc/draw_solid_box.h:34     0558  6300    sw(r0, sp, 0), // x
+inc/draw_solid_box.h:36     055A  E917    or(r2, r2),
+inc/draw_solid_box.h:37     055C  E049    jz8_label(draw_solid_box_done)
+inc/draw_solid_box.h:37     055E  BD69  
+inc/draw_solid_box.h:38     0560  ED97    or(r3, r3),
+inc/draw_solid_box.h:39     0562  E049    jz8_label(draw_solid_box_done)
+inc/draw_solid_box.h:39     0564  BD5D  
+inc/draw_solid_box.h:43     0566  857F    addi(r1, r2, -1),
+inc/draw_solid_box.h:44     0568  E41A    add(r1, r0), // r1 = len = x + width - 1
+inc/draw_solid_box.h:45     056A  D7FE    jal15_label(split_line_helper)
+inc/draw_solid_box.h:45     056C  9EF9  
+inc/draw_solid_box.h:46     056E  6B14    sw(r2, sp, 20), // l2 in bytes
+inc/draw_solid_box.h:47     0570  6712    sw(r1, sp, 18), // m3
+inc/draw_solid_box.h:48     0572  6310    sw(r0, sp, 16), // m1
+inc/draw_solid_box.h:51     0574  97CA    larpc15_label(r5, video_mode_params_dt_ptr)
+inc/draw_solid_box.h:51     0576  B7F9  
+inc/draw_solid_box.h:52     0578  F6E1    lwp(r5, r5),
+inc/draw_solid_box.h:57     057A  2300    lw(r0, sp, 0), // x
+inc/draw_solid_box.h:58     057C  2702    lw(r1, sp, 2), // y
+inc/draw_solid_box.h:59     057E  128E    lb(r4, r5, 14), // r4 = sh - log2(pixels per byte)
+inc/draw_solid_box.h:60     0580  0E89    lb(r3, r5, 9), // r3 = log2(pixels per byte)
+inc/draw_solid_box.h:61     0582  E611    sl(r1, r4),     // r1 = y * (sh - log2(pixels per byte))
+inc/draw_solid_box.h:62     0584  E4A2    sac(r1, r1, 2), // r1 = y * width in bytes
+inc/draw_solid_box.h:63     0586  E190    sr(r0, r3),     // r0 = x >> log2(pixels per byte)
+inc/draw_solid_box.h:64     0588  3280    lw(r4, r5, 0), // r4 = address of video buffer
+inc/draw_solid_box.h:65     058A  E41A    add(r1, r0),    // r1 = y * width in bytes + (x >> log2(pixels per byte)) = byte offset of pixel
+inc/draw_solid_box.h:66     058C  E61A    add(r1, r4), // r1 = byte address of pixel
+inc/draw_solid_box.h:69     058E  0E87    lb(r3, r5, 7), // r3 = bits per pixel
+inc/draw_solid_box.h:70     0590  2B08    lw(r2, sp, 8), // r2 = color
+inc/draw_solid_box.h:71     0592  5D82    cmpi(r3, 2),
+inc/draw_solid_box.h:72     0594  E100    jlu_label(draw_solid_box_color_rep1bpp)
+inc/draw_solid_box.h:73     0596  E101    je_label(draw_solid_box_color_rep2bpp)
+inc/draw_solid_box.h:74     0598  5D84    cmpi(r3, 4),
+inc/draw_solid_box.h:75     059A  E0C1    je_label(draw_solid_box_color_rep4bpp)
+inc/draw_solid_box.h:76     059C  BC0D    j_label(draw_solid_box_color_rep8bpp)
+inc/draw_solid_box.h:78     059E  E921    sac(r2, r2, 1), // 1 bpp: 2 bits filled
+inc/draw_solid_box.h:80     05A0  E922    sac(r2, r2, 2), // 1, 2 bpp: 4 bits filled
+inc/draw_solid_box.h:82     05A2  E924    sac(r2, r2, 4), // 1, 2, 4 bpp: 8 bits filled
+inc/draw_solid_box.h:84     05A4  6B0C    sw(r2, sp, 12), // color replicated to fill 8 bits
+inc/draw_solid_box.h:86     05A6  328C    lw(r4, r5, 12), // r4 = screen width in bytes
+inc/draw_solid_box.h:90     05A8  2310    lw(r0, sp, 16), // r0 = pixel m1
+inc/draw_solid_box.h:91     05AA  E017    or(r0, r0),
+inc/draw_solid_box.h:92     05AC  E401    jz_label(draw_solid_box_middle)
+inc/draw_solid_box.h:94     05AE  E38F    cpl(r0),
+inc/draw_solid_box.h:95     05B0  E816    and(r2, r0), // r2 = color only in positions of new pixels
+inc/draw_solid_box.h:96     05B2  E38F    cpl(r0),
+inc/draw_solid_box.h:98     05B4  6716    sw(r1, sp, 22), // preserve address
+inc/draw_solid_box.h:99     05B6  770E    sw(r5, sp, 14), // preserve pointer to mode params
+inc/draw_solid_box.h:100    05B8  3706    lw(r5, sp, 6), // r5 = height
+inc/draw_solid_box.h:103    05BA  0C80    lb(r3, r1, 0), // load byte of pixels
+inc/draw_solid_box.h:104    05BC  EC16    and(r3, r0), // zero out pixels being replaced by applying m1
+inc/draw_solid_box.h:105    05BE  ED17    or(r3, r2), // deposit new pixels
+inc/draw_solid_box.h:106    05C0  4C80    sb(r3, r1, 0), // store byte of pixels back
+inc/draw_solid_box.h:107    05C2  E61A    add(r1, r4), // advance screen address to next y
+inc/draw_solid_box.h:108    05C4  96FF    addi(r5, r5, -1),
+inc/draw_solid_box.h:109    05C6  FE49    jnz_label(draw_solid_box_left_loop)
+inc/draw_solid_box.h:111    05C8  2716    lw(r1, sp, 22), // restore address
+inc/draw_solid_box.h:112    05CA  370E    lw(r5, sp, 14), // restore pointer to mode params
+inc/draw_solid_box.h:113    05CC  8481    addi(r1, r1, 1), // advance address to next byte
+inc/draw_solid_box.h:120    05CE  2314    lw(r0, sp, 20), // r0 = l2 in bytes
+inc/draw_solid_box.h:121    05D0  E017    or(r0, r0),
+inc/draw_solid_box.h:122    05D2  E441    jz_label(draw_solid_box_right)
+inc/draw_solid_box.h:123    05D4  EC1D    mov(r3, r0), // r3 = r0 = l2 in bytes
+inc/draw_solid_box.h:125    05D6  2B0C    lw(r2, sp, 12), // r2 = color replicated to fill 8 bits
+inc/draw_solid_box.h:127    05D8  6716    sw(r1, sp, 22), // preserve address
+inc/draw_solid_box.h:128    05DA  770E    sw(r5, sp, 14), // preserve pointer to mode params
+inc/draw_solid_box.h:129    05DC  3706    lw(r5, sp, 6), // r5 = height
+inc/draw_solid_box.h:132    05DE  4880    sb(r2, r1, 0), // store byte of pixels
+inc/draw_solid_box.h:133    05E0  8481    addi(r1, r1, 1), // advance screen address to x + pixels per byte
+inc/draw_solid_box.h:134    05E2  8DFF    addi(r3, r3, -1),
+inc/draw_solid_box.h:135    05E4  FF09    jnz_label(draw_solid_box_middle_loop)
+inc/draw_solid_box.h:136    05E6  E61A    add(r1, r4), // advance screen address to next y
+inc/draw_solid_box.h:137    05E8  E41B    sub(r1, r0), // unadvance screen address by l2 in bytes
+inc/draw_solid_box.h:138    05EA  EC1D    mov(r3, r0), // r0 = l2 in bytes
+inc/draw_solid_box.h:139    05EC  96FF    addi(r5, r5, -1),
+inc/draw_solid_box.h:140    05EE  FDC9    jnz_label(draw_solid_box_middle_loop)
+inc/draw_solid_box.h:142    05F0  2716    lw(r1, sp, 22), // restore address
+inc/draw_solid_box.h:143    05F2  370E    lw(r5, sp, 14), // restore pointer to mode params
+inc/draw_solid_box.h:144    05F4  E41A    add(r1, r0), // advance address to next byte after l2 pixel bytes
+inc/draw_solid_box.h:151    05F6  2312    lw(r0, sp, 18), // m3
+inc/draw_solid_box.h:152    05F8  E017    or(r0, r0),
+inc/draw_solid_box.h:153    05FA  E301    jz_label(draw_solid_box_done)
+inc/draw_solid_box.h:155    05FC  2B0C    lw(r2, sp, 12), // r2 = color replicated to fill 8 bits
+inc/draw_solid_box.h:156    05FE  E38F    cpl(r0),
+inc/draw_solid_box.h:157    0600  E816    and(r2, r0), // r2 = color only in positions of new pixels
+inc/draw_solid_box.h:158    0602  E38F    cpl(r0),
+inc/draw_solid_box.h:160    0604  3706    lw(r5, sp, 6), // r5 = height
+inc/draw_solid_box.h:163    0606  0C80    lb(r3, r1, 0), // load byte of pixels
+inc/draw_solid_box.h:164    0608  EC16    and(r3, r0), // zero out pixels being replaced by applying m3
+inc/draw_solid_box.h:165    060A  ED17    or(r3, r2), // deposit new pixels
+inc/draw_solid_box.h:166    060C  4C80    sb(r3, r1, 0), // store byte of pixels back
+inc/draw_solid_box.h:167    060E  E61A    add(r1, r4), // advance screen address to next y
+inc/draw_solid_box.h:168    0610  96FF    addi(r5, r5, -1),
+inc/draw_solid_box.h:169    0612  FE49    jnz_label(draw_solid_box_right_loop)
+inc/draw_solid_box.h:174    0614  2300    lw(r0, sp, 0),
+inc/draw_solid_box.h:175    0616  2702    lw(r1, sp, 2),
+inc/draw_solid_box.h:176    0618  2B04    lw(r2, sp, 4),
+inc/draw_solid_box.h:177    061A  2F06    lw(r3, sp, 6),
+inc/draw_solid_box.h:178    061C  3308    lw(r4, sp, 8),
+inc/draw_solid_box.h:179    061E  370A    lw(r5, sp, 10),
+inc/draw_solid_box.h:180    0620  BB98    last(24),
+inc/draw_hollow_box.h:22     0622  9B76    addi(sp, sp, -10),
+inc/draw_hollow_box.h:23     0624  7708    sw(r5, sp, 8),
+inc/draw_hollow_box.h:24     0626  6F06    sw(r3, sp, 6), // height
+inc/draw_hollow_box.h:25     0628  6B04    sw(r2, sp, 4), // width
+inc/draw_hollow_box.h:26     062A  6702    sw(r1, sp, 2), // y
+inc/draw_hollow_box.h:27     062C  6300    sw(r0, sp, 0), // x
+inc/draw_hollow_box.h:29     062E  E917    or(r2, r2),
+inc/draw_hollow_box.h:30     0630  E501    jz_label(draw_hollow_box_done)
+inc/draw_hollow_box.h:31     0632  ED97    or(r3, r3),
+inc/draw_hollow_box.h:32     0634  E481    jz_label(draw_hollow_box_done)
+inc/draw_hollow_box.h:35     0636  AC02    li(r3, 1),
+inc/draw_hollow_box.h:36     0638  D7FC    jal15_label(draw_solid_box)
+inc/draw_hollow_box.h:36     063A  9E93  
+inc/draw_hollow_box.h:39     063C  3706    lw(r5, sp, 6), // height
+inc/draw_hollow_box.h:40     063E  E69A    add(r1, r5),
+inc/draw_hollow_box.h:41     0640  84FF    addi(r1, r1, -1), // y + height - 1
+inc/draw_hollow_box.h:42     0642  D7FC    jal15_label(draw_solid_box)
+inc/draw_hollow_box.h:42     0644  9E89  
+inc/draw_hollow_box.h:45     0646  2702    lw(r1, sp, 2), // y
+inc/draw_hollow_box.h:46     0648  A802    li(r2, 1),
+inc/draw_hollow_box.h:47     064A  2F06    lw(r3, sp, 6), // height
+inc/draw_hollow_box.h:48     064C  D7FC    jal15_label(draw_solid_box)
+inc/draw_hollow_box.h:48     064E  9EFF  
+inc/draw_hollow_box.h:51     0650  3704    lw(r5, sp, 4), // width
+inc/draw_hollow_box.h:52     0652  E29A    add(r0, r5),
+inc/draw_hollow_box.h:53     0654  807F    addi(r0, r0, -1), // x + width - 1
+inc/draw_hollow_box.h:54     0656  D7FC    jal15_label(draw_solid_box)
+inc/draw_hollow_box.h:54     0658  9EF5  
+inc/draw_hollow_box.h:57     065A  2300    lw(r0, sp, 0),
+inc/draw_hollow_box.h:58     065C  2702    lw(r1, sp, 2),
+inc/draw_hollow_box.h:59     065E  2B04    lw(r2, sp, 4),
+inc/draw_hollow_box.h:60     0660  2F06    lw(r3, sp, 6),
+inc/draw_hollow_box.h:61     0662  3708    lw(r5, sp, 8),
+inc/draw_hollow_box.h:62     0664  BB8A    last(10),
+inc/set_pixel.h:20     0666  9B76    addi(sp, sp, -10),
+inc/set_pixel.h:21     0668  7708    sw(r5, sp, 8),
+inc/set_pixel.h:22     066A  7306    sw(r4, sp, 6),
+inc/set_pixel.h:23     066C  6F04    sw(r3, sp, 4),
+inc/set_pixel.h:24     066E  6702    sw(r1, sp, 2), // y
+inc/set_pixel.h:25     0670  6300    sw(r0, sp, 0), // x
+inc/set_pixel.h:27     0672  97CC    larpc15_label(r5, video_mode_params_dt_ptr)
+inc/set_pixel.h:27     0674  B7F5  
+inc/set_pixel.h:28     0676  F6E1    lwp(r5, r5),
+inc/set_pixel.h:33     0678  128E    lb(r4, r5, 14), // r4 = sh - log2(pixels per byte)
+inc/set_pixel.h:34     067A  0E89    lb(r3, r5, 9), // r3 = log2(pixels per byte)
+inc/set_pixel.h:35     067C  E611    sl(r1, r4),     // r1 = y * (sh - log2(pixels per byte))
+inc/set_pixel.h:36     067E  E4A2    sac(r1, r1, 2), // r1 = y * width in bytes
+inc/set_pixel.h:37     0680  E190    sr(r0, r3),     // r0 = x >> log2(pixels per byte)
+inc/set_pixel.h:38     0682  3280    lw(r4, r5, 0), // r4 = address of video buffer
+inc/set_pixel.h:39     0684  E41A    add(r1, r0),    // r1 = y * width in bytes + (x >> log2(pixels per byte)) = byte offset of pixel
+inc/set_pixel.h:40     0686  E61A    add(r1, r4), // r1 = byte address of pixel
+inc/set_pixel.h:42     0688  2300    lw(r0, sp, 0), // r0 = x
+inc/set_pixel.h:43     068A  128B    lb(r4, r5, 11), // pixels per byte - 1
+inc/set_pixel.h:44     068C  0E88    lb(r3, r5, 8), // log2(bits per pixel)
+inc/set_pixel.h:45     068E  E38F    cpl(r0),
+inc/set_pixel.h:46     0690  E216    and(r0, r4),   // r0 = ~x % pixels per byte = position of pixel in byte
+inc/set_pixel.h:47     0692  E191    sl(r0, r3), // r0 = bit position of pixel in byte
+inc/set_pixel.h:49     0694  0C80    lb(r3, r1, 0), // load byte
+inc/set_pixel.h:50     0696  1286    lb(r4, r5, 6), // colors - 1
+inc/set_pixel.h:51     0698  EC12    rr(r3, r0),    // rotate so that pixel of interest is in bit 0
+inc/set_pixel.h:52     069A  EE17    or(r3, r4),
+inc/set_pixel.h:53     069C  EE15    xor(r3, r4),   // zero out old pixel
+inc/set_pixel.h:54     069E  ED17    or(r3, r2),    // deposit new pixel
+inc/set_pixel.h:55     06A0  EC13    rl(r3, r0),    // rotate back
+inc/set_pixel.h:56     06A2  4C80    sb(r3, r1, 0), // store byte back
+inc/set_pixel.h:58     06A4  2300    lw(r0, sp, 0),
+inc/set_pixel.h:59     06A6  2702    lw(r1, sp, 2),
+inc/set_pixel.h:60     06A8  2F04    lw(r3, sp, 4),
+inc/set_pixel.h:61     06AA  3306    lw(r4, sp, 6),
+inc/set_pixel.h:62     06AC  3708    lw(r5, sp, 8),
+inc/set_pixel.h:63     06AE  BB8A    last(10),
+inc/draw_line.h:22     06B0  9B5E    addi(sp, sp, -34),
+inc/draw_line.h:34     06B2  770A    sw(r5, sp, 10),
+inc/draw_line.h:35     06B4  7308    sw(r4, sp, 8), // color
+inc/draw_line.h:36     06B6  6F06    sw(r3, sp, 6), // y2
+inc/draw_line.h:37     06B8  6B04    sw(r2, sp, 4), // x2
+inc/draw_line.h:38     06BA  6702    sw(r1, sp, 2), // y1
+inc/draw_line.h:39     06BC  6300    sw(r0, sp, 0), // x1
+inc/draw_line.h:41     06BE  631C    sw(r0, sp, 28), // x = x1
+inc/draw_line.h:42     06C0  671E    sw(r1, sp, 30), // y = y1
+inc/draw_line.h:44     06C2  E81B    sub(r2, r0), // r2 = absx = x2 - x1
+inc/draw_line.h:45     06C4  E100    jc_label(draw_line_sgnx_neg)
+inc/draw_line.h:46     06C6  E11D    mov(r0, r2), // r0 = x2 - x1
+inc/draw_line.h:47     06C8  E101    jz_label(draw_line_absx_sgnx_done) // r0 = sgnx = 0
+inc/draw_line.h:48     06CA  A002    li(r0, 1), // r0 = sgnx = +1
+inc/draw_line.h:49     06CC  BC09    j_label(draw_line_absx_sgnx_done)
+inc/draw_line.h:51     06CE  EBCF    neg(r2), // r2 = absx = x1 - x2
+inc/draw_line.h:52     06D0  A3FE    li(r0, -1), // r0 = sgnx = -1
+inc/draw_line.h:54     06D2  6B0C    sw(r2, sp, 12), // absx
+inc/draw_line.h:55     06D4  630E    sw(r0, sp, 14), // sgnx
+inc/draw_line.h:57     06D6  EC9B    sub(r3, r1), // r3 = absy = y2 - y1
+inc/draw_line.h:58     06D8  E100    jc_label(draw_line_sgny_neg)
+inc/draw_line.h:59     06DA  E59D    mov(r1, r3), // r1 = y2 - y1
+inc/draw_line.h:60     06DC  E101    jz_label(draw_line_absy_sgny_done) // r1 = sgny = 0
+inc/draw_line.h:61     06DE  A402    li(r1, 1), // r1 = sgny = +1
+inc/draw_line.h:62     06E0  BC09    j_label(draw_line_absy_sgny_done)
+inc/draw_line.h:64     06E2  EFCF    neg(r3), // r3 = absy = y1 - y2
+inc/draw_line.h:65     06E4  A7FE    li(r1, -1), // r1 = sgny = -1
+inc/draw_line.h:67     06E6  6F10    sw(r3, sp, 16), // absy
+inc/draw_line.h:68     06E8  6712    sw(r1, sp, 18), // sgny
+inc/draw_line.h:70     06EA  E497    or(r1, r1),
+inc/draw_line.h:71     06EC  E0C2    js_label(draw_line_reverse_direction) // sgny < 0
+inc/draw_line.h:72     06EE  E289    jnz_label(draw_line_original_direction) // sgny > 0
+inc/draw_line.h:73     06F0  E017    or(r0, r0),
+inc/draw_line.h:74     06F2  E20A    jns_label(draw_line_original_direction) // sgnx >= 0
+inc/draw_line.h:76     06F4  3304    lw(r4, sp, 4), // x2
+inc/draw_line.h:77     06F6  3706    lw(r5, sp, 6), // y2
+inc/draw_line.h:78     06F8  731C    sw(r4, sp, 28), // x = x2
+inc/draw_line.h:79     06FA  771E    sw(r5, sp, 30), // y = y2
+inc/draw_line.h:80     06FC  E3CF    neg(r0), // sgnx = -sgnx
+inc/draw_line.h:81     06FE  E7CF    neg(r1), // sgny = -sgny
+inc/draw_line.h:82     0700  630E    sw(r0, sp, 14), // sgnx
+inc/draw_line.h:83     0702  6712    sw(r1, sp, 18), // sgny
+inc/draw_line.h:86     0704  E497    or(r1, r1),
+inc/draw_line.h:87     0706  E209    jnz_label(draw_line_non_horizontal) // sgny != 0
+inc/draw_line.h:89     0708  231C    lw(r0, sp, 28), // r0 = x
+inc/draw_line.h:90     070A  271E    lw(r1, sp, 30), // r1 = y
+inc/draw_line.h:91     070C  8901    addi(r2, r2, 1), // r2 = width = absx + 1
+inc/draw_line.h:92     070E  AC02    li(r3, 1), // r3 = height = 1
+inc/draw_line.h:93     0710  3308    lw(r4, sp, 8), // r4 = color
+inc/draw_line.h:94     0712  D7F8    jal15_label(draw_solid_box)
+inc/draw_line.h:94     0714  9EB9  
+inc/draw_line.h:95     0716  BCC9    j_label(draw_line_done)
+inc/draw_line.h:97     0718  E017    or(r0, r0),
+inc/draw_line.h:98     071A  E209    jnz_label(draw_line_non_vertical) // sgnx != 0
+inc/draw_line.h:100    071C  231C    lw(r0, sp, 28), // r0 = x
+inc/draw_line.h:101    071E  271E    lw(r1, sp, 30), // r1 = y
+inc/draw_line.h:102    0720  A802    li(r2, 1), // r2 = width = 1
+inc/draw_line.h:103    0722  8D81    addi(r3, r3, 1), // r3 = height = absy + 1
+inc/draw_line.h:104    0724  3308    lw(r4, sp, 8), // r4 = color
+inc/draw_line.h:105    0726  D7F8    jal15_label(draw_solid_box)
+inc/draw_line.h:105    0728  9EA5  
+inc/draw_line.h:106    072A  BCA1    j_label(draw_line_done)
+inc/draw_line.h:109    072C  E99C    cmp(r2, r3), // absx >= absy ?
+inc/draw_line.h:110    072E  E180    jc_label(draw_line_absx_less_absy) // absx < absy
+inc/draw_line.h:111    0730  6B14    sw(r2, sp, 20), // longest = absx
+inc/draw_line.h:112    0732  6F16    sw(r3, sp, 22), // shortest = absy
+inc/draw_line.h:113    0734  6318    sw(r0, sp, 24), // domx = sgnx (!= 0)
+inc/draw_line.h:114    0736  B400    li(r5, 0),
+inc/draw_line.h:115    0738  771A    sw(r5, sp, 26), // domy = 0
+inc/draw_line.h:116    073A  BC15    j_label(draw_line_long_short_done)
+inc/draw_line.h:118    073C  6F14    sw(r3, sp, 20), // longest = absy
+inc/draw_line.h:119    073E  6B16    sw(r2, sp, 22), // shortest = absx
+inc/draw_line.h:120    0740  671A    sw(r1, sp, 26), // domy = sgny = 1
+inc/draw_line.h:121    0742  B400    li(r5, 0),
+inc/draw_line.h:122    0744  7718    sw(r5, sp, 24), // domx = 0
+inc/draw_line.h:125    0746  2F14    lw(r3, sp, 20), // longest
+inc/draw_line.h:126    0748  9581    addi(r5, r3, 1),
+inc/draw_line.h:127    074A  7720    sw(r5, sp, 32), // cnt = longest + 1
+inc/draw_line.h:128    074C  C983    sri(r3, 1), // r3 = slope = longest / 2
+inc/draw_line.h:130    074E  231C    lw(r0, sp, 28), // x
+inc/draw_line.h:131    0750  271E    lw(r1, sp, 30), // y
+inc/draw_line.h:132    0752  2B08    lw(r2, sp, 8), // color
+inc/draw_line.h:135    0754  D7FC    jal15_label(set_pixel)
+inc/draw_line.h:135    0756  9E91  
+inc/draw_line.h:136    0758  3316    lw(r4, sp, 22), // r4 = shortest
+inc/draw_line.h:137    075A  3714    lw(r5, sp, 20), // r5 = longest
+inc/draw_line.h:138    075C  EE1A    add(r3, r4), // r3 = slope += shortest
+inc/draw_line.h:139    075E  EE9C    cmp(r3, r5), // slope >= longest ?
+inc/draw_line.h:140    0760  E140    jc_label(draw_line_slope_less_longest) // slope < longest
+inc/draw_line.h:141    0762  330E    lw(r4, sp, 14), // r4 = sgnx
+inc/draw_line.h:142    0764  EE9B    sub(r3, r5), // r3 = slope -= longest
+inc/draw_line.h:143    0766  E21A    add(r0, r4), // x += sgnx
+inc/draw_line.h:144    0768  8481    addi(r1, r1, 1), // y += /*sgny*/1
+inc/draw_line.h:145    076A  BC11    j_label(draw_line_loop_decrement)
+inc/draw_line.h:147    076C  3318    lw(r4, sp, 24), // r4 = domx
+inc/draw_line.h:148    076E  371A    lw(r5, sp, 26), // r5 = domy
+inc/draw_line.h:149    0770  E21A    add(r0, r4), // r0 = x += domx
+inc/draw_line.h:150    0772  E69A    add(r1, r5), // r1 = y += domy
+inc/draw_line.h:152    0774  3720    lw(r5, sp, 32), // r5 = cnt
+inc/draw_line.h:153    0776  96FF    addi(r5, r5, -1),
+inc/draw_line.h:154    0778  7720    sw(r5, sp, 32), // cnt -= 1
+inc/draw_line.h:155    077A  FB09    jnz_label(draw_line_loop)
+inc/draw_line.h:158    077C  2300    lw(r0, sp, 0),
+inc/draw_line.h:159    077E  2702    lw(r1, sp, 2),
+inc/draw_line.h:160    0780  2B04    lw(r2, sp, 4),
+inc/draw_line.h:161    0782  2F06    lw(r3, sp, 6),
+inc/draw_line.h:162    0784  3308    lw(r4, sp, 8),
+inc/draw_line.h:163    0786  370A    lw(r5, sp, 10),
+inc/draw_line.h:164    0788  BBA2    last(34),

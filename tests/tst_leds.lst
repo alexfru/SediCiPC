@@ -1,0 +1,64 @@
+tst_leds.c:30     0000  A000    li16(r0, START_SP),
+tst_leds.c:30     0002  A101  
+tst_leds.c:31     0004  9800    addi(sp, r0, 0),
+tst_leds.c:32     0006  A500    li(r1, 0x80),
+tst_leds.c:33     0008  A008    li(r0, 4),
+tst_leds.c:34     000A  E41E    msr(r0, r1),
+tst_leds.c:36     000C  D814    jal_label(msg_end)
+tst_leds.c:37     000E  6854    const8x8('T','h','i','s',' ','w','i','l'),
+tst_leds.c:37     0010  7369  
+tst_leds.c:37     0012  7720  
+tst_leds.c:37     0014  6C69  
+tst_leds.c:38     0016  206C    const8x8('l',' ','t','u','r','n',' ','a'),
+tst_leds.c:38     0018  7574  
+tst_leds.c:38     001A  6E72  
+tst_leds.c:38     001C  6120  
+tst_leds.c:39     001E  6C6C    const8x8('l','l',' ','L','E','D','s',' '),
+tst_leds.c:39     0020  4C20  
+tst_leds.c:39     0022  4445  
+tst_leds.c:39     0024  2073  
+tst_leds.c:40     0026  6E6F    const8x8('o','n',' ','o','r',' ','o','f'),
+tst_leds.c:40     0028  6F20  
+tst_leds.c:40     002A  2072  
+tst_leds.c:40     002C  666F  
+tst_leds.c:41     002E  2E66    const8x8('f','.','.','.','\r','\n','\0','\0'),
+tst_leds.c:41     0030  2E2E  
+tst_leds.c:41     0032  0A0D  
+tst_leds.c:41     0034  0000  
+tst_leds.c:43     0036  E29D    mov(r0, r5),
+tst_leds.c:44     0038  D813    jal_label(uart_print_pstr)
+tst_leds.c:47     003A  A000    li16(r0, LEDS_BASE_ADDR + LEDS_REG_STATE),
+tst_leds.c:47     003C  A009  
+tst_leds.c:48     003E  E41F    mrs(r1, r0),
+tst_leds.c:49     0040  E78F    cpl(r1),
+tst_leds.c:50     0042  E41E    msr(r0, r1),
+tst_leds.c:53     0044  3F80    j_abs(0),
+tst_leds.c:53     0046  0000  
+inc/uart_print_char.h:11     0048  E7E7    push(r1),
+inc/uart_print_char.h:12     004A  E3E7    push(r0),
+inc/uart_print_char.h:14     004C  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_print_char.h:14     004E  A415  
+inc/uart_print_char.h:17     0050  E09F      mrs(r0, r1), // read UART status
+inc/uart_print_char.h:18     0052  1802      andi(r0, 2), // check tx_ready
+inc/uart_print_char.h:19     0054  FF41      jz_label(uart_print_char_wait_tx_ready) // loop until can transmit data
+inc/uart_print_char.h:21     0056  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_print_char.h:23     0058  E3E3    pop(r0),
+inc/uart_print_char.h:24     005A  E09E    msr(r1, r0), // output char to UART
+inc/uart_print_char.h:26     005C  E7E3    pop(r1),
+inc/uart_print_char.h:27     005E  9E80    addi(pc, r5, 0),
+inc/uart_print_pstr.h:11     0060  9B7A    addi(sp, sp, -6),
+inc/uart_print_pstr.h:12     0062  7704    sw(r5, sp, 4),
+inc/uart_print_pstr.h:13     0064  6702    sw(r1, sp, 2),
+inc/uart_print_pstr.h:14     0066  6300    sw(r0, sp, 0),
+inc/uart_print_pstr.h:16     0068  E41D    mov(r1, r0),
+inc/uart_print_pstr.h:19     006A  E0E0      lbp(r0, r1),
+inc/uart_print_pstr.h:20     006C  E017      or(r0, r0),
+inc/uart_print_pstr.h:21     006E  E101      jz_label(uart_print_pstr_1)
+inc/uart_print_pstr.h:22     0070  8481      addi(r1, r1, 1),
+inc/uart_print_pstr.h:24     0072  D400      jal15_label(uart_print_char)
+inc/uart_print_pstr.h:24     0074  9ED5  
+inc/uart_print_pstr.h:25     0076  BFE5      j_label(uart_print_pstr_0)
+inc/uart_print_pstr.h:28     0078  2300    lw(r0, sp, 0),
+inc/uart_print_pstr.h:29     007A  2702    lw(r1, sp, 2),
+inc/uart_print_pstr.h:30     007C  3704    lw(r5, sp, 4),
+inc/uart_print_pstr.h:31     007E  BB86    last(6),

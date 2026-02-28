@@ -1,0 +1,181 @@
+tst_button.c:30     0000  A000    li16(r0, START_SP),
+tst_button.c:30     0002  A101  
+tst_button.c:31     0004  9800    addi(sp, r0, 0),
+tst_button.c:32     0006  A500    li(r1, 0x80),
+tst_button.c:33     0008  A008    li(r0, 4),
+tst_button.c:34     000A  E41E    msr(r0, r1),
+tst_button.c:36     000C  D820    jal_label(msg_end)
+tst_button.c:37     000E  7250    const8x8('P','r','e','s','s',' ','a','n'),
+tst_button.c:37     0010  7365  
+tst_button.c:37     0012  2073  
+tst_button.c:37     0014  6E61  
+tst_button.c:38     0016  2064    const8x8('d',' ','r','e','l','e','a','s'),
+tst_button.c:38     0018  6572  
+tst_button.c:38     001A  656C  
+tst_button.c:38     001C  7361  
+tst_button.c:39     001E  2065    const8x8('e',' ','p','u','s','h','-','b'),
+tst_button.c:39     0020  7570  
+tst_button.c:39     0022  6873  
+tst_button.c:39     0024  622D  
+tst_button.c:40     0026  7475    const8x8('u','t','t','o','n',' ','S','2'),
+tst_button.c:40     0028  6F74  
+tst_button.c:40     002A  206E  
+tst_button.c:40     002C  3253  
+tst_button.c:41     002E  2820    const8x8(' ','(','T','a','n','g',' ','N'),
+tst_button.c:41     0030  6154  
+tst_button.c:41     0032  676E  
+tst_button.c:41     0034  4E20  
+tst_button.c:42     0036  6E61    const8x8('a','n','o',' ','2','0','K',')'),
+tst_button.c:42     0038  206F  
+tst_button.c:42     003A  3032  
+tst_button.c:42     003C  294B  
+tst_button.c:43     003E  3320    const8x8(' ','3',' ','t','i','m','e','s'),
+tst_button.c:43     0040  7420  
+tst_button.c:43     0042  6D69  
+tst_button.c:43     0044  7365  
+tst_button.c:44     0046  2E2E    const8x8('.','.','.','\r','\n','\0','\0','\0'),
+tst_button.c:44     0048  0D2E  
+tst_button.c:44     004A  000A  
+tst_button.c:44     004C  0000  
+tst_button.c:46     004E  E29D    mov(r0, r5),
+tst_button.c:47     0050  D87C    jal_label(uart_print_pstr)
+tst_button.c:50     0052  83C8    larpc15_label(r0, uart_print_char)
+tst_button.c:50     0054  A005  
+tst_button.c:51     0056  87C2    larpc15_label(r1, addr_uart_print_char)
+tst_button.c:51     0058  A405  
+tst_button.c:52     005A  E0E5    swp(r0, r1),
+tst_button.c:55     005C  A000    li(r0, 0),
+tst_button.c:56     005E  A500    li(r1, 0x80),
+tst_button.c:57     0060  E41E    msr(r0, r1), // code selector 0 (which covers PC range 0x0000 to 0x3FFF)
+tst_button.c:59     0062  8780    addi(r1, pc, 0),
+tst_button.c:62     0064  84BC    addi16(r1, (isrs_src_start - isrs_src_start_base) * 2),
+tst_button.c:62     0066  A401  
+tst_button.c:63     0068  A800    li(r2, 0), // r2 = dest addr in data space
+tst_button.c:64     006A  AC7C    li(r3, isrs_src_end - isrs_src_start),
+tst_button.c:66     006C  E0E1      lwp(r0, r1),
+tst_button.c:67     006E  6100      sw(r0, r2, 0),
+tst_button.c:68     0070  8482      addi(r1, r1, 2),
+tst_button.c:69     0072  8902      addi(r2, r2, 2),
+tst_button.c:70     0074  8DFF      addi(r3, r3, -1),
+tst_button.c:71     0076  FE89      jnz_label(copy_isrs)
+tst_button.c:74     0078  A800    li(r2, 0),
+tst_button.c:75     007A  D3FF    mf2(),
+tst_button.c:77     007C  A800    li16(r2, (1U << (10 + BUTTONS_IRQ)) | (1U << (4 + BUTTONS_IRQ))),
+tst_button.c:77     007E  AA09  
+tst_button.c:78     0080  D3FF    mf2(),
+tst_button.c:81     0082  FFE6    ei(),
+tst_button.c:84     0084  A0F0      li16(r0, (irq_cnt - isrs_src_start) * 2),
+tst_button.c:84     0086  A001  
+tst_button.c:85     0088  2400      lw(r1, r0, 0),
+tst_button.c:86     008A  5C86      cmpi(r1, 3 * 2),
+tst_button.c:87     008C  FEC0      jlu_label(wait_loop) // wait until 3 pairs of key presses and releases
+tst_button.c:90     008E  FFE2    di(),
+tst_button.c:93     0090  A800    li(r2, 0),
+tst_button.c:94     0092  D3FF    mf2(),
+tst_button.c:96     0094  D84F    jal_label(uart_print_new_line)
+tst_button.c:100    0096  A000    li(r0, 0),
+tst_button.c:101    0098  A400    li(r1, 0),
+tst_button.c:102    009A  E41E    msr(r0, r1), // code selector 0 (which covers PC range 0x0000 to 0x3FFF)
+tst_button.c:104    009C  3F80    j_abs(0),
+tst_button.c:104    009E  0000  
+tst_button.c:111    00A0  FFA0    reti(), // 00
+tst_button.c:112    00A2  FFA0    reti(), // 02
+tst_button.c:113    00A4  FFA0    reti(), // 04
+tst_button.c:114    00A6  FFA0    reti(), // 06
+tst_button.c:115    00A8  FFA0    reti(), // 08
+tst_button.c:116    00AA  FFA0    reti(), // 0A
+tst_button.c:117    00AC  FFA0    reti(), // 0C
+tst_button.c:118    00AE  FFA0    reti(), // 0E
+tst_button.c:119    00B0  FFA0    reti(), // 10
+tst_button.c:120    00B2  FFA0    reti(), // 12
+tst_button.c:121    00B4  FFA0    reti(), // 14
+tst_button.c:122    00B6  FFA0    reti(), // 16
+tst_button.c:123    00B8  FFA0    reti(), // 18
+tst_button.c:124    00BA  FFA0    reti(), // 1A
+tst_button.c:125    00BC  FFA0    reti(), // 1C
+tst_button.c:126    00BE  FFA0    reti(), // 1E
+tst_button.c:127    00C0  FFA0    reti(), // 20
+tst_button.c:128    00C2  FFA0    reti(), // 22
+tst_button.c:129    00C4  FFA0    reti(), // 24
+tst_button.c:130    00C6  FFA0    reti(), // 26
+tst_button.c:131    00C8  FFA0    reti(), // 28
+tst_button.c:132    00CA  FFA0    reti(), // 2A
+tst_button.c:133    00CC  FFA0    reti(), // 2C
+tst_button.c:134    00CE  FFA0    reti(), // 2E
+tst_button.c:135    00D0  FFA0    reti(), // 30
+tst_button.c:136    00D2  FFA0    reti(), // 32
+tst_button.c:137    00D4  FFA0    reti(), // 34
+tst_button.c:138    00D6  FFA0    reti(), // 36
+tst_button.c:139    00D8  FFA0    reti(), // 38
+tst_button.c:140    00DA  FFA0    reti(), // 3A
+tst_button.c:141    00DC  FFA0    reti(), // 3C
+tst_button.c:145    00DE  9B76    addi(sp, sp, -10), // preserves flags
+tst_button.c:146    00E0  7706    sw(r5, sp, 6),
+tst_button.c:147    00E2  6B04    sw(r2, sp, 4),
+tst_button.c:148    00E4  6302    sw(r0, sp, 2),
+tst_button.c:149    00E6  D7FF    m2f(),
+tst_button.c:152    00E8  A0E0    li16(r0, 0x03F0),
+tst_button.c:152    00EA  A00F  
+tst_button.c:153    00EC  E815    xor(r2, r0),
+tst_button.c:154    00EE  D3FF    mf2(),
+tst_button.c:156    00F0  E817    or(r2, r0),
+tst_button.c:157    00F2  D3FF    mf2(),
+tst_button.c:159    00F4  6B00    sw(r2, sp, 0),
+tst_button.c:162    00F6  23A0    lw(r0, pc, (irq_cnt - irq_isr0) * 2), label(irq_isr0)
+tst_button.c:163    00F8  8001    addi(r0, r0, 1),
+tst_button.c:164    00FA  639C    sw(r0, pc, (irq_cnt - irq_isr1) * 2), label(irq_isr1)
+tst_button.c:167    00FC  A800    li16(r2, BUTTONS_BASE_ADDR + BUTTONS_REG_STATE),
+tst_button.c:167    00FE  A80D  
+tst_button.c:168    0100  E11F    mrs(r0, r2),
+tst_button.c:170    0102  1801    andi(r0, 1),
+tst_button.c:171    0104  8030    addi(r0, r0, '0'),
+tst_button.c:175    0106  3792    lw(r5, pc, (addr_uart_print_char - anchor) * 2), label(anchor)
+tst_button.c:176    0108  9E81    addi(pc, r5, 1), // jump and link
+tst_button.c:179    010A  2B00    lw(r2, sp, 0),
+tst_button.c:180    010C  D3FF    mf2(),
+tst_button.c:182    010E  2302    lw(r0, sp, 2),
+tst_button.c:183    0110  2B04    lw(r2, sp, 4),
+tst_button.c:184    0112  3706    lw(r5, sp, 6),
+tst_button.c:185    0114  9B0A    addi(sp, sp, 10), // preserves flags
+tst_button.c:186    0116  FFA0    reti(),           // must restore interrupt enabledness
+tst_button.c:189    0118  0000    const16(0),
+tst_button.c:192    011A  0000    const16(0),
+inc/uart_print_char.h:11     011C  E7E7    push(r1),
+inc/uart_print_char.h:12     011E  E3E7    push(r0),
+inc/uart_print_char.h:14     0120  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_print_char.h:14     0122  A415  
+inc/uart_print_char.h:17     0124  E09F      mrs(r0, r1), // read UART status
+inc/uart_print_char.h:18     0126  1802      andi(r0, 2), // check tx_ready
+inc/uart_print_char.h:19     0128  FF41      jz_label(uart_print_char_wait_tx_ready) // loop until can transmit data
+inc/uart_print_char.h:21     012A  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_print_char.h:23     012C  E3E3    pop(r0),
+inc/uart_print_char.h:24     012E  E09E    msr(r1, r0), // output char to UART
+inc/uart_print_char.h:26     0130  E7E3    pop(r1),
+inc/uart_print_char.h:27     0132  9E80    addi(pc, r5, 0),
+inc/uart_print_new_line.h:10     0134  F7E7    push(r5),
+inc/uart_print_new_line.h:11     0136  E3E7    push(r0),
+inc/uart_print_new_line.h:12     0138  A01A    li(r0, '\r'), jal15_label(uart_print_char)
+inc/uart_print_new_line.h:12     013A  D400  
+inc/uart_print_new_line.h:12     013C  9EE1  
+inc/uart_print_new_line.h:13     013E  A014    li(r0, '\n'), jal15_label(uart_print_char)
+inc/uart_print_new_line.h:13     0140  D400  
+inc/uart_print_new_line.h:13     0142  9EDB  
+inc/uart_print_new_line.h:14     0144  E3E3    pop(r0),
+inc/uart_print_new_line.h:15     0146  F7E3    pop(r5),
+inc/uart_print_new_line.h:16     0148  9E80    addi(pc, r5, 0),
+inc/uart_print_pstr.h:11     014A  9B7A    addi(sp, sp, -6),
+inc/uart_print_pstr.h:12     014C  7704    sw(r5, sp, 4),
+inc/uart_print_pstr.h:13     014E  6702    sw(r1, sp, 2),
+inc/uart_print_pstr.h:14     0150  6300    sw(r0, sp, 0),
+inc/uart_print_pstr.h:16     0152  E41D    mov(r1, r0),
+inc/uart_print_pstr.h:19     0154  E0E0      lbp(r0, r1),
+inc/uart_print_pstr.h:20     0156  E017      or(r0, r0),
+inc/uart_print_pstr.h:21     0158  E101      jz_label(uart_print_pstr_1)
+inc/uart_print_pstr.h:22     015A  8481      addi(r1, r1, 1),
+inc/uart_print_pstr.h:24     015C  D7FE      jal15_label(uart_print_char)
+inc/uart_print_pstr.h:24     015E  9EBF  
+inc/uart_print_pstr.h:25     0160  BFE5      j_label(uart_print_pstr_0)
+inc/uart_print_pstr.h:28     0162  2300    lw(r0, sp, 0),
+inc/uart_print_pstr.h:29     0164  2702    lw(r1, sp, 2),
+inc/uart_print_pstr.h:30     0166  3704    lw(r5, sp, 4),
+inc/uart_print_pstr.h:31     0168  BB86    last(6),

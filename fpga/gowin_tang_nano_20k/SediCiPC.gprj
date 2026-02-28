@@ -1,0 +1,63 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW2AR-18C" pn="GW2AR-LV18QN88C8/I7">gw2ar18c-000</Device>
+    <FileList>
+        <File path="../../rtl/cpu/alu.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/alu.vh" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/cpu.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/delay.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/flags.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/genreg.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/immdecoder.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/immdecoder.vh" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/instrdecoder.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/irqs.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/memsel.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/regfile.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/regfile.vh" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/stage.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/cpu/stage.vh" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/buttons.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/debouncer.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/hwregs.vh" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/leds.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/sdcard.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/sysinfo.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/timer.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/uart.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/vga.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/vga.vh" type="file.verilog" enable="1"/>
+        <File path="src/asm.vh" type="file.verilog" enable="1"/>
+        <File path="src/board.cst" type="file.cst" enable="1"/>
+        <File path="src/clkdivider.sv" type="file.verilog" enable="1"/>
+        <File path="src/defs.vh" type="file.verilog" enable="1"/>
+        <File path="src/gowin_dpb_16KB/gowin_dpb_16KB.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_dpb_24KB/gowin_dpb_24KB.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_dpb_32KB/gowin_dpb_32KB.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_dpb_40KB/gowin_dpb_40KB.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_dpb_44KB/gowin_dpb_44KB.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_dpb_46KB/gowin_dpb_46KB.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_dpb_8KB/gowin_dpb_8KB.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_dvi_tx/gowin_dvi_tx.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_osc/gowin_osc.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_prom_font/gowin_prom_font.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_ram16sdp_font/gowin_ram16sdp_font.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_rom16_font/gowin_rom16_font.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_rpll_27to126MHz/gowin_rpll_27to126MHz.v" type="file.verilog" enable="1"/>
+        <File path="src/hdmi.v" type="file.verilog" enable="1"/>
+        <File path="src/hwconfig.vh" type="file.verilog" enable="1"/>
+        <File path="src/hwregaddrs.vh" type="file.verilog" enable="1"/>
+        <File path="src/mem.sv" type="file.verilog" enable="1"/>
+        <File path="src/ram.sv" type="file.verilog" enable="1"/>
+        <File path="src/rom.sv" type="file.verilog" enable="1"/>
+        <File path="src/romtest.vh" type="file.verilog" enable="0"/>
+        <File path="src/test0.vh" type="file.verilog" enable="0"/>
+        <File path="src/test1.vh" type="file.verilog" enable="0"/>
+        <File path="src/test2.vh" type="file.verilog" enable="0"/>
+        <File path="src/top.sv" type="file.verilog" enable="1"/>
+        <File path="src/uartboot.vh" type="file.verilog" enable="0"/>
+    </FileList>
+</Project>

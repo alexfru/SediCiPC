@@ -1,0 +1,239 @@
+tst_info.c:30     0000  A000    li16(r0, START_SP),
+tst_info.c:30     0002  A101  
+tst_info.c:31     0004  9800    addi(sp, r0, 0),
+tst_info.c:32     0006  A500    li(r1, 0x80),
+tst_info.c:33     0008  A008    li(r0, 4),
+tst_info.c:34     000A  E41E    msr(r0, r1),
+tst_info.c:38     000C  83B2    larpc15_label(r0, msg_sys_ram_colon_space)
+tst_info.c:38     000E  A003  
+tst_info.c:39     0010  D897    jal_label(uart_print_pstr)
+tst_info.c:41     0012  A004    li16(r0, SYSINFO_BASE_ADDR + SYSINFO_REG_RAM_SIZE),
+tst_info.c:41     0014  A005  
+tst_info.c:42     0016  E41F    mrs(r1, r0),
+tst_info.c:43     0018  9B78    addi(sp, sp, -8),
+tst_info.c:44     001A  E31D    mov(r0, sp),
+tst_info.c:45     001C  A800    li(r2, 0),
+tst_info.c:46     001E  D8B5    jal_label(u16toa)
+tst_info.c:47     0020  D89F    jal_label(uart_print_str)
+tst_info.c:48     0022  9B08    addi(sp, sp, 8),
+tst_info.c:50     0024  83AA    larpc15_label(r0, msg_kb_new_line)
+tst_info.c:50     0026  A003  
+tst_info.c:51     0028  D88B    jal_label(uart_print_pstr)
+tst_info.c:56     002A  83AC    larpc15_label(r0, msg_video_modes_colon_new_line)
+tst_info.c:56     002C  A003  
+tst_info.c:57     002E  D888    jal_label(uart_print_pstr)
+tst_info.c:60     0030  B002    li16(r4, VGA_BASE_ADDR + VGA_REG_MODE),
+tst_info.c:60     0032  B01D  
+tst_info.c:61     0034  F61F    mrs(r5, r4),
+tst_info.c:62     0036  F7E7    push(r5),
+tst_info.c:64     0038  AC00    li(r3, 0), // new mode = 0
+tst_info.c:67     003A  B000    li16(r4, VGA_BASE_ADDR + VGA_REG_MODE_CNT),
+tst_info.c:67     003C  B01D  
+tst_info.c:68     003E  F61F    mrs(r5, r4),
+tst_info.c:69     0040  EE9C    cmp(r3, r5),
+tst_info.c:70     0042  EE08    jgeu_label(video_mode_end_loop)
+tst_info.c:73     0044  9201    addi(r4, r4, VGA_REG_MODE - VGA_REG_MODE_CNT),
+tst_info.c:74     0046  EE1E    msr(r4, r3),
+tst_info.c:77     0048  9B78    addi(sp, sp, -8),
+tst_info.c:78     004A  E31D    mov(r0, sp),
+tst_info.c:79     004C  E59D    mov(r1, r3),
+tst_info.c:80     004E  A840    li(r2, ' '),
+tst_info.c:81     0050  D89C    jal_label(u16toa)
+tst_info.c:82     0052  D886    jal_label(uart_print_str)
+tst_info.c:83     0054  9B08    addi(sp, sp, 8),
+tst_info.c:84     0056  D861    jal_label(uart_print_space)
+tst_info.c:87     0058  921F    addi(r4, r4, VGA_REG_INFO_MODE - VGA_REG_MODE),
+tst_info.c:88     005A  E61F    mrs(r1, r4), // bit 15=text=!gfx, bit4...bit0=bits per pixel
+tst_info.c:89     005C  E7E7    push(r1), // push info, we'll need it again
+tst_info.c:92     005E  8388    larpc15_label(r0, msg_text_space)
+tst_info.c:92     0060  A003  
+tst_info.c:93     0062  E497    or(r1, r1),
+tst_info.c:94     0064  E082    js_label(mode_is_text)
+tst_info.c:95     0066  8388    larpc15_label(r0, msg_gfx_space)
+tst_info.c:95     0068  A003  
+tst_info.c:97     006A  D86A    jal_label(uart_print_pstr)
+tst_info.c:100    006C  9B78    addi(sp, sp, -8),
+tst_info.c:101    006E  9201    addi(r4, r4, VGA_REG_INFO_H_DIM - VGA_REG_INFO_MODE),
+tst_info.c:102    0070  E61F    mrs(r1, r4), // horizontal dimension
+tst_info.c:103    0072  E31D    mov(r0, sp),
+tst_info.c:104    0074  A800    li(r2, 0),
+tst_info.c:105    0076  D889    jal_label(u16toa)
+tst_info.c:106    0078  D873    jal_label(uart_print_str)
+tst_info.c:107    007A  83FE    larpc15_label(r0, msg_space_x_space)
+tst_info.c:107    007C  A003  
+tst_info.c:108    007E  D860    jal_label(uart_print_pstr)
+tst_info.c:109    0080  9201    addi(r4, r4, VGA_REG_INFO_V_DIM - VGA_REG_INFO_H_DIM),
+tst_info.c:110    0082  E31D    mov(r0, sp),
+tst_info.c:111    0084  E61F    mrs(r1, r4), // vertical dimension
+tst_info.c:112    0086  A800    li(r2, 0),
+tst_info.c:113    0088  D880    jal_label(u16toa)
+tst_info.c:114    008A  D86A    jal_label(uart_print_str)
+tst_info.c:115    008C  9B08    addi(sp, sp, 8),
+tst_info.c:118    008E  E7E3    pop(r1), // pop info
+tst_info.c:119    0090  E497    or(r1, r1),
+tst_info.c:120    0092  E342    js_label(mode_is_text2)
+tst_info.c:121    0094  83E4    larpc15_label(r0, msg_space_x_space)
+tst_info.c:121    0096  A003  
+tst_info.c:122    0098  D853    jal_label(uart_print_pstr)
+tst_info.c:123    009A  189F    andi(r1, 0x1F),
+tst_info.c:124    009C  9B78    addi(sp, sp, -8),
+tst_info.c:125    009E  E31D    mov(r0, sp),
+tst_info.c:126    00A0  A800    li(r2, 0),
+tst_info.c:127    00A2  D873    jal_label(u16toa)
+tst_info.c:128    00A4  D85D    jal_label(uart_print_str)
+tst_info.c:129    00A6  9B08    addi(sp, sp, 8),
+tst_info.c:130    00A8  83D4    larpc15_label(r0, msg_bpp)
+tst_info.c:130    00AA  A003  
+tst_info.c:131    00AC  D849    jal_label(uart_print_pstr)
+tst_info.c:134    00AE  D83D    jal_label(uart_print_new_line)
+tst_info.c:135    00B0  8D81    addi(r3, r3, 1), // new mode += 1
+tst_info.c:136    00B2  BF0D    j_label(video_mode_loop)
+tst_info.c:140    00B4  F7E3    pop(r5),
+tst_info.c:141    00B6  B002    li16(r4, VGA_BASE_ADDR + VGA_REG_MODE),
+tst_info.c:141    00B8  B01D  
+tst_info.c:142    00BA  F61E    msr(r4, r5),
+tst_info.c:146    00BC  3F80    j_abs(0),
+tst_info.c:146    00BE  0000  
+tst_info.c:150    00C0  7953    const8x8('S','y','s','t','e','m',' ','R'),
+tst_info.c:150    00C2  7473  
+tst_info.c:150    00C4  6D65  
+tst_info.c:150    00C6  5220  
+tst_info.c:151    00C8  4D41    const8x8('A','M',':',' ','\0','\0','\0','\0'),
+tst_info.c:151    00CA  203A  
+tst_info.c:151    00CC  0000  
+tst_info.c:151    00CE  0000  
+tst_info.c:153    00D0  4B20    const8x8(' ','K','B','\r','\n','\0','\0','\0'),
+tst_info.c:153    00D2  0D42  
+tst_info.c:153    00D4  000A  
+tst_info.c:153    00D6  0000  
+tst_info.c:155    00D8  6956    const8x8('V','i','d','e','o',' ','m','o'),
+tst_info.c:155    00DA  6564  
+tst_info.c:155    00DC  206F  
+tst_info.c:155    00DE  6F6D  
+tst_info.c:156    00E0  6564    const8x8('d','e','s',':','\r','\n','\0','\0'),
+tst_info.c:156    00E2  3A73  
+tst_info.c:156    00E4  0A0D  
+tst_info.c:156    00E6  0000  
+tst_info.c:158    00E8  6574    const8x8('t','e','x','t',' ','\0','\0','\0'),
+tst_info.c:158    00EA  7478  
+tst_info.c:158    00EC  0020  
+tst_info.c:158    00EE  0000  
+tst_info.c:160    00F0  7267    const8x8('g','r','a','p','h','i','c','s'),
+tst_info.c:160    00F2  7061  
+tst_info.c:160    00F4  6968  
+tst_info.c:160    00F6  7363  
+tst_info.c:161    00F8  0020    const8x2(' ','\0'),
+tst_info.c:163    00FA  7820    const8x4(' ','x',' ','\0'),
+tst_info.c:163    00FC  0020  
+tst_info.c:165    00FE  5042    const8x4('B','P','P','\0'),
+tst_info.c:165    0100  0050  
+inc/uart_print_char.h:11     0102  E7E7    push(r1),
+inc/uart_print_char.h:12     0104  E3E7    push(r0),
+inc/uart_print_char.h:14     0106  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_print_char.h:14     0108  A415  
+inc/uart_print_char.h:17     010A  E09F      mrs(r0, r1), // read UART status
+inc/uart_print_char.h:18     010C  1802      andi(r0, 2), // check tx_ready
+inc/uart_print_char.h:19     010E  FF41      jz_label(uart_print_char_wait_tx_ready) // loop until can transmit data
+inc/uart_print_char.h:21     0110  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_print_char.h:23     0112  E3E3    pop(r0),
+inc/uart_print_char.h:24     0114  E09E    msr(r1, r0), // output char to UART
+inc/uart_print_char.h:26     0116  E7E3    pop(r1),
+inc/uart_print_char.h:27     0118  9E80    addi(pc, r5, 0),
+inc/uart_print_space.h:10     011A  F7E7    push(r5),
+inc/uart_print_space.h:11     011C  E3E7    push(r0),
+inc/uart_print_space.h:12     011E  A040    li(r0, ' '),
+inc/uart_print_space.h:13     0120  D400    jal15_label(uart_print_char)
+inc/uart_print_space.h:13     0122  9EE1  
+inc/uart_print_space.h:14     0124  E3E3    pop(r0),
+inc/uart_print_space.h:15     0126  F7E3    pop(r5),
+inc/uart_print_space.h:16     0128  9E80    addi(pc, r5, 0),
+inc/uart_print_new_line.h:10     012A  F7E7    push(r5),
+inc/uart_print_new_line.h:11     012C  E3E7    push(r0),
+inc/uart_print_new_line.h:12     012E  A01A    li(r0, '\r'), jal15_label(uart_print_char)
+inc/uart_print_new_line.h:12     0130  D400  
+inc/uart_print_new_line.h:12     0132  9ED1  
+inc/uart_print_new_line.h:13     0134  A014    li(r0, '\n'), jal15_label(uart_print_char)
+inc/uart_print_new_line.h:13     0136  D400  
+inc/uart_print_new_line.h:13     0138  9ECB  
+inc/uart_print_new_line.h:14     013A  E3E3    pop(r0),
+inc/uart_print_new_line.h:15     013C  F7E3    pop(r5),
+inc/uart_print_new_line.h:16     013E  9E80    addi(pc, r5, 0),
+inc/uart_print_pstr.h:11     0140  9B7A    addi(sp, sp, -6),
+inc/uart_print_pstr.h:12     0142  7704    sw(r5, sp, 4),
+inc/uart_print_pstr.h:13     0144  6702    sw(r1, sp, 2),
+inc/uart_print_pstr.h:14     0146  6300    sw(r0, sp, 0),
+inc/uart_print_pstr.h:16     0148  E41D    mov(r1, r0),
+inc/uart_print_pstr.h:19     014A  E0E0      lbp(r0, r1),
+inc/uart_print_pstr.h:20     014C  E017      or(r0, r0),
+inc/uart_print_pstr.h:21     014E  E101      jz_label(uart_print_pstr_1)
+inc/uart_print_pstr.h:22     0150  8481      addi(r1, r1, 1),
+inc/uart_print_pstr.h:24     0152  D7FE      jal15_label(uart_print_char)
+inc/uart_print_pstr.h:24     0154  9EAF  
+inc/uart_print_pstr.h:25     0156  BFE5      j_label(uart_print_pstr_0)
+inc/uart_print_pstr.h:28     0158  2300    lw(r0, sp, 0),
+inc/uart_print_pstr.h:29     015A  2702    lw(r1, sp, 2),
+inc/uart_print_pstr.h:30     015C  3704    lw(r5, sp, 4),
+inc/uart_print_pstr.h:31     015E  BB86    last(6),
+inc/uart_print_str.h:11     0160  9B7A    addi(sp, sp, -6),
+inc/uart_print_str.h:12     0162  7704    sw(r5, sp, 4),
+inc/uart_print_str.h:13     0164  6702    sw(r1, sp, 2),
+inc/uart_print_str.h:14     0166  6300    sw(r0, sp, 0),
+inc/uart_print_str.h:16     0168  E41D    mov(r1, r0),
+inc/uart_print_str.h:19     016A  0080      lb(r0, r1, 0),
+inc/uart_print_str.h:20     016C  E017      or(r0, r0),
+inc/uart_print_str.h:21     016E  E101      jz_label(uart_print_str_1)
+inc/uart_print_str.h:22     0170  8481      addi(r1, r1, 1),
+inc/uart_print_str.h:24     0172  D7FE      jal15_label(uart_print_char)
+inc/uart_print_str.h:24     0174  9E8F  
+inc/uart_print_str.h:25     0176  BFE5      j_label(uart_print_str_0)
+inc/uart_print_str.h:28     0178  2300    lw(r0, sp, 0),
+inc/uart_print_str.h:29     017A  2702    lw(r1, sp, 2),
+inc/uart_print_str.h:30     017C  3704    lw(r5, sp, 4),
+inc/uart_print_str.h:31     017E  BB86    last(6),
+inc/u16toa.h:17     0180  2710    const16x4(10000, 1000, 100, 10), // subtrahends
+inc/u16toa.h:17     0182  03E8  
+inc/u16toa.h:17     0184  0064  
+inc/u16toa.h:17     0186  000A  
+inc/u16toa.h:18     0188  0000    const16(0),
+inc/u16toa.h:21     018A  9B76    addi(sp, sp, -10),
+inc/u16toa.h:22     018C  7708    sw(r5, sp, 8),
+inc/u16toa.h:23     018E  7306    sw(r4, sp, 6),
+inc/u16toa.h:24     0190  6F04    sw(r3, sp, 4),
+inc/u16toa.h:25     0192  6702    sw(r1, sp, 2),
+inc/u16toa.h:26     0194  6300    sw(r0, sp, 0),
+inc/u16toa.h:28     0196  EC9D    mov(r3, r1),
+inc/u16toa.h:29     0198  87E6    larpc_label(r1, u16toa_subs) // address of first subtrahend
+inc/u16toa.h:34     019A  F0E1      lwp(r4, r1),
+inc/u16toa.h:35     019C  EE1C      cmp(r3, r4),
+inc/u16toa.h:36     019E  E188      jgeu_label(u16toa_3)
+inc/u16toa.h:38     01A0  E917      or(r2, r2),
+inc/u16toa.h:39     01A2  E081      jz_label(u16toa_2)
+inc/u16toa.h:41     01A4  4800      sb(r2, r0, 0),
+inc/u16toa.h:42     01A6  8001      addi(r0, r0, 1),
+inc/u16toa.h:45     01A8  8482      addi(r1, r1, 2),
+inc/u16toa.h:46     01AA  BFDD      j_label(u16toa_1)
+inc/u16toa.h:51     01AC  F0E1      lwp(r4, r1),
+inc/u16toa.h:52     01AE  F217      or(r4, r4),
+inc/u16toa.h:53     01B0  E241      jz_label(u16toa_5)
+inc/u16toa.h:55     01B2  B7FE      li(r5, -1), // current digit
+inc/u16toa.h:57     01B4  9681        addi(r5, r5, 1),
+inc/u16toa.h:58     01B6  FFEB        csub34(),
+inc/u16toa.h:59     01B8  FF48        jnc_label(u16toa_4)
+inc/u16toa.h:61     01BA  96B0      addi(r5, r5, '0'),
+inc/u16toa.h:62     01BC  5400      sb(r5, r0, 0),
+inc/u16toa.h:63     01BE  8001      addi(r0, r0, 1),
+inc/u16toa.h:65     01C0  8482      addi(r1, r1, 2),
+inc/u16toa.h:66     01C2  BFD1      j_label(u16toa_3)
+inc/u16toa.h:71     01C4  8DB0    addi(r3, r3, '0'),
+inc/u16toa.h:72     01C6  4C00    sb(r3, r0, 0),
+inc/u16toa.h:73     01C8  8001    addi(r0, r0, 1),
+inc/u16toa.h:77     01CA  AC00    li(r3, 0),
+inc/u16toa.h:78     01CC  4C00    sb(r3, r0, 0),
+inc/u16toa.h:82     01CE  E81D    mov(r2, r0),
+inc/u16toa.h:83     01D0  2300    lw(r0, sp, 0),
+inc/u16toa.h:84     01D2  E81B    sub(r2, r0),
+inc/u16toa.h:86     01D4  2702    lw(r1, sp, 2),
+inc/u16toa.h:87     01D6  2F04    lw(r3, sp, 4),
+inc/u16toa.h:88     01D8  3306    lw(r4, sp, 6),
+inc/u16toa.h:89     01DA  3708    lw(r5, sp, 8),
+inc/u16toa.h:90     01DC  BB8A    last(10),

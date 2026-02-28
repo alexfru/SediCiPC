@@ -1,0 +1,13 @@
+[General]
+ipc_version=4
+file=gowin_rom16_font
+module=Gowin_ROM16_font
+target_device=gw2ar18c-000
+type=ssram_rom16
+version=1.0
+
+[Config]
+DEPTH=4096
+LANG=0
+MEM_FILE=../512_8_bold.mi
+WIDTH=8

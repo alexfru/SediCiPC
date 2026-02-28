@@ -1,0 +1,585 @@
+tst_sdc.c:31     0000  A000    li16(r0, START_SP),
+tst_sdc.c:31     0002  A0F9  
+tst_sdc.c:32     0004  9800    addi(sp, r0, 0),
+tst_sdc.c:33     0006  A500    li(r1, 0x80),
+tst_sdc.c:34     0008  A008    li(r0, 4),
+tst_sdc.c:35     000A  E41E    msr(r0, r1),
+tst_sdc.c:37     000C  D80A    jal_label(msg_end)
+tst_sdc.c:38     000E  4453    const8x8('S','D',' ','c','a','r','d',' '),
+tst_sdc.c:38     0010  6320  
+tst_sdc.c:38     0012  7261  
+tst_sdc.c:38     0014  2064  
+tst_sdc.c:39     0016  6976    const8x8('v','i','e','w','e','r','.','\r'),
+tst_sdc.c:39     0018  7765  
+tst_sdc.c:39     001A  7265  
+tst_sdc.c:39     001C  0D2E  
+tst_sdc.c:40     001E  000A    const8x3('\n','\0','\0'),
+tst_sdc.c:40     0020  0000  
+tst_sdc.c:42     0022  E29D    mov(r0, r5),
+tst_sdc.c:43     0024  DA02    jal_label(uart_print_pstr)
+tst_sdc.c:46     0026  B000    li16(r4, SDCARD_BASE_ADDR + SDCARD_REG_STATUS),
+tst_sdc.c:46     0028  B019  
+tst_sdc.c:47     002A  E21F    mrs(r0, r4),
+tst_sdc.c:48     002C  1801    andi(r0, 1),
+tst_sdc.c:49     002E  E2C9    jnz_label(got_card)
+tst_sdc.c:50     0030  D806    jal_label(nocard_end)
+tst_sdc.c:51     0032  6F4E    const8x8('N','o',' ','c','a','r','d','!'),
+tst_sdc.c:51     0034  6320  
+tst_sdc.c:51     0036  7261  
+tst_sdc.c:51     0038  2164  
+tst_sdc.c:52     003A  0A0D    const8x3('\r','\n','\0'),
+tst_sdc.c:52     003C  0000  
+tst_sdc.c:54     003E  E29D    mov(r0, r5),
+tst_sdc.c:55     0040  D9F4    jal_label(uart_print_pstr)
+tst_sdc.c:56     0042  D406    j15_label(done)
+tst_sdc.c:56     0044  9EDC  
+tst_sdc.c:60     0046  D844    jal_label(msg_help_end)
+tst_sdc.c:61     0048  7355    const8x8('U','s','e',' ','k','e','y','s'),
+tst_sdc.c:61     004A  2065  
+tst_sdc.c:61     004C  656B  
+tst_sdc.c:61     004E  7379  
+tst_sdc.c:62     0050  2E20    const8x8(' ','.',' ','a','n','d',' ',','),
+tst_sdc.c:62     0052  6120  
+tst_sdc.c:62     0054  646E  
+tst_sdc.c:62     0056  2C20  
+tst_sdc.c:63     0058  7420    const8x8(' ','t','o',' ','a','d','v','a'),
+tst_sdc.c:63     005A  206F  
+tst_sdc.c:63     005C  6461  
+tst_sdc.c:63     005E  6176  
+tst_sdc.c:64     0060  636E    const8x8('n','c','e',' ','1',' ','s','e'),
+tst_sdc.c:64     0062  2065  
+tst_sdc.c:64     0064  2031  
+tst_sdc.c:64     0066  6573  
+tst_sdc.c:65     0068  7463    const8x8('c','t','o','r',' ','f','o','r'),
+tst_sdc.c:65     006A  726F  
+tst_sdc.c:65     006C  6620  
+tst_sdc.c:65     006E  726F  
+tst_sdc.c:66     0070  6177    const8x8('w','a','r','d',' ','o','r',' '),
+tst_sdc.c:66     0072  6472  
+tst_sdc.c:66     0074  6F20  
+tst_sdc.c:66     0076  2072  
+tst_sdc.c:67     0078  6162    const8x8('b','a','c','k','w','a','r','d'),
+tst_sdc.c:67     007A  6B63  
+tst_sdc.c:67     007C  6177  
+tst_sdc.c:67     007E  6472  
+tst_sdc.c:68     0080  0D2E    const8x8('.','\r','\n','U','s','e',' ','>'),
+tst_sdc.c:68     0082  550A  
+tst_sdc.c:68     0084  6573  
+tst_sdc.c:68     0086  3E20  
+tst_sdc.c:69     0088  6120    const8x8(' ','a','n','d',' ','<',' ','t'),
+tst_sdc.c:69     008A  646E  
+tst_sdc.c:69     008C  3C20  
+tst_sdc.c:69     008E  7420  
+tst_sdc.c:70     0090  206F    const8x8('o',' ','a','d','v','a','n','c'),
+tst_sdc.c:70     0092  6461  
+tst_sdc.c:70     0094  6176  
+tst_sdc.c:70     0096  636E  
+tst_sdc.c:71     0098  2065    const8x8('e',' ','0','x','1','0',' ','s'),
+tst_sdc.c:71     009A  7830  
+tst_sdc.c:71     009C  3031  
+tst_sdc.c:71     009E  7320  
+tst_sdc.c:72     00A0  6365    const8x8('e','c','t','o','r','s',' ','f'),
+tst_sdc.c:72     00A2  6F74  
+tst_sdc.c:72     00A4  7372  
+tst_sdc.c:72     00A6  6620  
+tst_sdc.c:73     00A8  726F    const8x8('o','r','w','a','r','d',' ','o'),
+tst_sdc.c:73     00AA  6177  
+tst_sdc.c:73     00AC  6472  
+tst_sdc.c:73     00AE  6F20  
+tst_sdc.c:74     00B0  2072    const8x8('r',' ','b','a','c','k','w','a'),
+tst_sdc.c:74     00B2  6162  
+tst_sdc.c:74     00B4  6B63  
+tst_sdc.c:74     00B6  6177  
+tst_sdc.c:75     00B8  6472    const8x8('r','d','.','\r','\n','U','s','e'),
+tst_sdc.c:75     00BA  0D2E  
+tst_sdc.c:75     00BC  550A  
+tst_sdc.c:75     00BE  6573  
+tst_sdc.c:76     00C0  7120    const8x8(' ','q',' ','t','o',' ','q','u'),
+tst_sdc.c:76     00C2  7420  
+tst_sdc.c:76     00C4  206F  
+tst_sdc.c:76     00C6  7571  
+tst_sdc.c:77     00C8  7469    const8x8('i','t','.','\r','\n','\0','\0','\0'),
+tst_sdc.c:77     00CA  0D2E  
+tst_sdc.c:77     00CC  000A  
+tst_sdc.c:77     00CE  0000  
+tst_sdc.c:79     00D0  E29D    mov(r0, r5),
+tst_sdc.c:80     00D2  D9AB    jal_label(uart_print_pstr)
+tst_sdc.c:88     00D4  9205    addi(r4, r4, SDCARD_REG_CAPACITY31_16 - SDCARD_REG_STATUS),
+tst_sdc.c:89     00D6  E21F    mrs(r0, r4),
+tst_sdc.c:90     00D8  E01C    cmp(r0, 32), // check bits 31...16 if there's 1GB or more
+tst_sdc.c:91     00DA  E0C0    jlu_label(capacity_mb)
+tst_sdc.c:92     00DC  C80B    sri(r0, 5), // r0 = capacity in GB
+tst_sdc.c:93     00DE  B08E    li(r4, 'G'),
+tst_sdc.c:94     00E0  BC19    j_label(print_capacity)
+tst_sdc.c:96     00E2  927F    addi(r4, r4, SDCARD_REG_CAPACITY15_0 - SDCARD_REG_CAPACITY31_16),
+tst_sdc.c:97     00E4  E61F    mrs(r1, r4),
+tst_sdc.c:98     00E6  CC0B    sli(r0, 5),
+tst_sdc.c:99     00E8  C897    sri(r1, 11),
+tst_sdc.c:100    00EA  E097    or(r0, r1), // r0 = capacity in MB
+tst_sdc.c:101    00EC  B09A    li(r4, 'M'),
+tst_sdc.c:105    00EE  D869    jal_label(uart_print_dec)
+tst_sdc.c:106    00F0  E21D    mov(r0, r4),
+tst_sdc.c:107    00F2  D97F    jal_label(uart_print_char)
+tst_sdc.c:108    00F4  A084    li(r0, 'B'),
+tst_sdc.c:109    00F6  D97D    jal_label(uart_print_char)
+tst_sdc.c:110    00F8  D9A8    jal_label(uart_print_new_line)
+tst_sdc.c:115    00FA  9B7C    addi(sp, sp, -4),
+tst_sdc.c:116    00FC  A000    li(r0, 0),
+tst_sdc.c:117    00FE  6302    sw(r0, sp, 2), // LBA31...16
+tst_sdc.c:118    0100  6300    sw(r0, sp, 0), // LBA15...0
+tst_sdc.c:123    0102  D804    jal_label(lba_end)
+tst_sdc.c:124    0104  424C    const8x8('L','B','A',':','0','x','\0','\0'),
+tst_sdc.c:124    0106  3A41  
+tst_sdc.c:124    0108  7830  
+tst_sdc.c:124    010A  0000  
+tst_sdc.c:126    010C  E29D    mov(r0, r5),
+tst_sdc.c:127    010E  D98D    jal_label(uart_print_pstr)
+tst_sdc.c:129    0110  2302    lw(r0, sp, 2), // LBA31...16
+tst_sdc.c:130    0112  D848    jal_label(uart_print_4_hex_digits)
+tst_sdc.c:131    0114  2300    lw(r0, sp, 0), // LBA15...0
+tst_sdc.c:132    0116  D846    jal_label(uart_print_4_hex_digits)
+tst_sdc.c:133    0118  D998    jal_label(uart_print_new_line)
+tst_sdc.c:136    011A  A000    li16(r0, SECTOR_BUF),
+tst_sdc.c:136    011C  A0F9  
+tst_sdc.c:137    011E  2700    lw(r1, sp, 0), // LBA15...0
+tst_sdc.c:138    0120  2B02    lw(r2, sp, 2), // LBA31...16
+tst_sdc.c:139    0122  D8E1    jal_label(read_sector)
+tst_sdc.c:140    0124  E017    or(r0, r0),
+tst_sdc.c:141    0126  E301    jz_label(read_success)
+tst_sdc.c:142    0128  F01D    mov(r4, r0),
+tst_sdc.c:143    012A  D804    jal_label(err_end)
+tst_sdc.c:144    012C  7245    const8x8('E','r','r',':','0','x','\0','\0'),
+tst_sdc.c:144    012E  3A72  
+tst_sdc.c:144    0130  7830  
+tst_sdc.c:144    0132  0000  
+tst_sdc.c:146    0134  E29D    mov(r0, r5),
+tst_sdc.c:147    0136  D979    jal_label(uart_print_pstr)
+tst_sdc.c:148    0138  E21D    mov(r0, r4),
+tst_sdc.c:149    013A  D834    jal_label(uart_print_4_hex_digits)
+tst_sdc.c:150    013C  D986    jal_label(uart_print_new_line)
+tst_sdc.c:151    013E  BC0D    j_label(wait_for_input)
+tst_sdc.c:155    0140  A000    li16(r0, SECTOR_BUF),
+tst_sdc.c:155    0142  A0F9  
+tst_sdc.c:156    0144  D890    jal_label(uart_print_sector)
+tst_sdc.c:162    0146  A000    li(r0, 0),
+tst_sdc.c:163    0148  D993    jal_label(uart_get_char)
+tst_sdc.c:165    014A  5C2C    cmpi(r0, ','),
+tst_sdc.c:166    014C  E209    jne_label(try_comma)
+tst_sdc.c:167    014E  2700    lw(r1, sp, 0), // LBA15...0
+tst_sdc.c:168    0150  2B02    lw(r2, sp, 2), // LBA31...16
+tst_sdc.c:169    0152  84FF    addi(r1, r1, -1),
+tst_sdc.c:170    0154  BD7E    adcz(r2),
+tst_sdc.c:171    0156  897F    addi(r2, r2, -1), // LBA -= 1
+tst_sdc.c:172    0158  6700    sw(r1, sp, 0), // LBA15...0
+tst_sdc.c:173    015A  6B02    sw(r2, sp, 2), // LBA31...16
+tst_sdc.c:174    015C  BF49    j_label(print_sector)
+tst_sdc.c:178    015E  5C2E    cmpi(r0, '.'),
+tst_sdc.c:179    0160  E1C9    jne_label(try_less)
+tst_sdc.c:180    0162  2700    lw(r1, sp, 0), // LBA15...0
+tst_sdc.c:181    0164  2B02    lw(r2, sp, 2), // LBA31...16
+tst_sdc.c:182    0166  8481    addi(r1, r1, 1),
+tst_sdc.c:183    0168  BD7E    adcz(r2), // LBA += 1
+tst_sdc.c:184    016A  6700    sw(r1, sp, 0), // LBA15...0
+tst_sdc.c:185    016C  6B02    sw(r2, sp, 2), // LBA31...16
+tst_sdc.c:186    016E  BF25    j_label(print_sector)
+tst_sdc.c:190    0170  5C3C    cmpi(r0, '<'),
+tst_sdc.c:191    0172  E209    jne_label(try_greater)
+tst_sdc.c:192    0174  2700    lw(r1, sp, 0), // LBA15...0
+tst_sdc.c:193    0176  2B02    lw(r2, sp, 2), // LBA31...16
+tst_sdc.c:194    0178  84F0    addi(r1, r1, -16),
+tst_sdc.c:195    017A  BD7E    adcz(r2),
+tst_sdc.c:196    017C  897F    addi(r2, r2, -1), // LBA -= 16
+tst_sdc.c:197    017E  6700    sw(r1, sp, 0), // LBA15...0
+tst_sdc.c:198    0180  6B02    sw(r2, sp, 2), // LBA31...16
+tst_sdc.c:199    0182  BEFD    j_label(print_sector)
+tst_sdc.c:203    0184  5C3E    cmpi(r0, '>'),
+tst_sdc.c:204    0186  E1C9    jne_label(try_q)
+tst_sdc.c:205    0188  2700    lw(r1, sp, 0), // LBA15...0
+tst_sdc.c:206    018A  2B02    lw(r2, sp, 2), // LBA31...16
+tst_sdc.c:207    018C  8490    addi(r1, r1, 16),
+tst_sdc.c:208    018E  BD7E    adcz(r2), // LBA += 16
+tst_sdc.c:209    0190  6700    sw(r1, sp, 0), // LBA15...0
+tst_sdc.c:210    0192  6B02    sw(r2, sp, 2), // LBA31...16
+tst_sdc.c:211    0194  BED9    j_label(print_sector)
+tst_sdc.c:215    0196  B4E2    cmpi9(r0, 'q'),
+tst_sdc.c:215    0198  E29C  
+tst_sdc.c:216    019A  E041    je_label(quit)
+tst_sdc.c:217    019C  BF51    j_label(wait_for_input)
+tst_sdc.c:221    019E  9B04    addi(sp, sp, 4),
+tst_sdc.c:226    01A0  3F80    j_abs(0),
+tst_sdc.c:226    01A2  0000  
+tst_sdc.c:231    01A4  9B72    addi(sp, sp, -14),
+tst_sdc.c:233    01A6  7706    sw(r5, sp, 6),
+tst_sdc.c:234    01A8  6B04    sw(r2, sp, 4),
+tst_sdc.c:235    01AA  6702    sw(r1, sp, 2),
+tst_sdc.c:236    01AC  6300    sw(r0, sp, 0),
+tst_sdc.c:239    01AE  E41D    mov(r1, r0),
+tst_sdc.c:241    01B0  8308    addi(r0, sp, 8),
+tst_sdc.c:246    01B2  A860    li(r2, '0'),
+tst_sdc.c:247    01B4  D8F9    jal_label(u16toh)
+tst_sdc.c:249    01B6  D929    jal_label(uart_print_str)
+tst_sdc.c:251    01B8  2300    lw(r0, sp, 0),
+tst_sdc.c:252    01BA  2702    lw(r1, sp, 2),
+tst_sdc.c:253    01BC  2B04    lw(r2, sp, 4),
+tst_sdc.c:254    01BE  3706    lw(r5, sp, 6),
+tst_sdc.c:255    01C0  BB8E    last(14),
+tst_sdc.c:260    01C2  9B72    addi(sp, sp, -14),
+tst_sdc.c:262    01C4  7706    sw(r5, sp, 6),
+tst_sdc.c:263    01C6  6B04    sw(r2, sp, 4),
+tst_sdc.c:264    01C8  6702    sw(r1, sp, 2),
+tst_sdc.c:265    01CA  6300    sw(r0, sp, 0),
+tst_sdc.c:268    01CC  E41D    mov(r1, r0),
+tst_sdc.c:270    01CE  8308    addi(r0, sp, 8),
+tst_sdc.c:275    01D0  A800    li(r2, 0),
+tst_sdc.c:276    01D2  D8C0    jal_label(u16toa)
+tst_sdc.c:278    01D4  D91A    jal_label(uart_print_str)
+tst_sdc.c:280    01D6  2300    lw(r0, sp, 0),
+tst_sdc.c:281    01D8  2702    lw(r1, sp, 2),
+tst_sdc.c:282    01DA  2B04    lw(r2, sp, 4),
+tst_sdc.c:283    01DC  3706    lw(r5, sp, 6),
+tst_sdc.c:284    01DE  BB8E    last(14),
+tst_sdc.c:289    01E0  9B72    addi(sp, sp, -14),
+tst_sdc.c:291    01E2  7706    sw(r5, sp, 6),
+tst_sdc.c:292    01E4  6B04    sw(r2, sp, 4),
+tst_sdc.c:293    01E6  6702    sw(r1, sp, 2),
+tst_sdc.c:294    01E8  6300    sw(r0, sp, 0),
+tst_sdc.c:297    01EA  E41D    mov(r1, r0),
+tst_sdc.c:299    01EC  8308    addi(r0, sp, 8),
+tst_sdc.c:304    01EE  A860    li(r2, '0'),
+tst_sdc.c:305    01F0  D8DB    jal_label(u16toh)
+tst_sdc.c:307    01F2  0309    lb(r0, sp, 8 + 1),
+tst_sdc.c:308    01F4  D8FE    jal_label(uart_print_char)
+tst_sdc.c:309    01F6  030A    lb(r0, sp, 8 + 2),
+tst_sdc.c:310    01F8  D8FC    jal_label(uart_print_char)
+tst_sdc.c:315    01FA  2300    lw(r0, sp, 0),
+tst_sdc.c:316    01FC  2702    lw(r1, sp, 2),
+tst_sdc.c:317    01FE  2B04    lw(r2, sp, 4),
+tst_sdc.c:318    0200  3706    lw(r5, sp, 6),
+tst_sdc.c:319    0202  BB8E    last(14),
+tst_sdc.c:325    0204  9B6E    addi(sp, sp, -18),
+tst_sdc.c:327    0206  770A    sw(r5, sp, 10),
+tst_sdc.c:328    0208  7308    sw(r4, sp, 8),
+tst_sdc.c:329    020A  6F06    sw(r3, sp, 6),
+tst_sdc.c:330    020C  6B04    sw(r2, sp, 4),
+tst_sdc.c:331    020E  6702    sw(r1, sp, 2),
+tst_sdc.c:332    0210  6300    sw(r0, sp, 0),
+tst_sdc.c:334    0212  F01D    mov(r4, r0),
+tst_sdc.c:335    0214  EC9D    mov(r3, r1),
+tst_sdc.c:339    0216  830C    addi(r0, sp, 12),
+tst_sdc.c:341    0218  0600    lb(r1, r4, 0),
+tst_sdc.c:342    021A  9201    addi(r4, r4, 1),
+tst_sdc.c:347    021C  A860    li(r2, '0'),
+tst_sdc.c:348    021E  D8C4    jal_label(u16toh)
+tst_sdc.c:350    0220  030E    lb(r0, sp, 12 + 2),
+tst_sdc.c:351    0222  D8E7    jal_label(uart_print_char)
+tst_sdc.c:352    0224  030F    lb(r0, sp, 12 + 3),
+tst_sdc.c:353    0226  D8E5    jal_label(uart_print_char)
+tst_sdc.c:355    0228  8DFF    addi(r3, r3, -1),
+tst_sdc.c:356    022A  FD49    jnz_label(uart_print_hex_bytes_loop)
+tst_sdc.c:358    022C  2300    lw(r0, sp, 0),
+tst_sdc.c:359    022E  2702    lw(r1, sp, 2),
+tst_sdc.c:360    0230  2B04    lw(r2, sp, 4),
+tst_sdc.c:361    0232  2F06    lw(r3, sp, 6),
+tst_sdc.c:362    0234  3308    lw(r4, sp, 8),
+tst_sdc.c:363    0236  370A    lw(r5, sp, 10),
+tst_sdc.c:364    0238  BB92    last(18),
+tst_sdc.c:370    023A  9B78    addi(sp, sp, -8),
+tst_sdc.c:371    023C  7706    sw(r5, sp, 6),
+tst_sdc.c:372    023E  7304    sw(r4, sp, 4),
+tst_sdc.c:373    0240  6702    sw(r1, sp, 2),
+tst_sdc.c:374    0242  6300    sw(r0, sp, 0),
+tst_sdc.c:376    0244  F01D    mov(r4, r0),
+tst_sdc.c:379    0246  0200    lb(r0, r4, 0),
+tst_sdc.c:380    0248  9201    addi(r4, r4, 1),
+tst_sdc.c:382    024A  5C20    cmpi(r0, ' '),
+tst_sdc.c:383    024C  E0C0    jlu_label(uart_print_ascii_filler)
+tst_sdc.c:384    024E  E3CE    sxtb(r0),
+tst_sdc.c:385    0250  E017    or(r0, r0),
+tst_sdc.c:386    0252  E04A    jns_label(uart_print_ascii_print)
+tst_sdc.c:388    0254  A05C    li(r0, '.'), // substitute '.' for non-ASCII chars
+tst_sdc.c:391    0256  D8CD    jal_label(uart_print_char)
+tst_sdc.c:392    0258  84FF    addi(r1, r1, -1),
+tst_sdc.c:393    025A  FD49    jnz_label(uart_print_ascii_loop)
+tst_sdc.c:395    025C  2300    lw(r0, sp, 0),
+tst_sdc.c:396    025E  2702    lw(r1, sp, 2),
+tst_sdc.c:397    0260  3304    lw(r4, sp, 4),
+tst_sdc.c:398    0262  3706    lw(r5, sp, 6),
+tst_sdc.c:399    0264  BB88    last(8),
+tst_sdc.c:404    0266  9B72    addi(sp, sp, -14),
+tst_sdc.c:406    0268  770A    sw(r5, sp, 10),
+tst_sdc.c:407    026A  7308    sw(r4, sp, 8),
+tst_sdc.c:408    026C  6F06    sw(r3, sp, 6),
+tst_sdc.c:409    026E  6B04    sw(r2, sp, 4),
+tst_sdc.c:410    0270  6702    sw(r1, sp, 2),
+tst_sdc.c:411    0272  6300    sw(r0, sp, 0), // buffer
+tst_sdc.c:413    0274  B430    li(r5, 24),
+tst_sdc.c:414    0276  770C    sw(r5, sp, 12), // cnt
+tst_sdc.c:415    0278  A800    li(r2, 0), // ofs16
+tst_sdc.c:416    027A  AC00    li16(r3, 0x180), // ofs8
+tst_sdc.c:416    027C  AC07  
+tst_sdc.c:417    027E  B000    li(r4, 0), // third
+tst_sdc.c:421    0280  E11D    mov(r0, r2), // ofs16
+tst_sdc.c:422    0282  DFAE    jal_label(uart_print_3_hex_digits)
+tst_sdc.c:423    0284  D8ED    jal_label(uart_print_space)
+tst_sdc.c:425    0286  3700    lw(r5, sp, 0), // buffer
+tst_sdc.c:426    0288  E29A    add(r0, r5), // buffer + ofs16
+tst_sdc.c:427    028A  A410    li(r1, 8),
+tst_sdc.c:428    028C  DFBB    jal_label(uart_print_hex_bytes)
+tst_sdc.c:429    028E  D8E8    jal_label(uart_print_space)
+tst_sdc.c:430    0290  8008    addi(r0, r0, 8),
+tst_sdc.c:431    0292  DFB8    jal_label(uart_print_hex_bytes)
+tst_sdc.c:432    0294  D8E5    jal_label(uart_print_space)
+tst_sdc.c:433    0296  8078    addi(r0, r0, -8),
+tst_sdc.c:434    0298  A420    li(r1, 16),
+tst_sdc.c:435    029A  DFCF    jal_label(uart_print_ascii)
+tst_sdc.c:439    029C  A0F8    li(r0, '|'),
+tst_sdc.c:440    029E  D8A9    jal_label(uart_print_char)
+tst_sdc.c:442    02A0  8910    addi(r2, r2, 16), // ofs16 += 16
+tst_sdc.c:444    02A2  F217    or(r4, r4), // third
+tst_sdc.c:445    02A4  E1C9    jnz_label(uart_print_sector_8)
+tst_sdc.c:448    02A6  A020    li(r0, 16),
+tst_sdc.c:450    02A8  D8DB    jal_label(uart_print_space)
+tst_sdc.c:451    02AA  807F    addi(r0, r0, -1),
+tst_sdc.c:452    02AC  FF49    jnz_label(uart_print_sector_third_spaces)
+tst_sdc.c:454    02AE  E19D    mov(r0, r3), // ofs8
+tst_sdc.c:455    02B0  DF97    jal_label(uart_print_3_hex_digits)
+tst_sdc.c:456    02B2  BC25    j_label(uart_print_sector_third)
+tst_sdc.c:460    02B4  3700    lw(r5, sp, 0), // buffer
+tst_sdc.c:461    02B6  E19D    mov(r0, r3), // ofs8
+tst_sdc.c:462    02B8  E29A    add(r0, r5), // buffer + ofs8
+tst_sdc.c:463    02BA  A410    li(r1, 8),
+tst_sdc.c:464    02BC  DFA3    jal_label(uart_print_hex_bytes)
+tst_sdc.c:465    02BE  D8D0    jal_label(uart_print_space)
+tst_sdc.c:467    02C0  DFBC    jal_label(uart_print_ascii)
+tst_sdc.c:468    02C2  D8CE    jal_label(uart_print_space)
+tst_sdc.c:469    02C4  8D88    addi(r3, r3, 8), // ofs8 += 8
+tst_sdc.c:473    02C6  9201    addi(r4, r4, 1), // ++third
+tst_sdc.c:474    02C8  5E03    cmpi(r4, 3),
+tst_sdc.c:475    02CA  E040    jlu_label(uart_print_sector_new_line)
+tst_sdc.c:476    02CC  B000    li(r4, 0), // third = 0
+tst_sdc.c:480    02CE  D8BD    jal_label(uart_print_new_line)
+tst_sdc.c:482    02D0  370C    lw(r5, sp, 12), // cnt
+tst_sdc.c:483    02D2  96FF    addi(r5, r5, -1),
+tst_sdc.c:484    02D4  770C    sw(r5, sp, 12),
+tst_sdc.c:485    02D6  F509    jnz_label(uart_print_sector_loop)
+tst_sdc.c:487    02D8  2300    lw(r0, sp, 0),
+tst_sdc.c:488    02DA  2702    lw(r1, sp, 2),
+tst_sdc.c:489    02DC  2B04    lw(r2, sp, 4),
+tst_sdc.c:490    02DE  2F06    lw(r3, sp, 6),
+tst_sdc.c:491    02E0  3308    lw(r4, sp, 8),
+tst_sdc.c:492    02E2  370A    lw(r5, sp, 10),
+tst_sdc.c:493    02E4  BB8E    last(14),
+tst_sdc.c:501    02E6  9B78    addi(sp, sp, -8),
+tst_sdc.c:502    02E8  7306    sw(r4, sp, 6),
+tst_sdc.c:503    02EA  6F04    sw(r3, sp, 4),
+tst_sdc.c:504    02EC  6B02    sw(r2, sp, 2),
+tst_sdc.c:505    02EE  6700    sw(r1, sp, 0),
+tst_sdc.c:508    02F0  B000    li16(r4, SDCARD_BASE_ADDR + SDCARD_REG_STATUS),
+tst_sdc.c:508    02F2  B019  
+tst_sdc.c:510    02F4  EE1F    mrs(r3, r4),
+tst_sdc.c:511    02F6  1981    andi(r3, 1),
+tst_sdc.c:512    02F8  FF41    jz_label(read_sector_wait4ready)
+tst_sdc.c:515    02FA  9206    addi(r4, r4, SDCARD_REG_ADDR15_0 - SDCARD_REG_STATUS),
+tst_sdc.c:516    02FC  E61E    msr(r4, r1),
+tst_sdc.c:517    02FE  9201    addi(r4, r4, SDCARD_REG_ADDR31_16 - SDCARD_REG_ADDR15_0),
+tst_sdc.c:518    0300  EA1E    msr(r4, r2),
+tst_sdc.c:521    0302  927A    addi(r4, r4, SDCARD_REG_CMD - SDCARD_REG_ADDR31_16),
+tst_sdc.c:522    0304  AC00    li(r3, 0),
+tst_sdc.c:523    0306  EE1E    msr(r4, r3),
+tst_sdc.c:526    0308  927F    addi(r4, r4, SDCARD_REG_STATUS - SDCARD_REG_CMD),
+tst_sdc.c:527    030A  8E02    addi(r3, r4, SDCARD_REG_DATA - SDCARD_REG_STATUS),
+tst_sdc.c:528    030C  A800    li16(r2, 512),
+tst_sdc.c:528    030E  A809  
+tst_sdc.c:534    0310  E61F    mrs(r1, r4),
+tst_sdc.c:535    0312  1883    andi(r1, 3), // data byte is ready or card is ready?
+tst_sdc.c:536    0314  FF41    jz_label(read_sector_wait4byte_or_error) // loop while none ready
+tst_sdc.c:537    0316  1882    andi(r1, 2),
+tst_sdc.c:538    0318  E189    jnz_label(read_sector_after_1st_byte) // get more bytes if byte ready
+tst_sdc.c:540    031A  9203    addi(r4, r4, SDCARD_REG_ERROR - SDCARD_REG_STATUS),
+tst_sdc.c:541    031C  E21F    mrs(r0, r4),
+tst_sdc.c:542    031E  BC41    j_label(read_sector_done)
+tst_sdc.c:545    0320  E61F    mrs(r1, r4),
+tst_sdc.c:546    0322  1882    andi(r1, 2),
+tst_sdc.c:547    0324  FF41    jz_label(read_sector_wait4byte)
+tst_sdc.c:549    0326  E59F    mrs(r1, r3),
+tst_sdc.c:550    0328  4400    sb(r1, r0, 0),
+tst_sdc.c:551    032A  8001    addi(r0, r0, 1),
+tst_sdc.c:552    032C  897F    addi(r2, r2, -1),
+tst_sdc.c:553    032E  FE09    jnz_label(read_sector_wait4byte)
+tst_sdc.c:556    0330  A804    li(r2, 2),
+tst_sdc.c:558    0332  E61F    mrs(r1, r4),
+tst_sdc.c:559    0334  1882    andi(r1, 2),
+tst_sdc.c:560    0336  FF41    jz_label(read_sector_wait4crc)
+tst_sdc.c:561    0338  E59F    mrs(r1, r3),
+tst_sdc.c:562    033A  897F    addi(r2, r2, -1),
+tst_sdc.c:563    033C  FE89    jnz_label(read_sector_wait4crc)
+tst_sdc.c:565    033E  A000    li(r0, 0), // success
+tst_sdc.c:568    0340  2700    lw(r1, sp, 0),
+tst_sdc.c:569    0342  2B02    lw(r2, sp, 2),
+tst_sdc.c:570    0344  2F04    lw(r3, sp, 4),
+tst_sdc.c:571    0346  3306    lw(r4, sp, 6),
+tst_sdc.c:572    0348  BB88    last(8),
+inc/u16toa.h:17     034A  2710    const16x4(10000, 1000, 100, 10), // subtrahends
+inc/u16toa.h:17     034C  03E8  
+inc/u16toa.h:17     034E  0064  
+inc/u16toa.h:17     0350  000A  
+inc/u16toa.h:18     0352  0000    const16(0),
+inc/u16toa.h:21     0354  9B76    addi(sp, sp, -10),
+inc/u16toa.h:22     0356  7708    sw(r5, sp, 8),
+inc/u16toa.h:23     0358  7306    sw(r4, sp, 6),
+inc/u16toa.h:24     035A  6F04    sw(r3, sp, 4),
+inc/u16toa.h:25     035C  6702    sw(r1, sp, 2),
+inc/u16toa.h:26     035E  6300    sw(r0, sp, 0),
+inc/u16toa.h:28     0360  EC9D    mov(r3, r1),
+inc/u16toa.h:29     0362  87E6    larpc_label(r1, u16toa_subs) // address of first subtrahend
+inc/u16toa.h:34     0364  F0E1      lwp(r4, r1),
+inc/u16toa.h:35     0366  EE1C      cmp(r3, r4),
+inc/u16toa.h:36     0368  E188      jgeu_label(u16toa_3)
+inc/u16toa.h:38     036A  E917      or(r2, r2),
+inc/u16toa.h:39     036C  E081      jz_label(u16toa_2)
+inc/u16toa.h:41     036E  4800      sb(r2, r0, 0),
+inc/u16toa.h:42     0370  8001      addi(r0, r0, 1),
+inc/u16toa.h:45     0372  8482      addi(r1, r1, 2),
+inc/u16toa.h:46     0374  BFDD      j_label(u16toa_1)
+inc/u16toa.h:51     0376  F0E1      lwp(r4, r1),
+inc/u16toa.h:52     0378  F217      or(r4, r4),
+inc/u16toa.h:53     037A  E241      jz_label(u16toa_5)
+inc/u16toa.h:55     037C  B7FE      li(r5, -1), // current digit
+inc/u16toa.h:57     037E  9681        addi(r5, r5, 1),
+inc/u16toa.h:58     0380  FFEB        csub34(),
+inc/u16toa.h:59     0382  FF48        jnc_label(u16toa_4)
+inc/u16toa.h:61     0384  96B0      addi(r5, r5, '0'),
+inc/u16toa.h:62     0386  5400      sb(r5, r0, 0),
+inc/u16toa.h:63     0388  8001      addi(r0, r0, 1),
+inc/u16toa.h:65     038A  8482      addi(r1, r1, 2),
+inc/u16toa.h:66     038C  BFD1      j_label(u16toa_3)
+inc/u16toa.h:71     038E  8DB0    addi(r3, r3, '0'),
+inc/u16toa.h:72     0390  4C00    sb(r3, r0, 0),
+inc/u16toa.h:73     0392  8001    addi(r0, r0, 1),
+inc/u16toa.h:77     0394  AC00    li(r3, 0),
+inc/u16toa.h:78     0396  4C00    sb(r3, r0, 0),
+inc/u16toa.h:82     0398  E81D    mov(r2, r0),
+inc/u16toa.h:83     039A  2300    lw(r0, sp, 0),
+inc/u16toa.h:84     039C  E81B    sub(r2, r0),
+inc/u16toa.h:86     039E  2702    lw(r1, sp, 2),
+inc/u16toa.h:87     03A0  2F04    lw(r3, sp, 4),
+inc/u16toa.h:88     03A2  3306    lw(r4, sp, 6),
+inc/u16toa.h:89     03A4  3708    lw(r5, sp, 8),
+inc/u16toa.h:90     03A6  BB8A    last(10),
+inc/u16toh.h:17     03A8  9B7A    addi(sp, sp, -6),
+inc/u16toh.h:18     03AA  7304    sw(r4, sp, 4),
+inc/u16toh.h:19     03AC  6F02    sw(r3, sp, 2),
+inc/u16toh.h:20     03AE  6300    sw(r0, sp, 0),
+inc/u16toh.h:22     03B0  AC06    li(r3, 3),
+inc/u16toh.h:23     03B2  B0FE    li16(r4, 0xFFF),
+inc/u16toh.h:23     03B4  B03F  
+inc/u16toh.h:28     03B6  E61C      cmp(r1, r4),
+inc/u16toh.h:29     03B8  E24B      jgu_label(u16toh_3)
+inc/u16toh.h:30     03BA  ED97      or(r3, r3),
+inc/u16toh.h:31     03BC  E1C1      jz_label(u16toh_3)
+inc/u16toh.h:33     03BE  E917      or(r2, r2),
+inc/u16toh.h:34     03C0  E081      jz_label(u16toh_2)
+inc/u16toh.h:36     03C2  4800      sb(r2, r0, 0),
+inc/u16toh.h:37     03C4  8001      addi(r0, r0, 1),
+inc/u16toh.h:40     03C6  CC89      sli(r1, 4),
+inc/u16toh.h:41     03C8  8DFF      addi(r3, r3, -1),
+inc/u16toh.h:42     03CA  BFD5      j_label(u16toh_1)
+inc/u16toh.h:47     03CC  C489      rli(r1, 4),
+inc/u16toh.h:48     03CE  F09D      mov(r4, r1),
+inc/u16toh.h:49     03D0  1A0F      andi(r4, 0xF),
+inc/u16toh.h:51     03D2  5E0A      cmpi(r4, 10),
+inc/u16toh.h:52     03D4  E048      jgeu_label(u16toh_4)
+inc/u16toh.h:53     03D6  9279      addi(r4, r4, -7),
+inc/u16toh.h:55     03D8  9237      addi(r4, r4, 'A' - 10),
+inc/u16toh.h:57     03DA  5000      sb(r4, r0, 0),
+inc/u16toh.h:58     03DC  8001      addi(r0, r0, 1),
+inc/u16toh.h:60     03DE  8DFF      addi(r3, r3, -1),
+inc/u16toh.h:61     03E0  FD4A      jns_label(u16toh_3)
+inc/u16toh.h:65     03E2  B000    li(r4, 0),
+inc/u16toh.h:66     03E4  5000    sb(r4, r0, 0),
+inc/u16toh.h:70     03E6  E81D    mov(r2, r0),
+inc/u16toh.h:71     03E8  2300    lw(r0, sp, 0),
+inc/u16toh.h:72     03EA  E81B    sub(r2, r0),
+inc/u16toh.h:74     03EC  2F02    lw(r3, sp, 2),
+inc/u16toh.h:75     03EE  3304    lw(r4, sp, 4),
+inc/u16toh.h:76     03F0  BB86    last(6),
+inc/uart_print_char.h:11     03F2  E7E7    push(r1),
+inc/uart_print_char.h:12     03F4  E3E7    push(r0),
+inc/uart_print_char.h:14     03F6  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_print_char.h:14     03F8  A415  
+inc/uart_print_char.h:17     03FA  E09F      mrs(r0, r1), // read UART status
+inc/uart_print_char.h:18     03FC  1802      andi(r0, 2), // check tx_ready
+inc/uart_print_char.h:19     03FE  FF41      jz_label(uart_print_char_wait_tx_ready) // loop until can transmit data
+inc/uart_print_char.h:21     0400  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_print_char.h:23     0402  E3E3    pop(r0),
+inc/uart_print_char.h:24     0404  E09E    msr(r1, r0), // output char to UART
+inc/uart_print_char.h:26     0406  E7E3    pop(r1),
+inc/uart_print_char.h:27     0408  9E80    addi(pc, r5, 0),
+inc/uart_print_str.h:11     040A  9B7A    addi(sp, sp, -6),
+inc/uart_print_str.h:12     040C  7704    sw(r5, sp, 4),
+inc/uart_print_str.h:13     040E  6702    sw(r1, sp, 2),
+inc/uart_print_str.h:14     0410  6300    sw(r0, sp, 0),
+inc/uart_print_str.h:16     0412  E41D    mov(r1, r0),
+inc/uart_print_str.h:19     0414  0080      lb(r0, r1, 0),
+inc/uart_print_str.h:20     0416  E017      or(r0, r0),
+inc/uart_print_str.h:21     0418  E101      jz_label(uart_print_str_1)
+inc/uart_print_str.h:22     041A  8481      addi(r1, r1, 1),
+inc/uart_print_str.h:24     041C  D400      jal15_label(uart_print_char)
+inc/uart_print_str.h:24     041E  9ED5  
+inc/uart_print_str.h:25     0420  BFE5      j_label(uart_print_str_0)
+inc/uart_print_str.h:28     0422  2300    lw(r0, sp, 0),
+inc/uart_print_str.h:29     0424  2702    lw(r1, sp, 2),
+inc/uart_print_str.h:30     0426  3704    lw(r5, sp, 4),
+inc/uart_print_str.h:31     0428  BB86    last(6),
+inc/uart_print_pstr.h:11     042A  9B7A    addi(sp, sp, -6),
+inc/uart_print_pstr.h:12     042C  7704    sw(r5, sp, 4),
+inc/uart_print_pstr.h:13     042E  6702    sw(r1, sp, 2),
+inc/uart_print_pstr.h:14     0430  6300    sw(r0, sp, 0),
+inc/uart_print_pstr.h:16     0432  E41D    mov(r1, r0),
+inc/uart_print_pstr.h:19     0434  E0E0      lbp(r0, r1),
+inc/uart_print_pstr.h:20     0436  E017      or(r0, r0),
+inc/uart_print_pstr.h:21     0438  E101      jz_label(uart_print_pstr_1)
+inc/uart_print_pstr.h:22     043A  8481      addi(r1, r1, 1),
+inc/uart_print_pstr.h:24     043C  D7FE      jal15_label(uart_print_char)
+inc/uart_print_pstr.h:24     043E  9EB5  
+inc/uart_print_pstr.h:25     0440  BFE5      j_label(uart_print_pstr_0)
+inc/uart_print_pstr.h:28     0442  2300    lw(r0, sp, 0),
+inc/uart_print_pstr.h:29     0444  2702    lw(r1, sp, 2),
+inc/uart_print_pstr.h:30     0446  3704    lw(r5, sp, 4),
+inc/uart_print_pstr.h:31     0448  BB86    last(6),
+inc/uart_print_new_line.h:10     044A  F7E7    push(r5),
+inc/uart_print_new_line.h:11     044C  E3E7    push(r0),
+inc/uart_print_new_line.h:12     044E  A01A    li(r0, '\r'), jal15_label(uart_print_char)
+inc/uart_print_new_line.h:12     0450  D7FE  
+inc/uart_print_new_line.h:12     0452  9EA1  
+inc/uart_print_new_line.h:13     0454  A014    li(r0, '\n'), jal15_label(uart_print_char)
+inc/uart_print_new_line.h:13     0456  D7FE  
+inc/uart_print_new_line.h:13     0458  9E9B  
+inc/uart_print_new_line.h:14     045A  E3E3    pop(r0),
+inc/uart_print_new_line.h:15     045C  F7E3    pop(r5),
+inc/uart_print_new_line.h:16     045E  9E80    addi(pc, r5, 0),
+inc/uart_print_space.h:10     0460  F7E7    push(r5),
+inc/uart_print_space.h:11     0462  E3E7    push(r0),
+inc/uart_print_space.h:12     0464  A040    li(r0, ' '),
+inc/uart_print_space.h:13     0466  D7FE    jal15_label(uart_print_char)
+inc/uart_print_space.h:13     0468  9E8B  
+inc/uart_print_space.h:14     046A  E3E3    pop(r0),
+inc/uart_print_space.h:15     046C  F7E3    pop(r5),
+inc/uart_print_space.h:16     046E  9E80    addi(pc, r5, 0),
+inc/uart_get_char.h:12     0470  E7E7    push(r1),
+inc/uart_get_char.h:13     0472  E3E7    push(r0),
+inc/uart_get_char.h:15     0474  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_get_char.h:15     0476  A415  
+inc/uart_get_char.h:18     0478  E09F      mrs(r0, r1), // read UART status
+inc/uart_get_char.h:19     047A  1801      andi(r0, 1), // check rx_valid
+inc/uart_get_char.h:20     047C  E149      jnz_label(uart_get_char_available)
+inc/uart_get_char.h:22     047E  2300      lw(r0, sp, 0),
+inc/uart_get_char.h:23     0480  E017      or(r0, r0),
+inc/uart_get_char.h:24     0482  FE81      jz_label(uart_get_char_wait_rx_valid) // loop until data becomes available
+inc/uart_get_char.h:26     0484  A3FE    li(r0, -1),
+inc/uart_get_char.h:27     0486  BC09    j_label(uart_get_char_done)
+inc/uart_get_char.h:31     0488  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_get_char.h:32     048A  E09F    mrs(r0, r1), // get char from UART
+inc/uart_get_char.h:35     048C  E7E3    pop(r1), // original r0 value
+inc/uart_get_char.h:36     048E  E7E3    pop(r1),
+inc/uart_get_char.h:37     0490  9E80    addi(pc, r5, 0),

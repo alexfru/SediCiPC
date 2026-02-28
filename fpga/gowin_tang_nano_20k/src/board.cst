@@ -1,0 +1,93 @@
+/*
+Copyright (c) 2025-2026, Alexey Frunze
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
+
+/*
+ * SediCi PC.
+ *
+ * Physical Constraints File for Tang Nano 20K board.
+ */
+
+// 27 MHz crystal clock
+IO_LOC "clk" 4;
+IO_PORT "clk" PULL_MODE=UP IO_TYPE=LVCMOS33;
+
+// LEDs
+IO_LOC "leds[0]" 15;
+IO_PORT "leds[0]" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS33;
+IO_LOC "leds[1]" 16;
+IO_PORT "leds[1]" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS33;
+IO_LOC "leds[2]" 17;
+IO_PORT "leds[2]" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS33;
+IO_LOC "leds[3]" 18;
+IO_PORT "leds[3]" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS33;
+IO_LOC "leds[4]" 19;
+IO_PORT "leds[4]" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS33;
+IO_LOC "leds[5]" 20;
+IO_PORT "leds[5]" PULL_MODE=UP DRIVE=8 IO_TYPE=LVCMOS33;
+
+// Push-button S1 (reset).
+IO_LOC "buttons[0]" 88;
+IO_PORT "buttons[0]" PULL_MODE=UP;
+// Push-button S2.
+IO_LOC "buttons[1]" 87;
+IO_PORT "buttons[1]" PULL_MODE=UP;
+
+// UART
+IO_LOC "uart_tx" 69;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33;
+IO_LOC "uart_rx" 70;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33;
+
+// HDMI TMDS
+IO_LOC "tmds_clk_p" 33;
+IO_PORT "tmds_clk_p" PULL_MODE=NONE;
+IO_LOC "tmds_clk_n" 34;
+IO_PORT "tmds_clk_n" PULL_MODE=NONE;
+IO_LOC "tmds_data_p[0]" 35;
+IO_PORT "tmds_data_p[0]" PULL_MODE=NONE;
+IO_LOC "tmds_data_n[0]" 36;
+IO_PORT "tmds_data_n[0]" PULL_MODE=NONE;
+IO_LOC "tmds_data_p[1]" 37;
+IO_PORT "tmds_data_p[1]" PULL_MODE=NONE;
+IO_LOC "tmds_data_n[1]" 38;
+IO_PORT "tmds_data_n[1]" PULL_MODE=NONE;
+IO_LOC "tmds_data_p[2]" 39;
+IO_PORT "tmds_data_p[2]" PULL_MODE=NONE;
+IO_LOC "tmds_data_n[2]" 40;
+IO_PORT "tmds_data_n[2]" PULL_MODE=NONE;
+
+// SD Card
+IO_LOC "sd_clk" 83;
+IO_PORT "sd_clk" PULL_MODE=NONE IO_TYPE=LVCMOS33;
+IO_LOC "sd_cmd" 82;
+IO_PORT "sd_cmd" PULL_MODE=NONE IO_TYPE=LVCMOS33;
+IO_LOC "sd_dat0" 84;
+IO_PORT "sd_dat0" PULL_MODE=NONE IO_TYPE=LVCMOS33;
+IO_LOC "sd_dat1" 85;
+IO_PORT "sd_dat1" PULL_MODE=NONE IO_TYPE=LVCMOS33;
+IO_LOC "sd_dat2" 80;
+IO_PORT "sd_dat2" PULL_MODE=NONE IO_TYPE=LVCMOS33;
+IO_LOC "sd_dat3" 81;
+IO_PORT "sd_dat3" PULL_MODE=NONE IO_TYPE=LVCMOS33;

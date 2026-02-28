@@ -1,0 +1,15 @@
+[General]
+ipc_version=4
+file=gowin_prom_font
+module=Gowin_pROM_font
+target_device=gw2ar18c-000
+type=ram_prom
+version=1.0
+
+[Config]
+DEPTH=4096
+LANG=0
+MEM_FILE=../512_8_bold.mi
+READ=1
+RESET_MODE=false
+WIDTH=8

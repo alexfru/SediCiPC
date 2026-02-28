@@ -1,0 +1,1717 @@
+tst_ustty.c:30     0000  A000    li16(r0, START_SP),
+tst_ustty.c:30     0002  A101  
+tst_ustty.c:31     0004  9800    addi(sp, r0, 0),
+tst_ustty.c:32     0006  A500    li(r1, 0x80),
+tst_ustty.c:33     0008  A008    li(r0, 4),
+tst_ustty.c:34     000A  E41E    msr(r0, r1),
+tst_ustty.c:36     000C  D82D    jal_label(msg_help_end)
+tst_ustty.c:37     000E  7954    const8x8('T','y','p','e',' ','o','r',' '),
+tst_ustty.c:37     0010  6570  
+tst_ustty.c:37     0012  6F20  
+tst_ustty.c:37     0014  2072  
+tst_ustty.c:38     0016  6170    const8x8('p','a','s','t','e',' ','t','e'),
+tst_ustty.c:38     0018  7473  
+tst_ustty.c:38     001A  2065  
+tst_ustty.c:38     001C  6574  
+tst_ustty.c:39     001E  7478    const8x8('x','t',' ','(','U','T','F','-'),
+tst_ustty.c:39     0020  2820  
+tst_ustty.c:39     0022  5455  
+tst_ustty.c:39     0024  2D46  
+tst_ustty.c:40     0026  2938    const8x8('8',')',' ','o','v','e','r',' '),
+tst_ustty.c:40     0028  6F20  
+tst_ustty.c:40     002A  6576  
+tst_ustty.c:40     002C  2072  
+tst_ustty.c:41     002E  4155    const8x8('U','A','R','T',' ','a','n','d'),
+tst_ustty.c:41     0030  5452  
+tst_ustty.c:41     0032  6120  
+tst_ustty.c:41     0034  646E  
+tst_ustty.c:42     0036  7320    const8x8(' ','s','e','e',' ','i','t',' '),
+tst_ustty.c:42     0038  6565  
+tst_ustty.c:42     003A  6920  
+tst_ustty.c:42     003C  2074  
+tst_ustty.c:43     003E  6964    const8x8('d','i','s','p','l','a','y','e'),
+tst_ustty.c:43     0040  7073  
+tst_ustty.c:43     0042  616C  
+tst_ustty.c:43     0044  6579  
+tst_ustty.c:44     0046  2064    const8x8('d',' ','o','n',' ','s','c','r'),
+tst_ustty.c:44     0048  6E6F  
+tst_ustty.c:44     004A  7320  
+tst_ustty.c:44     004C  7263  
+tst_ustty.c:45     004E  6565    const8x8('e','e','n','.','\r','\n','U','s'),
+tst_ustty.c:45     0050  2E6E  
+tst_ustty.c:45     0052  0A0D  
+tst_ustty.c:45     0054  7355  
+tst_ustty.c:46     0056  2065    const8x8('e',' ','E','S','C',' ','t','o'),
+tst_ustty.c:46     0058  5345  
+tst_ustty.c:46     005A  2043  
+tst_ustty.c:46     005C  6F74  
+tst_ustty.c:47     005E  7120    const8x8(' ','q','u','i','t','.','\r','\n'),
+tst_ustty.c:47     0060  6975  
+tst_ustty.c:47     0062  2E74  
+tst_ustty.c:47     0064  0A0D  
+tst_ustty.c:48     0066  0000    const8('\0'),
+tst_ustty.c:50     0068  E29D    mov(r0, r5),
+tst_ustty.c:51     006A  DA2B    jal_label(uart_print_pstr)
+tst_ustty.c:54     006C  A000    li(r0, 0),
+tst_ustty.c:55     006E  A400    li(r1, 0),
+tst_ustty.c:56     0070  D903    jal_label(text_set_cursor_pos)
+tst_ustty.c:58     0072  A004    li(r0, 2), // Block cursor shape
+tst_ustty.c:59     0074  D8A5    jal_label(text_set_cursor_shape)
+tst_ustty.c:62     0076  A000    li16(r0, 0x0F00), // white on black
+tst_ustty.c:62     0078  A03D  
+tst_ustty.c:63     007A  D94B    jal_label(text_clear_screen)
+tst_ustty.c:67     007C  7F80    pushi(0), // last code point
+tst_ustty.c:68     007E  B002    li(r4, 1), // cursor shape
+tst_ustty.c:72     0080  A000      li(r0, 0), // blocking/waiting call
+tst_ustty.c:76     0082  DA40      jal_label(uart_get_cp) // get code point from UTF8 bytes
+tst_ustty.c:77     0084  E497      or(r1, r1),
+tst_ustty.c:78     0086  E041      jz_label(is_ucs2)
+tst_ustty.c:79     0088  A3FA      li(r0, 0xFFFD), // any code point not fitting in 16 bits forced to 0xFFFD
+tst_ustty.c:83     008A  2700      lw(r1, sp, 0), // last code point
+tst_ustty.c:84     008C  6300      sw(r0, sp, 0), // new code point
+tst_ustty.c:86     008E  5C1B      cmpi(r0, 0x1B), // ESC
+tst_ustty.c:87     0090  E249      jne_label(echo_not_done)
+tst_ustty.c:89     0092  B020      li16(r4, 10000),
+tst_ustty.c:89     0094  B09D  
+tst_ustty.c:91     0096  A002      li(r0, 1), // non-waiting call
+tst_ustty.c:92     0098  DA24      jal_label(uart_get_char)
+tst_ustty.c:94     009A  5C7F      cmpi(r0, -1),
+tst_ustty.c:95     009C  E0C9      jne_label(echo_not_done) // dump the byte following ESC
+tst_ustty.c:96     009E  927F      addi(r4, r4, -1),
+tst_ustty.c:97     00A0  E781      jz_label(echo_done) // ESC not shortly followed by another byte
+tst_ustty.c:98     00A2  BFE5      j_label(echo_wait_for_byte_after_ESC)
+tst_ustty.c:103    00A4  B4FE      cmpi9(r0, 0x7F), // DEL
+tst_ustty.c:103    00A6  E29C  
+tst_ustty.c:104    00A8  E089      jne_label(echo_del2bs)
+tst_ustty.c:105    00AA  A010      li(r0, '\b'), // BS
+tst_ustty.c:106    00AC  6300      sw(r0, sp, 0), // make it look like it's been ctrl code all along
+tst_ustty.c:110    00AE  5C0A      cmpi(r0, '\n'), // LF
+tst_ustty.c:111    00B0  E089      jne_label(echo_ignore_lf)
+tst_ustty.c:112    00B2  5C8D      cmpi(r1, '\r'), // Enter/CR
+tst_ustty.c:113    00B4  F941      je_label(echo_loop)
+tst_ustty.c:117    00B6  5C0D      cmpi(r0, '\r'), // Enter/CR
+tst_ustty.c:118    00B8  E049      jne_label(echo_cr2lf)
+tst_ustty.c:119    00BA  A014      li(r0, '\n'), // LF
+tst_ustty.c:122    00BC  5C20      cmpi(r0, 32),
+tst_ustty.c:123    00BE  E140      jlu_label(echo_2)
+tst_ustty.c:124    00C0  DAAA      jal_label(cp2fnt)
+tst_ustty.c:125    00C2  A1FD      addu(r0, 0x7F << 1),
+tst_ustty.c:126    00C4  B4FE      andi16(r0, 0x80FF),
+tst_ustty.c:126    00C6  B603  
+tst_ustty.c:126    00C8  E296  
+tst_ustty.c:129    00CA  B400      ori16(r0, 0x0F00), // white on black
+tst_ustty.c:129    00CC  B43D  
+tst_ustty.c:129    00CE  E297  
+tst_ustty.c:130    00D0  2700      lw(r1, sp, 0), // take a look at code point again...
+tst_ustty.c:131    00D2  5CA0      cmpi(r1, 32), // was it a ctrl code?
+tst_ustty.c:133    00D4  A400      li(r1, 0), // yes, translate ctrl codes, e.g. '\b', '\n', and scroll if needed
+tst_ustty.c:137    00D6  E040      jlu_label(echo_translation)
+tst_ustty.c:138    00D8  A402      li(r1, 1), // no (despite font index being < 32), don't translate ctrl code
+tst_ustty.c:140    00DA  D806      jal_label(text_print_char)
+tst_ustty.c:142    00DC  BF45      j_label(echo_loop)
+tst_ustty.c:146    00DE  E3E3    pop(r0),
+tst_ustty.c:148    00E0  A002    li(r0, 1), // Normal cursor shape (underbar)
+tst_ustty.c:149    00E2  D86E    jal_label(text_set_cursor_shape)
+tst_ustty.c:152    00E4  3F80    j_abs(0),
+tst_ustty.c:152    00E6  0000  
+inc/text_print_char.h:14     00E8  9B6C    addi(sp, sp, -20),
+inc/text_print_char.h:19     00EA  770A    sw(r5, sp, 10),
+inc/text_print_char.h:20     00EC  7308    sw(r4, sp, 8),
+inc/text_print_char.h:21     00EE  6F06    sw(r3, sp, 6),
+inc/text_print_char.h:22     00F0  6B04    sw(r2, sp, 4),
+inc/text_print_char.h:23     00F2  6702    sw(r1, sp, 2), // ctrl
+inc/text_print_char.h:24     00F4  6300    sw(r0, sp, 0), // char & attr
+inc/text_print_char.h:26     00F6  B042    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_H_DIM),
+inc/text_print_char.h:26     00F8  B01D  
+inc/text_print_char.h:27     00FA  EE1F    mrs(r3, r4), // r3 = columns (80 or 40)
+inc/text_print_char.h:29     00FC  D404    jal15_label(text_get_cursor_pos) // r0 = column, r1 = row
+inc/text_print_char.h:29     00FE  9EBD  
+inc/text_print_char.h:30     0100  E19C    cmp(r0, r3),
+inc/text_print_char.h:31     0102  E5C8    jgeu_label(text_print_char_done0) // off screen
+inc/text_print_char.h:33     0104  E81D    mov(r2, r0), // r2 = column, r1 = row
+inc/text_print_char.h:34     0106  D408    jal15_label(text_get_effective_rows) // r0 = rows
+inc/text_print_char.h:34     0108  9EDD  
+inc/text_print_char.h:35     010A  E41C    cmp(r1, r0),
+inc/text_print_char.h:36     010C  E488    jgeu_label(text_print_char_done0) // off screen
+inc/text_print_char.h:38     010E  6312    sw(r0, sp, 18), // rows
+inc/text_print_char.h:39     0110  6F10    sw(r3, sp, 16), // columns
+inc/text_print_char.h:40     0112  670E    sw(r1, sp, 14), // row
+inc/text_print_char.h:41     0114  6B0C    sw(r2, sp, 12), // column
+inc/text_print_char.h:43     0116  3702    lw(r5, sp, 2), // ctrl
+inc/text_print_char.h:44     0118  1A81    andi(r5, 1),
+inc/text_print_char.h:45     011A  E8C9    jnz_label(text_print_char_0) // print everything
+inc/text_print_char.h:48     011C  2300    lw(r0, sp, 0), // value
+inc/text_print_char.h:49     011E  B4FE    andi16(r0, 0x80FF), // isolate character
+inc/text_print_char.h:49     0120  B603  
+inc/text_print_char.h:49     0122  E296  
+inc/text_print_char.h:50     0124  5C0A    cmpi(r0, '\n'),
+inc/text_print_char.h:51     0126  E241    je_label(text_print_char_lf)
+inc/text_print_char.h:52     0128  5C0D    cmpi(r0, '\r'),
+inc/text_print_char.h:53     012A  E101    je_label(text_print_char_cr)
+inc/text_print_char.h:54     012C  5C08    cmpi(r0, '\b'),
+inc/text_print_char.h:55     012E  E241    je_label(text_print_char_bs)
+inc/text_print_char.h:56     0130  BC61    j_label(text_print_char_0)
+inc/text_print_char.h:59     0132  BCFD    j_label(text_print_char_done)
+inc/text_print_char.h:62     0134  330E    lw(r4, sp, 14), // row
+inc/text_print_char.h:63     0136  927F    addi(r4, r4, -1),
+inc/text_print_char.h:64     0138  730E    sw(r4, sp, 14), // row
+inc/text_print_char.h:67     013A  2F10    lw(r3, sp, 16), // columns
+inc/text_print_char.h:68     013C  8DFF    addi(r3, r3, -1),
+inc/text_print_char.h:69     013E  6F0C    sw(r3, sp, 12), // column
+inc/text_print_char.h:70     0140  BC75    j_label(text_print_char_cur)
+inc/text_print_char.h:73     0142  F09D    mov(r4, r1), // row
+inc/text_print_char.h:74     0144  F117    or(r4, r2),  // row | column
+inc/text_print_char.h:75     0146  ED41    jz_label(text_print_char_done) // already at top left corner
+inc/text_print_char.h:76     0148  897F    addi(r2, r2, -1), // column - 1
+inc/text_print_char.h:77     014A  E0CA    jns_label(text_print_char_bs_1) // skip if >= 0
+inc/text_print_char.h:78     014C  2B10    lw(r2, sp, 16), // columns
+inc/text_print_char.h:79     014E  897F    addi(r2, r2, -1), // columns - 1
+inc/text_print_char.h:80     0150  84FF    addi(r1, r1, -1), // row - 1
+inc/text_print_char.h:82     0152  670E    sw(r1, sp, 14), // row
+inc/text_print_char.h:83     0154  917F    addi(r4, r2, -1), // column - 1
+inc/text_print_char.h:84     0156  730C    sw(r4, sp, 12), // column
+inc/text_print_char.h:85     0158  3300    lw(r4, sp, 0), // value
+inc/text_print_char.h:86     015A  B400    andi16(r4, 0x7F00), // blank with value's attr
+inc/text_print_char.h:86     015C  B5FD  
+inc/text_print_char.h:86     015E  F296  
+inc/text_print_char.h:87     0160  BC05    j_label(text_print_char_0_5)
+inc/text_print_char.h:90     0162  3300    lw(r4, sp, 0), // value
+inc/text_print_char.h:92     0164  E09D    mov(r0, r1), // row
+inc/text_print_char.h:93     0166  E022    sac(r0, r0, 2), // row * 5
+inc/text_print_char.h:94     0168  CC09    sli(r0, 4), // row * 80
+inc/text_print_char.h:95     016A  5DA8    cmpi(r3, 40),
+inc/text_print_char.h:96     016C  E041    je_label(text_print_char_1)
+inc/text_print_char.h:97     016E  E01A    add(r0, r0), // row * 160
+inc/text_print_char.h:99     0170  E121    sac(r0, r2, 1), // dst_ofs = row * (80 or 160) + column * 2
+inc/text_print_char.h:100    0172  A500    li(r1, 0x80), // dst_block
+inc/text_print_char.h:101    0174  EA1D    mov(r2, r4), // value
+inc/text_print_char.h:102    0176  AC02    li(r3, 1), // word_count
+inc/text_print_char.h:103    0178  D40C    jal15_label(word_block_set)
+inc/text_print_char.h:103    017A  9EDF  
+inc/text_print_char.h:106    017C  3312    lw(r4, sp, 18), // rows
+inc/text_print_char.h:107    017E  2F10    lw(r3, sp, 16), // columns
+inc/text_print_char.h:108    0180  2B0E    lw(r2, sp, 14), // row
+inc/text_print_char.h:109    0182  270C    lw(r1, sp, 12), // column
+inc/text_print_char.h:112    0184  8481    addi(r1, r1, 1),
+inc/text_print_char.h:113    0186  E59C    cmp(r1, r3),
+inc/text_print_char.h:114    0188  E400    jlu_label(text_print_char_2)
+inc/text_print_char.h:116    018A  A400    li(r1, 0),
+inc/text_print_char.h:117    018C  8901    addi(r2, r2, 1),
+inc/text_print_char.h:118    018E  EA1C    cmp(r2, r4),
+inc/text_print_char.h:119    0190  E300    jlu_label(text_print_char_2)
+inc/text_print_char.h:121    0192  3702    lw(r5, sp, 2), // ctrl
+inc/text_print_char.h:122    0194  1A82    andi(r5, 2),
+inc/text_print_char.h:123    0196  E081    jz_label(text_print_char_3) // scroll
+inc/text_print_char.h:125    0198  A800    li(r2, 0), // instead of scrolling go back to top left corner
+inc/text_print_char.h:126    019A  BC1D    j_label(text_print_char_2)
+inc/text_print_char.h:129    019C  897F    addi(r2, r2, -1),
+inc/text_print_char.h:130    019E  2300    lw(r0, sp, 0), // value
+inc/text_print_char.h:131    01A0  B400    andi16(r0, 0x7F00), // blank of same attr
+inc/text_print_char.h:131    01A2  B5FD  
+inc/text_print_char.h:131    01A4  E296  
+inc/text_print_char.h:132    01A6  D406    jal15_label(text_scroll)
+inc/text_print_char.h:132    01A8  9EA7  
+inc/text_print_char.h:136    01AA  E09D    mov(r0, r1),
+inc/text_print_char.h:137    01AC  E51D    mov(r1, r2),
+inc/text_print_char.h:138    01AE  D404    jal15_label(text_set_cursor_pos) // r0 = column, r1 = row
+inc/text_print_char.h:138    01B0  9EC9  
+inc/text_print_char.h:141    01B2  2300    lw(r0, sp, 0),
+inc/text_print_char.h:142    01B4  2702    lw(r1, sp, 2),
+inc/text_print_char.h:143    01B6  2B04    lw(r2, sp, 4),
+inc/text_print_char.h:144    01B8  2F06    lw(r3, sp, 6),
+inc/text_print_char.h:145    01BA  3308    lw(r4, sp, 8),
+inc/text_print_char.h:146    01BC  370A    lw(r5, sp, 10),
+inc/text_print_char.h:147    01BE  BB94    last(20),
+inc/text_set_cursor_shape.h:14     01C0  9B76    addi(sp, sp, -10),
+inc/text_set_cursor_shape.h:15     01C2  7308    sw(r4, sp, 8),
+inc/text_set_cursor_shape.h:16     01C4  6F06    sw(r3, sp, 6),
+inc/text_set_cursor_shape.h:17     01C6  6B04    sw(r2, sp, 4),
+inc/text_set_cursor_shape.h:18     01C8  6702    sw(r1, sp, 2),
+inc/text_set_cursor_shape.h:19     01CA  6300    sw(r0, sp, 0), // shape
+inc/text_set_cursor_shape.h:21     01CC  B040    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_MODE),
+inc/text_set_cursor_shape.h:21     01CE  B01D  
+inc/text_set_cursor_shape.h:22     01D0  EE1F    mrs(r3, r4), // bit 15=text=!gfx, bit4...bit0=bits per pixel
+inc/text_set_cursor_shape.h:23     01D2  ED97    or(r3, r3),
+inc/text_set_cursor_shape.h:24     01D4  EB0A    jns_label(text_set_cursor_shape_done) // not text mode
+inc/text_set_cursor_shape.h:27     01D6  9201    addi(r4, r4, VGA_REG_INFO_H_DIM - VGA_REG_INFO_MODE),
+inc/text_set_cursor_shape.h:28     01D8  EE1F    mrs(r3, r4), // columns (80 or 40)
+inc/text_set_cursor_shape.h:30     01DA  A40E    li(r1, 7), // mask = 7
+inc/text_set_cursor_shape.h:31     01DC  5DA8    cmpi(r3, 40),
+inc/text_set_cursor_shape.h:32     01DE  E049    jne_label(text_set_cursor_shape_not40cols)
+inc/text_set_cursor_shape.h:33     01E0  1C88    ori(r1, 8), // mask = 15
+inc/text_set_cursor_shape.h:37     01E2  9262    addi(r4, r4, VGA_REG_BLINKER_H_START - VGA_REG_INFO_H_DIM),
+inc/text_set_cursor_shape.h:38     01E4  E21F    mrs(r0, r4),
+inc/text_set_cursor_shape.h:39     01E6  E097    or(r0, r1),
+inc/text_set_cursor_shape.h:40     01E8  E095    xor(r0, r1), // 0
+inc/text_set_cursor_shape.h:41     01EA  E21E    msr(r4, r0),
+inc/text_set_cursor_shape.h:42     01EC  9202    addi(r4, r4, VGA_REG_BLINKER_H_STOP - VGA_REG_BLINKER_H_START),
+inc/text_set_cursor_shape.h:43     01EE  E21F    mrs(r0, r4),
+inc/text_set_cursor_shape.h:44     01F0  E097    or(r0, r1), // 7 or 15
+inc/text_set_cursor_shape.h:45     01F2  E21E    msr(r4, r0),
+inc/text_set_cursor_shape.h:48     01F4  921D    addi(r4, r4, VGA_REG_INFO_V_DIM - VGA_REG_BLINKER_H_STOP),
+inc/text_set_cursor_shape.h:49     01F6  EE1F    mrs(r3, r4), // rows (30 or 60)
+inc/text_set_cursor_shape.h:51     01F8  A40E    li(r1, 7), // mask = 7
+inc/text_set_cursor_shape.h:52     01FA  E89D    mov(r2, r1), // 7
+inc/text_set_cursor_shape.h:53     01FC  5D9E    cmpi(r3, 30),
+inc/text_set_cursor_shape.h:54     01FE  E089    jne_label(text_set_cursor_shape_not30rows)
+inc/text_set_cursor_shape.h:55     0200  1C88    ori(r1, 8), // mask = 15
+inc/text_set_cursor_shape.h:56     0202  88FF    addi(r2, r1, -1), // 14
+inc/text_set_cursor_shape.h:59     0204  EC9D    mov(r3, r1),
+inc/text_set_cursor_shape.h:68     0206  2300    lw(r0, sp, 0), // shape
+inc/text_set_cursor_shape.h:69     0208  5C01    cmpi(r0, 1), // underbar
+inc/text_set_cursor_shape.h:70     020A  E141    je_label(text_set_cursor_shape_upd)
+inc/text_set_cursor_shape.h:72     020C  5C02    cmpi(r0, 2), // block
+inc/text_set_cursor_shape.h:73     020E  E089    jne_label(text_set_cursor_shape_hide)
+inc/text_set_cursor_shape.h:74     0210  A800    li(r2, 0),
+inc/text_set_cursor_shape.h:75     0212  BC05    j_label(text_set_cursor_shape_upd)
+inc/text_set_cursor_shape.h:79     0214  AC00    li(r3, 0),
+inc/text_set_cursor_shape.h:84     0216  9262    addi(r4, r4, VGA_REG_BLINKER_V_START - VGA_REG_INFO_V_DIM),
+inc/text_set_cursor_shape.h:85     0218  E21F    mrs(r0, r4),
+inc/text_set_cursor_shape.h:86     021A  E097    or(r0, r1),
+inc/text_set_cursor_shape.h:87     021C  E095    xor(r0, r1),
+inc/text_set_cursor_shape.h:88     021E  E117    or(r0, r2),
+inc/text_set_cursor_shape.h:89     0220  E21E    msr(r4, r0),
+inc/text_set_cursor_shape.h:90     0222  9202    addi(r4, r4, VGA_REG_BLINKER_V_STOP - VGA_REG_BLINKER_V_START),
+inc/text_set_cursor_shape.h:91     0224  E21F    mrs(r0, r4),
+inc/text_set_cursor_shape.h:92     0226  E097    or(r0, r1),
+inc/text_set_cursor_shape.h:93     0228  E095    xor(r0, r1),
+inc/text_set_cursor_shape.h:94     022A  E197    or(r0, r3),
+inc/text_set_cursor_shape.h:95     022C  E21E    msr(r4, r0),
+inc/text_set_cursor_shape.h:98     022E  2300    lw(r0, sp, 0),
+inc/text_set_cursor_shape.h:99     0230  2702    lw(r1, sp, 2),
+inc/text_set_cursor_shape.h:100    0232  2B04    lw(r2, sp, 4),
+inc/text_set_cursor_shape.h:101    0234  2F06    lw(r3, sp, 6),
+inc/text_set_cursor_shape.h:102    0236  3308    lw(r4, sp, 8),
+inc/text_set_cursor_shape.h:103    0238  BB8A    last(10),
+inc/text_get_cursor_pos.h:12     023A  9B7A    addi(sp, sp, -6),
+inc/text_get_cursor_pos.h:13     023C  7304    sw(r4, sp, 4),
+inc/text_get_cursor_pos.h:14     023E  6F02    sw(r3, sp, 2),
+inc/text_get_cursor_pos.h:15     0240  6B00    sw(r2, sp, 0),
+inc/text_get_cursor_pos.h:17     0242  A000    li(r0, 0),
+inc/text_get_cursor_pos.h:18     0244  A400    li(r1, 0),
+inc/text_get_cursor_pos.h:20     0246  B040    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_MODE),
+inc/text_get_cursor_pos.h:20     0248  B01D  
+inc/text_get_cursor_pos.h:21     024A  EE1F    mrs(r3, r4), // bit 15=text=!gfx, bit4...bit0=bits per pixel
+inc/text_get_cursor_pos.h:22     024C  ED97    or(r3, r3),
+inc/text_get_cursor_pos.h:23     024E  E40A    jns_label(text_get_cursor_pos_done) // not text mode
+inc/text_get_cursor_pos.h:25     0250  9201    addi(r4, r4, VGA_REG_INFO_H_DIM - VGA_REG_INFO_MODE),
+inc/text_get_cursor_pos.h:26     0252  EE1F    mrs(r3, r4), // columns (80 or 40)
+inc/text_get_cursor_pos.h:28     0254  9262    addi(r4, r4, VGA_REG_BLINKER_H_START - VGA_REG_INFO_H_DIM),
+inc/text_get_cursor_pos.h:29     0256  E21F    mrs(r0, r4), // 0 <= x < 640
+inc/text_get_cursor_pos.h:30     0258  C807    sri(r0, 3), // column = x / 8
+inc/text_get_cursor_pos.h:31     025A  5DA8    cmpi(r3, 40),
+inc/text_get_cursor_pos.h:32     025C  E049    jne_label(text_get_cursor_pos_not40cols)
+inc/text_get_cursor_pos.h:33     025E  C803    sri(r0, 1), // column = x / 16
+inc/text_get_cursor_pos.h:36     0260  921F    addi(r4, r4, VGA_REG_INFO_V_DIM - VGA_REG_BLINKER_H_START),
+inc/text_get_cursor_pos.h:37     0262  EA1F    mrs(r2, r4), // rows (30 or 60)
+inc/text_get_cursor_pos.h:39     0264  9262    addi(r4, r4, VGA_REG_BLINKER_V_START - VGA_REG_INFO_V_DIM),
+inc/text_get_cursor_pos.h:40     0266  E61F    mrs(r1, r4), // 0 <= y < 480
+inc/text_get_cursor_pos.h:41     0268  C887    sri(r1, 3), // row = y / 8
+inc/text_get_cursor_pos.h:42     026A  5D1E    cmpi(r2, 30),
+inc/text_get_cursor_pos.h:43     026C  E049    jne_label(text_get_cursor_pos_not30rows)
+inc/text_get_cursor_pos.h:44     026E  C883    sri(r1, 1), // row = y / 16
+inc/text_get_cursor_pos.h:48     0270  2B00    lw(r2, sp, 0),
+inc/text_get_cursor_pos.h:49     0272  2F02    lw(r3, sp, 2),
+inc/text_get_cursor_pos.h:50     0274  3304    lw(r4, sp, 4),
+inc/text_get_cursor_pos.h:51     0276  BB86    last(6),
+inc/text_set_cursor_pos.h:12     0278  9B76    addi(sp, sp, -10),
+inc/text_set_cursor_pos.h:13     027A  7308    sw(r4, sp, 8),
+inc/text_set_cursor_pos.h:14     027C  6F06    sw(r3, sp, 6),
+inc/text_set_cursor_pos.h:15     027E  6B04    sw(r2, sp, 4),
+inc/text_set_cursor_pos.h:16     0280  6702    sw(r1, sp, 2),
+inc/text_set_cursor_pos.h:17     0282  6300    sw(r0, sp, 0),
+inc/text_set_cursor_pos.h:19     0284  B040    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_MODE),
+inc/text_set_cursor_pos.h:19     0286  B01D  
+inc/text_set_cursor_pos.h:20     0288  EE1F    mrs(r3, r4), // bit 15=text=!gfx, bit4...bit0=bits per pixel
+inc/text_set_cursor_pos.h:21     028A  ED97    or(r3, r3),
+inc/text_set_cursor_pos.h:22     028C  E94A    jns_label(text_set_cursor_pos_done) // not text mode
+inc/text_set_cursor_pos.h:25     028E  9201    addi(r4, r4, VGA_REG_INFO_H_DIM - VGA_REG_INFO_MODE),
+inc/text_set_cursor_pos.h:26     0290  EE1F    mrs(r3, r4), // columns (80 or 40)
+inc/text_set_cursor_pos.h:28     0292  CC07    sli(r0, 3), // new_x = column * 8
+inc/text_set_cursor_pos.h:29     0294  A40E    li(r1, 7), // mask = 7
+inc/text_set_cursor_pos.h:30     0296  5DA8    cmpi(r3, 40),
+inc/text_set_cursor_pos.h:31     0298  E089    jne_label(text_set_cursor_pos_not40cols)
+inc/text_set_cursor_pos.h:32     029A  E01A    add(r0, r0), // new_x = column * 16
+inc/text_set_cursor_pos.h:33     029C  5888    xori(r1, 8), // mask = 15
+inc/text_set_cursor_pos.h:38     029E  9262    addi(r4, r4, VGA_REG_BLINKER_H_START - VGA_REG_INFO_H_DIM),
+inc/text_set_cursor_pos.h:39     02A0  EA1F    mrs(r2, r4), // 0 <= old_x_start < 640
+inc/text_set_cursor_pos.h:40     02A2  E896    and(r2, r1),
+inc/text_set_cursor_pos.h:41     02A4  E817    or(r2, r0),
+inc/text_set_cursor_pos.h:42     02A6  EA1E    msr(r4, r2),
+inc/text_set_cursor_pos.h:43     02A8  9202    addi(r4, r4, VGA_REG_BLINKER_H_STOP - VGA_REG_BLINKER_H_START),
+inc/text_set_cursor_pos.h:44     02AA  EA1F    mrs(r2, r4), // 0 <= old_x_stop < 640
+inc/text_set_cursor_pos.h:45     02AC  E896    and(r2, r1),
+inc/text_set_cursor_pos.h:46     02AE  E817    or(r2, r0),
+inc/text_set_cursor_pos.h:47     02B0  EA1E    msr(r4, r2),
+inc/text_set_cursor_pos.h:50     02B2  921D    addi(r4, r4, VGA_REG_INFO_V_DIM - VGA_REG_BLINKER_H_STOP),
+inc/text_set_cursor_pos.h:51     02B4  EE1F    mrs(r3, r4), // rows (30 or 60)
+inc/text_set_cursor_pos.h:53     02B6  2302    lw(r0, sp, 2), // row
+inc/text_set_cursor_pos.h:54     02B8  CC07    sli(r0, 3), // new_y = row * 8
+inc/text_set_cursor_pos.h:55     02BA  A40E    li(r1, 7), // mask = 7
+inc/text_set_cursor_pos.h:56     02BC  5D9E    cmpi(r3, 30),
+inc/text_set_cursor_pos.h:57     02BE  E089    jne_label(text_set_cursor_pos_not30rows)
+inc/text_set_cursor_pos.h:58     02C0  E01A    add(r0, r0), // new_y = row * 16
+inc/text_set_cursor_pos.h:59     02C2  5888    xori(r1, 8), // mask = 15
+inc/text_set_cursor_pos.h:64     02C4  9262    addi(r4, r4, VGA_REG_BLINKER_V_START - VGA_REG_INFO_V_DIM),
+inc/text_set_cursor_pos.h:65     02C6  EA1F    mrs(r2, r4), // 0 <= old_y_start < 480
+inc/text_set_cursor_pos.h:66     02C8  E896    and(r2, r1),
+inc/text_set_cursor_pos.h:67     02CA  E817    or(r2, r0),
+inc/text_set_cursor_pos.h:68     02CC  EA1E    msr(r4, r2),
+inc/text_set_cursor_pos.h:69     02CE  9202    addi(r4, r4, VGA_REG_BLINKER_V_STOP - VGA_REG_BLINKER_V_START),
+inc/text_set_cursor_pos.h:70     02D0  EA1F    mrs(r2, r4), // 0 <= old_y_stop < 480
+inc/text_set_cursor_pos.h:71     02D2  E896    and(r2, r1),
+inc/text_set_cursor_pos.h:72     02D4  E817    or(r2, r0),
+inc/text_set_cursor_pos.h:73     02D6  EA1E    msr(r4, r2),
+inc/text_set_cursor_pos.h:76     02D8  2300    lw(r0, sp, 0),
+inc/text_set_cursor_pos.h:77     02DA  2702    lw(r1, sp, 2),
+inc/text_set_cursor_pos.h:78     02DC  2B04    lw(r2, sp, 4),
+inc/text_set_cursor_pos.h:79     02DE  2F06    lw(r3, sp, 6),
+inc/text_set_cursor_pos.h:80     02E0  3308    lw(r4, sp, 8),
+inc/text_set_cursor_pos.h:81     02E2  BB8A    last(10),
+inc/text_get_effective_rows.h:11     02E4  9B7C    addi(sp, sp, -4),
+inc/text_get_effective_rows.h:12     02E6  7302    sw(r4, sp, 2),
+inc/text_get_effective_rows.h:13     02E8  6F00    sw(r3, sp, 0),
+inc/text_get_effective_rows.h:15     02EA  B044    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_V_DIM),
+inc/text_get_effective_rows.h:15     02EC  B01D  
+inc/text_get_effective_rows.h:16     02EE  EE1F    mrs(r3, r4), // vertical dimension (30 or 60)
+inc/text_get_effective_rows.h:17     02F0  5D9E    cmpi(r3, 30),
+inc/text_get_effective_rows.h:18     02F2  E0C1    je_label(text_get_effective_rows_1)
+inc/text_get_effective_rows.h:19     02F4  A000    li(r0, 0), // return 0 if unexpected vertical dimension
+inc/text_get_effective_rows.h:20     02F6  5DBC    cmpi(r3, 60),
+inc/text_get_effective_rows.h:21     02F8  E249    jne_label(text_get_effective_rows_done)
+inc/text_get_effective_rows.h:24     02FA  9260    addi(r4, r4, VGA_REG_V_LINES - VGA_REG_INFO_V_DIM),
+inc/text_get_effective_rows.h:25     02FC  E21F    mrs(r0, r4), // visible pixel lines
+inc/text_get_effective_rows.h:26     02FE  C807    sri(r0, 3), // visible rows of text, if chars are 8 pixels tall
+inc/text_get_effective_rows.h:27     0300  5DBC    cmpi(r3, 60),
+inc/text_get_effective_rows.h:28     0302  E041    je_label(text_get_effective_rows_2)
+inc/text_get_effective_rows.h:29     0304  C803    sri(r0, 1), // visible rows of text, if chars are 16 pixels tall
+inc/text_get_effective_rows.h:32     0306  E19C    cmp(r0, r3),
+inc/text_get_effective_rows.h:33     0308  E040    jlu_label(text_get_effective_rows_done)
+inc/text_get_effective_rows.h:34     030A  E19D    mov(r0, r3), // actual visible rows of text
+inc/text_get_effective_rows.h:37     030C  2F00    lw(r3, sp, 0),
+inc/text_get_effective_rows.h:38     030E  3302    lw(r4, sp, 2),
+inc/text_get_effective_rows.h:39     0310  BB84    last(4),
+inc/text_clear_screen.h:12     0312  9B76    addi(sp, sp, -10),
+inc/text_clear_screen.h:13     0314  7708    sw(r5, sp, 8),
+inc/text_clear_screen.h:14     0316  6F06    sw(r3, sp, 6),
+inc/text_clear_screen.h:15     0318  6B04    sw(r2, sp, 4),
+inc/text_clear_screen.h:16     031A  6702    sw(r1, sp, 2),
+inc/text_clear_screen.h:17     031C  6300    sw(r0, sp, 0), // char & attr
+inc/text_clear_screen.h:19     031E  D400    jal15_label(text_get_effective_rows)
+inc/text_clear_screen.h:19     0320  9EC5  
+inc/text_clear_screen.h:20     0322  E017    or(r0, r0), // r0 = rows
+inc/text_clear_screen.h:21     0324  E381    jz_label(text_clear_screen_end) // not text mode
+inc/text_clear_screen.h:23     0326  AC42    li16(r3, VGA_BASE_ADDR + VGA_REG_INFO_H_DIM),
+inc/text_clear_screen.h:23     0328  AC1D  
+inc/text_clear_screen.h:24     032A  E59F    mrs(r1, r3), // r1 = columns (80 or 40)
+inc/text_clear_screen.h:26     032C  EC1D    mov(r3, r0),
+inc/text_clear_screen.h:27     032E  EDA2    sac(r3, r3, 2), // rows * 5
+inc/text_clear_screen.h:28     0330  CD87    sli(r3, 3), // word_count = rows * 40
+inc/text_clear_screen.h:29     0332  5CA8    cmpi(r1, 40),
+inc/text_clear_screen.h:30     0334  E041    je_label(text_clear_screen_40)
+inc/text_clear_screen.h:31     0336  ED9A    add(r3, r3), // word_count = rows * 80
+inc/text_clear_screen.h:34     0338  A000    li(r0, 0), // dst_ofs
+inc/text_clear_screen.h:35     033A  A500    li(r1, 0x80), // dst_block
+inc/text_clear_screen.h:36     033C  2B00    lw(r2, sp, 0), // char & attr
+inc/text_clear_screen.h:37     033E  D404    jal15_label(word_block_set)
+inc/text_clear_screen.h:37     0340  9E99  
+inc/text_clear_screen.h:40     0342  2300    lw(r0, sp, 0),
+inc/text_clear_screen.h:41     0344  2702    lw(r1, sp, 2),
+inc/text_clear_screen.h:42     0346  2B04    lw(r2, sp, 4),
+inc/text_clear_screen.h:43     0348  2F06    lw(r3, sp, 6),
+inc/text_clear_screen.h:44     034A  3708    lw(r5, sp, 8),
+inc/text_clear_screen.h:45     034C  BB8A    last(10),
+inc/text_scroll.h:12     034E  9B74    addi(sp, sp, -12),
+inc/text_scroll.h:13     0350  770A    sw(r5, sp, 10),
+inc/text_scroll.h:14     0352  7308    sw(r4, sp, 8),
+inc/text_scroll.h:15     0354  6F06    sw(r3, sp, 6),
+inc/text_scroll.h:16     0356  6B04    sw(r2, sp, 4),
+inc/text_scroll.h:17     0358  6702    sw(r1, sp, 2),
+inc/text_scroll.h:18     035A  6300    sw(r0, sp, 0), // char & attr
+inc/text_scroll.h:20     035C  D7FE    jal15_label(text_get_effective_rows)
+inc/text_scroll.h:20     035E  9E87  
+inc/text_scroll.h:21     0360  E017    or(r0, r0), // r0 = rows
+inc/text_scroll.h:22     0362  E5C1    jz_label(text_scroll_end) // not text mode
+inc/text_scroll.h:24     0364  B042    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_H_DIM),
+inc/text_scroll.h:24     0366  B01D  
+inc/text_scroll.h:25     0368  EE1F    mrs(r3, r4), // r3 = columns (80 or 40)
+inc/text_scroll.h:29     036A  907F    addi(r4, r0, -1), // rows - 1
+inc/text_scroll.h:30     036C  F222    sac(r4, r4, 2), // (rows - 1) * 5
+inc/text_scroll.h:31     036E  CE07    sli(r4, 3), // word_count = (rows - 1) * 40
+inc/text_scroll.h:32     0370  5DA8    cmpi(r3, 40),
+inc/text_scroll.h:33     0372  E041    je_label(text_scroll_word_block_40)
+inc/text_scroll.h:34     0374  F21A    add(r4, r4), // word_count = (rows - 1) * 80
+inc/text_scroll.h:36     0376  E99D    mov(r2, r3),
+inc/text_scroll.h:37     0378  E91A    add(r2, r2), // src_ofs
+inc/text_scroll.h:38     037A  A000    li(r0, 0), // dst_ofs
+inc/text_scroll.h:39     037C  A500    li(r1, 0x80), // dst_block
+inc/text_scroll.h:40     037E  AD00    li(r3, 0x80), // src_block
+inc/text_scroll.h:41     0380  D400    jal15_label(word_block_copy)
+inc/text_scroll.h:41     0382  9E9F  
+inc/text_scroll.h:44     0384  E21D    mov(r0, r4),
+inc/text_scroll.h:45     0386  E01A    add(r0, r0), // dst_ofs
+inc/text_scroll.h:46     0388  ED1D    mov(r3, r2),
+inc/text_scroll.h:47     038A  C983    sri(r3, 1), // word_count
+inc/text_scroll.h:49     038C  2B00    lw(r2, sp, 0), // char & attr
+inc/text_scroll.h:50     038E  D404    jal15_label(word_block_set)
+inc/text_scroll.h:50     0390  9EC9  
+inc/text_scroll.h:53     0392  2300    lw(r0, sp, 0),
+inc/text_scroll.h:54     0394  2702    lw(r1, sp, 2),
+inc/text_scroll.h:55     0396  2B04    lw(r2, sp, 4),
+inc/text_scroll.h:56     0398  2F06    lw(r3, sp, 6),
+inc/text_scroll.h:57     039A  3308    lw(r4, sp, 8),
+inc/text_scroll.h:58     039C  370A    lw(r5, sp, 10),
+inc/text_scroll.h:59     039E  BB8C    last(12),
+inc/word_block_copy.h:17     03A0  9B6C    addi(sp, sp, -20),
+inc/word_block_copy.h:22     03A2  770A    sw(r5, sp, 10),
+inc/word_block_copy.h:23     03A4  7308    sw(r4, sp, 8), // word_count
+inc/word_block_copy.h:24     03A6  6F06    sw(r3, sp, 6), // src_block
+inc/word_block_copy.h:25     03A8  6B04    sw(r2, sp, 4), // src_ofs
+inc/word_block_copy.h:26     03AA  6702    sw(r1, sp, 2), // dst_block
+inc/word_block_copy.h:27     03AC  6300    sw(r0, sp, 0), // dst_ofs
+inc/word_block_copy.h:29     03AE  F217    or(r4, r4),
+inc/word_block_copy.h:30     03B0  E049    jnz_label(word_block_copy_start)
+inc/word_block_copy.h:31     03B2  BD2D    j_label(word_block_copy_done2)
+inc/word_block_copy.h:47     03B4  B400    li16(r5, 40960),
+inc/word_block_copy.h:47     03B6  B681  
+inc/word_block_copy.h:48     03B8  9300    addi(r4, sp, 0),
+inc/word_block_copy.h:49     03BA  F61C    cmp(r5, r4),
+inc/word_block_copy.h:50     03BC  B00A    li(r4, 5),
+inc/word_block_copy.h:51     03BE  E040    jlu_label(word_block_copy_dst_sel)
+inc/word_block_copy.h:52     03C0  B00E    li(r4, 7),
+inc/word_block_copy.h:54     03C2  7310    sw(r4, sp, 16),
+inc/word_block_copy.h:55     03C4  E21F    mrs(r0, r4),
+inc/word_block_copy.h:56     03C6  6312    sw(r0, sp, 18),
+inc/word_block_copy.h:57     03C8  2302    lw(r0, sp, 2),
+inc/word_block_copy.h:58     03CA  E21E    msr(r4, r0), // sel[5 or 7] = dst_block
+inc/word_block_copy.h:72     03CC  8F80    addi(r3, pc, 0),
+inc/word_block_copy.h:73     03CE  F59C    cmp(r5, r3),
+inc/word_block_copy.h:74     03D0  AC02    li(r3, 1),
+inc/word_block_copy.h:75     03D2  E040    jlu_label(word_block_copy_src_sel)
+inc/word_block_copy.h:76     03D4  AC06    li(r3, 3),
+inc/word_block_copy.h:78     03D6  6F0C    sw(r3, sp, 12),
+inc/word_block_copy.h:79     03D8  E59F    mrs(r1, r3),
+inc/word_block_copy.h:80     03DA  670E    sw(r1, sp, 14),
+inc/word_block_copy.h:81     03DC  2706    lw(r1, sp, 6),
+inc/word_block_copy.h:82     03DE  E59E    msr(r3, r1), // sel[1 or 3] = src_block
+inc/word_block_copy.h:85     03E0  E09C    cmp(r0, r1),
+inc/word_block_copy.h:86     03E2  E049    jne_label(word_block_copy_different_blks)
+inc/word_block_copy.h:87     03E4  BC41    j_label(word_block_copy_same_blk)
+inc/word_block_copy.h:91     03E6  3700    lw(r5, sp, 0), // dst_ofs
+inc/word_block_copy.h:92     03E8  CE85    sli(r5, 2),
+inc/word_block_copy.h:93     03EA  CA85    sri(r5, 2),
+inc/word_block_copy.h:94     03EC  F62E    sac(r5, r4, 14),
+inc/word_block_copy.h:97     03EE  3304    lw(r4, sp, 4), // src_ofs
+inc/word_block_copy.h:98     03F0  CE05    sli(r4, 2),
+inc/word_block_copy.h:99     03F2  CA05    sri(r4, 2),
+inc/word_block_copy.h:100    03F4  F1AE    sac(r4, r3, 14),
+inc/word_block_copy.h:102    03F6  2F08    lw(r3, sp, 8), // word_count
+inc/word_block_copy.h:104    03F8  EA61      lwp(r2, r4),
+inc/word_block_copy.h:105    03FA  6A80      sw(r2, r5, 0),
+inc/word_block_copy.h:106    03FC  9202      addi(r4, r4, 2),
+inc/word_block_copy.h:107    03FE  9682      addi(r5, r5, 2),
+inc/word_block_copy.h:108    0400  8DFF      addi(r3, r3, -1),
+inc/word_block_copy.h:109    0402  FE89      jnz_label(word_block_copy_1)
+inc/word_block_copy.h:111    0404  BC71    j_label(word_block_copy_done)
+inc/word_block_copy.h:115    0406  3700    lw(r5, sp, 0), // dst_ofs
+inc/word_block_copy.h:116    0408  CE85    sli(r5, 2),
+inc/word_block_copy.h:117    040A  CA85    sri(r5, 2),
+inc/word_block_copy.h:118    040C  F62E    sac(r5, r4, 14),
+inc/word_block_copy.h:119    040E  EE1D    mov(r3, r4),
+inc/word_block_copy.h:120    0410  3304    lw(r4, sp, 4), // src_ofs
+inc/word_block_copy.h:121    0412  CE05    sli(r4, 2),
+inc/word_block_copy.h:122    0414  CA05    sri(r4, 2),
+inc/word_block_copy.h:123    0416  F1AE    sac(r4, r3, 14),
+inc/word_block_copy.h:126    0418  F61C    cmp(r5, r4),
+inc/word_block_copy.h:127    041A  E208    jgeu_label(word_block_copy_backwards)
+inc/word_block_copy.h:129    041C  2F08    lw(r3, sp, 8), // word_count
+inc/word_block_copy.h:131    041E  2A00      lw(r2, r4, 0),
+inc/word_block_copy.h:132    0420  6A80      sw(r2, r5, 0),
+inc/word_block_copy.h:133    0422  9202      addi(r4, r4, 2),
+inc/word_block_copy.h:134    0424  9682      addi(r5, r5, 2),
+inc/word_block_copy.h:135    0426  8DFF      addi(r3, r3, -1),
+inc/word_block_copy.h:136    0428  FE89      jnz_label(word_block_copy_2)
+inc/word_block_copy.h:138    042A  BC25    j_label(word_block_copy_done)
+inc/word_block_copy.h:142    042C  2F08    lw(r3, sp, 8), // word_count
+inc/word_block_copy.h:143    042E  F1A1    sac(r4, r3, 1),
+inc/word_block_copy.h:144    0430  F5A1    sac(r5, r3, 1),
+inc/word_block_copy.h:146    0432  927E      addi(r4, r4, -2),
+inc/word_block_copy.h:147    0434  96FE      addi(r5, r5, -2),
+inc/word_block_copy.h:148    0436  2A00      lw(r2, r4, 0),
+inc/word_block_copy.h:149    0438  6A80      sw(r2, r5, 0),
+inc/word_block_copy.h:150    043A  8DFF      addi(r3, r3, -1),
+inc/word_block_copy.h:151    043C  FE89      jnz_label(word_block_copy_3)
+inc/word_block_copy.h:154    043E  2F0C    lw(r3, sp, 12),
+inc/word_block_copy.h:155    0440  270E    lw(r1, sp, 14),
+inc/word_block_copy.h:156    0442  E59E    msr(r3, r1), // sel[1 or 3] = src_old_block
+inc/word_block_copy.h:158    0444  3310    lw(r4, sp, 16),
+inc/word_block_copy.h:159    0446  2312    lw(r0, sp, 18),
+inc/word_block_copy.h:160    0448  E21E    msr(r4, r0), // sel[5 or 7] = dst_old_block
+inc/word_block_copy.h:163    044A  2300    lw(r0, sp, 0),
+inc/word_block_copy.h:164    044C  2702    lw(r1, sp, 2),
+inc/word_block_copy.h:165    044E  2B04    lw(r2, sp, 4),
+inc/word_block_copy.h:166    0450  2F06    lw(r3, sp, 6),
+inc/word_block_copy.h:167    0452  3308    lw(r4, sp, 8),
+inc/word_block_copy.h:168    0454  370A    lw(r5, sp, 10),
+inc/word_block_copy.h:169    0456  BB94    last(20),
+inc/word_block_set.h:14     0458  9B70    addi(sp, sp, -16),
+inc/word_block_set.h:17     045A  770A    sw(r5, sp, 10),
+inc/word_block_set.h:18     045C  7308    sw(r4, sp, 8),
+inc/word_block_set.h:19     045E  6F06    sw(r3, sp, 6), // word_count
+inc/word_block_set.h:20     0460  6B04    sw(r2, sp, 4), // value
+inc/word_block_set.h:21     0462  6702    sw(r1, sp, 2), // dst_block
+inc/word_block_set.h:22     0464  6300    sw(r0, sp, 0), // dst_ofs
+inc/word_block_set.h:24     0466  ED97    or(r3, r3),
+inc/word_block_set.h:25     0468  E641    jz_label(word_block_set_done)
+inc/word_block_set.h:39     046A  B400    li16(r5, 40960),
+inc/word_block_set.h:39     046C  B681  
+inc/word_block_set.h:40     046E  9300    addi(r4, sp, 0),
+inc/word_block_set.h:41     0470  F61C    cmp(r5, r4),
+inc/word_block_set.h:42     0472  B00A    li(r4, 5),
+inc/word_block_set.h:43     0474  E040    jlu_label(word_block_set_dst_sel)
+inc/word_block_set.h:44     0476  B00E    li(r4, 7),
+inc/word_block_set.h:46     0478  730C    sw(r4, sp, 12),
+inc/word_block_set.h:47     047A  E21F    mrs(r0, r4),
+inc/word_block_set.h:48     047C  630E    sw(r0, sp, 14),
+inc/word_block_set.h:49     047E  2302    lw(r0, sp, 2),
+inc/word_block_set.h:50     0480  E21E    msr(r4, r0), // sel[5 or 7] = dst_block
+inc/word_block_set.h:53     0482  3700    lw(r5, sp, 0), // dst_ofs
+inc/word_block_set.h:54     0484  CE85    sli(r5, 2),
+inc/word_block_set.h:55     0486  CA85    sri(r5, 2),
+inc/word_block_set.h:56     0488  F62E    sac(r5, r4, 14),
+inc/word_block_set.h:58     048A  2F06    lw(r3, sp, 6), // word_count
+inc/word_block_set.h:59     048C  2B04    lw(r2, sp, 4), // value
+inc/word_block_set.h:61     048E  6A80      sw(r2, r5, 0),
+inc/word_block_set.h:62     0490  9682      addi(r5, r5, 2),
+inc/word_block_set.h:63     0492  8DFF      addi(r3, r3, -1),
+inc/word_block_set.h:64     0494  FF09      jnz_label(word_block_set_1)
+inc/word_block_set.h:66     0496  330C    lw(r4, sp, 12),
+inc/word_block_set.h:67     0498  230E    lw(r0, sp, 14),
+inc/word_block_set.h:68     049A  E21E    msr(r4, r0), // sel[5 or 7] = dst_old_block
+inc/word_block_set.h:71     049C  2300    lw(r0, sp, 0),
+inc/word_block_set.h:72     049E  2702    lw(r1, sp, 2),
+inc/word_block_set.h:73     04A0  2B04    lw(r2, sp, 4),
+inc/word_block_set.h:74     04A2  2F06    lw(r3, sp, 6),
+inc/word_block_set.h:75     04A4  3308    lw(r4, sp, 8),
+inc/word_block_set.h:76     04A6  370A    lw(r5, sp, 10),
+inc/word_block_set.h:77     04A8  BB90    last(16),
+inc/uart_print_char.h:11     04AA  E7E7    push(r1),
+inc/uart_print_char.h:12     04AC  E3E7    push(r0),
+inc/uart_print_char.h:14     04AE  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_print_char.h:14     04B0  A415  
+inc/uart_print_char.h:17     04B2  E09F      mrs(r0, r1), // read UART status
+inc/uart_print_char.h:18     04B4  1802      andi(r0, 2), // check tx_ready
+inc/uart_print_char.h:19     04B6  FF41      jz_label(uart_print_char_wait_tx_ready) // loop until can transmit data
+inc/uart_print_char.h:21     04B8  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_print_char.h:23     04BA  E3E3    pop(r0),
+inc/uart_print_char.h:24     04BC  E09E    msr(r1, r0), // output char to UART
+inc/uart_print_char.h:26     04BE  E7E3    pop(r1),
+inc/uart_print_char.h:27     04C0  9E80    addi(pc, r5, 0),
+inc/uart_print_pstr.h:11     04C2  9B7A    addi(sp, sp, -6),
+inc/uart_print_pstr.h:12     04C4  7704    sw(r5, sp, 4),
+inc/uart_print_pstr.h:13     04C6  6702    sw(r1, sp, 2),
+inc/uart_print_pstr.h:14     04C8  6300    sw(r0, sp, 0),
+inc/uart_print_pstr.h:16     04CA  E41D    mov(r1, r0),
+inc/uart_print_pstr.h:19     04CC  E0E0      lbp(r0, r1),
+inc/uart_print_pstr.h:20     04CE  E017      or(r0, r0),
+inc/uart_print_pstr.h:21     04D0  E101      jz_label(uart_print_pstr_1)
+inc/uart_print_pstr.h:22     04D2  8481      addi(r1, r1, 1),
+inc/uart_print_pstr.h:24     04D4  D400      jal15_label(uart_print_char)
+inc/uart_print_pstr.h:24     04D6  9ED5  
+inc/uart_print_pstr.h:25     04D8  BFE5      j_label(uart_print_pstr_0)
+inc/uart_print_pstr.h:28     04DA  2300    lw(r0, sp, 0),
+inc/uart_print_pstr.h:29     04DC  2702    lw(r1, sp, 2),
+inc/uart_print_pstr.h:30     04DE  3704    lw(r5, sp, 4),
+inc/uart_print_pstr.h:31     04E0  BB86    last(6),
+inc/uart_get_char.h:12     04E2  E7E7    push(r1),
+inc/uart_get_char.h:13     04E4  E3E7    push(r0),
+inc/uart_get_char.h:15     04E6  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_get_char.h:15     04E8  A415  
+inc/uart_get_char.h:18     04EA  E09F      mrs(r0, r1), // read UART status
+inc/uart_get_char.h:19     04EC  1801      andi(r0, 1), // check rx_valid
+inc/uart_get_char.h:20     04EE  E149      jnz_label(uart_get_char_available)
+inc/uart_get_char.h:22     04F0  2300      lw(r0, sp, 0),
+inc/uart_get_char.h:23     04F2  E017      or(r0, r0),
+inc/uart_get_char.h:24     04F4  FE81      jz_label(uart_get_char_wait_rx_valid) // loop until data becomes available
+inc/uart_get_char.h:26     04F6  A3FE    li(r0, -1),
+inc/uart_get_char.h:27     04F8  BC09    j_label(uart_get_char_done)
+inc/uart_get_char.h:31     04FA  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_get_char.h:32     04FC  E09F    mrs(r0, r1), // get char from UART
+inc/uart_get_char.h:35     04FE  E7E3    pop(r1), // original r0 value
+inc/uart_get_char.h:36     0500  E7E3    pop(r1),
+inc/uart_get_char.h:37     0502  9E80    addi(pc, r5, 0),
+inc/uart_get_cp.h:15     0504  9B74    addi(sp, sp, -12),
+inc/uart_get_cp.h:16     0506  770A    sw(r5, sp, 10),
+inc/uart_get_cp.h:17     0508  7308    sw(r4, sp, 8),
+inc/uart_get_cp.h:18     050A  6F06    sw(r3, sp, 6),
+inc/uart_get_cp.h:19     050C  6B04    sw(r2, sp, 4),
+inc/uart_get_cp.h:24     050E  8F00    addi(r3, sp, 0),
+inc/uart_get_cp.h:25     0510  B000    li(r4, 0),
+inc/uart_get_cp.h:28     0512  A000    li(r0, 0), // blocking/waiting call
+inc/uart_get_cp.h:29     0514  D400    jal15_label(uart_get_char)
+inc/uart_get_cp.h:29     0516  9ECD  
+inc/uart_get_cp.h:31     0518  4180    sb(r0, r3, 0),
+inc/uart_get_cp.h:32     051A  8D81    addi(r3, r3, 1),
+inc/uart_get_cp.h:33     051C  9201    addi(r4, r4, 1),
+inc/uart_get_cp.h:35     051E  EE1B    sub(r3, r4),
+inc/uart_get_cp.h:36     0520  D400    jal15_label(utf8tocp)
+inc/uart_get_cp.h:36     0522  9E99  
+inc/uart_get_cp.h:37     0524  EE1A    add(r3, r4),
+inc/uart_get_cp.h:38     0526  5D08    cmpi(r2, 8),
+inc/uart_get_cp.h:39     0528  E0C0    jlu_label(uart_get_cp_done) // enough bytes, no error
+inc/uart_get_cp.h:41     052A  5D10    cmpi(r2, 16),
+inc/uart_get_cp.h:42     052C  FC80    jlu_label(uart_get_cp_loop) // more bytes needed
+inc/uart_get_cp.h:46     052E  BFBD    j_label(uart_get_cp_restart)
+inc/uart_get_cp.h:49     0530  2B04    lw(r2, sp, 4),
+inc/uart_get_cp.h:50     0532  2F06    lw(r3, sp, 6),
+inc/uart_get_cp.h:51     0534  3308    lw(r4, sp, 8),
+inc/uart_get_cp.h:52     0536  370A    lw(r5, sp, 10),
+inc/uart_get_cp.h:53     0538  BB8C    last(12),
+inc/utf8tocp.h:19     053A  9B7A    addi(sp, sp, -6),
+inc/utf8tocp.h:20     053C  7704    sw(r5, sp, 4),
+inc/utf8tocp.h:21     053E  7302    sw(r4, sp, 2),
+inc/utf8tocp.h:22     0540  6F00    sw(r3, sp, 0),
+inc/utf8tocp.h:24     0542  A000    li(r0, 0),
+inc/utf8tocp.h:25     0544  A400    li(r1, 0),
+inc/utf8tocp.h:27     0546  A800    li(r2, 0),
+inc/utf8tocp.h:28     0548  F217    or(r4, r4),
+inc/utf8tocp.h:29     054A  E441    jz_label(utf8tocp_short)
+inc/utf8tocp.h:31     054C  0180    lb(r0, r3, 0),
+inc/utf8tocp.h:32     054E  A802    li(r2, 1),
+inc/utf8tocp.h:33     0550  F41D    mov(r5, r0),
+inc/utf8tocp.h:34     0552  CE91    sli(r5, 8),
+inc/utf8tocp.h:35     0554  E042    jns8_label(utf8tocp_done) // done if ASCII
+inc/utf8tocp.h:35     0556  BD6D  
+inc/utf8tocp.h:38     0558  CA97    sri(r5, 8 + 3),
+inc/utf8tocp.h:39     055A  5E9E    cmpi(r5, 0x1E),
+inc/utf8tocp.h:40     055C  EC01    je_label(utf8tocp_4bytes)
+inc/utf8tocp.h:41     055E  CA83    sri(r5, 1),
+inc/utf8tocp.h:42     0560  5E8E    cmpi(r5, 0x0E),
+inc/utf8tocp.h:43     0562  E541    je_label(utf8tocp_3bytes)
+inc/utf8tocp.h:44     0564  CA83    sri(r5, 1),
+inc/utf8tocp.h:45     0566  5E86    cmpi(r5, 0x06),
+inc/utf8tocp.h:46     0568  E101    je_label(utf8tocp_2bytes)
+inc/utf8tocp.h:49     056A  1D10    ori(r2, 16), // error: data corrupted
+inc/utf8tocp.h:50     056C  BD41    j_label(utf8tocp_done)
+inc/utf8tocp.h:53     056E  1D08    ori(r2, 8),  // error: insufficient bytes
+inc/utf8tocp.h:54     0570  BD39    j_label(utf8tocp_done)
+inc/utf8tocp.h:58     0572  5E02    cmpi(r4, 2),
+inc/utf8tocp.h:59     0574  FF00    jlu_label(utf8tocp_short)
+inc/utf8tocp.h:61     0576  0581    lb(r1, r3, 1),
+inc/utf8tocp.h:62     0578  8901    addi(r2, r2, 1),
+inc/utf8tocp.h:63     057A  F49D    mov(r5, r1),
+inc/utf8tocp.h:64     057C  CA8D    sri(r5, 6),
+inc/utf8tocp.h:65     057E  5E82    cmpi(r5, 2),
+inc/utf8tocp.h:66     0580  FD09    jne_label(utf8tocp_corrupted)
+inc/utf8tocp.h:67     0582  A7FF    addu(r1, -1), // bit7 = bit6 = 0
+inc/utf8tocp.h:68     0584  181F    andi(r0, 0x1F),
+inc/utf8tocp.h:69     0586  CC0D    sli(r0, 6),
+inc/utf8tocp.h:70     0588  E097    or(r0, r1),
+inc/utf8tocp.h:72     058A  A400    li(r1, 0),
+inc/utf8tocp.h:73     058C  BD01    j_label(utf8tocp_done)
+inc/utf8tocp.h:76     058E  5E03    cmpi(r4, 3),
+inc/utf8tocp.h:77     0590  EA1D    mov(r2, r4),
+inc/utf8tocp.h:78     0592  FB40    jlu_label(utf8tocp_short)
+inc/utf8tocp.h:80     0594  0581    lb(r1, r3, 1),
+inc/utf8tocp.h:81     0596  A804    li(r2, 2),
+inc/utf8tocp.h:82     0598  F49D    mov(r5, r1),
+inc/utf8tocp.h:83     059A  CA8D    sri(r5, 6),
+inc/utf8tocp.h:84     059C  5E82    cmpi(r5, 2),
+inc/utf8tocp.h:85     059E  F949    jne_label(utf8tocp_corrupted)
+inc/utf8tocp.h:86     05A0  A7FF    addu(r1, -1), // bit7 = bit6 = 0
+inc/utf8tocp.h:87     05A2  180F    andi(r0, 0x0F),
+inc/utf8tocp.h:88     05A4  CC0D    sli(r0, 6),
+inc/utf8tocp.h:89     05A6  E097    or(r0, r1),
+inc/utf8tocp.h:91     05A8  0582    lb(r1, r3, 2),
+inc/utf8tocp.h:92     05AA  8901    addi(r2, r2, 1),
+inc/utf8tocp.h:93     05AC  F49D    mov(r5, r1),
+inc/utf8tocp.h:94     05AE  CA8D    sri(r5, 6),
+inc/utf8tocp.h:95     05B0  5E82    cmpi(r5, 2),
+inc/utf8tocp.h:96     05B2  F6C9    jne_label(utf8tocp_corrupted)
+inc/utf8tocp.h:97     05B4  A7FF    addu(r1, -1), // bit7 = bit6 = 0
+inc/utf8tocp.h:98     05B6  CC0D    sli(r0, 6),
+inc/utf8tocp.h:99     05B8  E097    or(r0, r1),
+inc/utf8tocp.h:101    05BA  A400    li(r1, 0),
+inc/utf8tocp.h:102    05BC  BCA1    j_label(utf8tocp_done)
+inc/utf8tocp.h:105    05BE  5E04    cmpi(r4, 4),
+inc/utf8tocp.h:106    05C0  EA1D    mov(r2, r4),
+inc/utf8tocp.h:107    05C2  F540    jlu_label(utf8tocp_short)
+inc/utf8tocp.h:109    05C4  0581    lb(r1, r3, 1),
+inc/utf8tocp.h:110    05C6  A804    li(r2, 2),
+inc/utf8tocp.h:111    05C8  F49D    mov(r5, r1),
+inc/utf8tocp.h:112    05CA  CA8D    sri(r5, 6),
+inc/utf8tocp.h:113    05CC  5E82    cmpi(r5, 2),
+inc/utf8tocp.h:114    05CE  F349    jne_label(utf8tocp_corrupted)
+inc/utf8tocp.h:115    05D0  A7FF    addu(r1, -1), // bit7 = bit6 = 0
+inc/utf8tocp.h:116    05D2  1807    andi(r0, 0x07),
+inc/utf8tocp.h:117    05D4  CC05    sli(r0, 2),
+inc/utf8tocp.h:118    05D6  F49D    mov(r5, r1),
+inc/utf8tocp.h:119    05D8  CA89    sri(r5, 4),
+inc/utf8tocp.h:120    05DA  E297    or(r0, r5),
+inc/utf8tocp.h:122    05DC  1182    lb(r4, r3, 2),
+inc/utf8tocp.h:123    05DE  8901    addi(r2, r2, 1),
+inc/utf8tocp.h:124    05E0  F61D    mov(r5, r4),
+inc/utf8tocp.h:125    05E2  CA8D    sri(r5, 6),
+inc/utf8tocp.h:126    05E4  5E82    cmpi(r5, 2),
+inc/utf8tocp.h:127    05E6  F049    jne_label(utf8tocp_corrupted)
+inc/utf8tocp.h:128    05E8  B3FF    addu(r4, -1), // bit7 = bit6 = 0
+inc/utf8tocp.h:129    05EA  CC8D    sli(r1, 6),
+inc/utf8tocp.h:130    05EC  E617    or(r1, r4),
+inc/utf8tocp.h:132    05EE  1183    lb(r4, r3, 3),
+inc/utf8tocp.h:133    05F0  8901    addi(r2, r2, 1),
+inc/utf8tocp.h:134    05F2  F61D    mov(r5, r4),
+inc/utf8tocp.h:135    05F4  CA8D    sri(r5, 6),
+inc/utf8tocp.h:136    05F6  5E82    cmpi(r5, 2),
+inc/utf8tocp.h:137    05F8  E041    jne8_label(utf8tocp_corrupted)
+inc/utf8tocp.h:137    05FA  BEDD  
+inc/utf8tocp.h:138    05FC  B3FF    addu(r4, -1), // bit7 = bit6 = 0
+inc/utf8tocp.h:139    05FE  CC8D    sli(r1, 6),
+inc/utf8tocp.h:140    0600  F097    or(r4, r1),
+inc/utf8tocp.h:142    0602  E41D    mov(r1, r0),
+inc/utf8tocp.h:143    0604  E21D    mov(r0, r4),
+inc/utf8tocp.h:146    0606  5C90    cmpi(r1, 0x10),
+inc/utf8tocp.h:147    0608  E043    jgu8_label(utf8tocp_corrupted)
+inc/utf8tocp.h:147    060A  BEBD  
+inc/utf8tocp.h:149    060C  A808    li(r2, 4),
+inc/utf8tocp.h:153    060E  2F00    lw(r3, sp, 0),
+inc/utf8tocp.h:154    0610  3302    lw(r4, sp, 2),
+inc/utf8tocp.h:155    0612  3704    lw(r5, sp, 4),
+inc/utf8tocp.h:156    0614  BB86    last(6),
+inc/cp2fntb.h:15     0616  9B76    addi(sp, sp, -10),
+inc/cp2fntb.h:16     0618  7708    sw(r5, sp, 8),
+inc/cp2fntb.h:17     061A  7306    sw(r4, sp, 6),
+inc/cp2fntb.h:18     061C  6F04    sw(r3, sp, 4),
+inc/cp2fntb.h:19     061E  6B02    sw(r2, sp, 2),
+inc/cp2fntb.h:20     0620  6700    sw(r1, sp, 0),
+inc/cp2fntb.h:22     0622  B500    cmpi9(r0, 128),
+inc/cp2fntb.h:22     0624  E29C  
+inc/cp2fntb.h:23     0626  E8C0    jlu_label(cp2fnt_done) // ASCII
+inc/cp2fntb.h:25     0628  E01A    add(r0, r0),
+inc/cp2fntb.h:26     062A  E500    jc_label(cp2fnt_not_found) // code point >= U+8000
+inc/cp2fntb.h:30     062C  87CC    larpc15_label(r1, cp2fnt_tab1)
+inc/cp2fntb.h:30     062E  A403  
+inc/cp2fntb.h:32     0630  A8A0    li16(r2, cp2fnt_tab1_end - cp2fnt_tab1),
+inc/cp2fntb.h:32     0632  A809  
+inc/cp2fntb.h:36     0634  ED1D      mov(r3, r2),
+inc/cp2fntb.h:37     0636  C983      sri(r3, 1),
+inc/cp2fntb.h:39     0638  F09D      mov(r4, r1),
+inc/cp2fntb.h:40     063A  F1A1      sac(r4, r3, 1),
+inc/cp2fntb.h:43     063C  F661      lwp(r5, r4),
+inc/cp2fntb.h:44     063E  F69A      add(r5, r5), // get rid of bit 15, containing bit 8 of font index
+inc/cp2fntb.h:45     0640  F41C      cmp(r5, r0),
+inc/cp2fntb.h:46     0642  E100      jlu_label(cp2fnt_right_half)
+inc/cp2fntb.h:48     0644  E281      je_label(cp2fnt_found)
+inc/cp2fntb.h:51     0646  8980      addi(r2, r3, 0),
+inc/cp2fntb.h:52     0648  FD49      jnz_label(cp2fnt_repeat)
+inc/cp2fntb.h:53     064A  BC11      j_label(cp2fnt_not_found)
+inc/cp2fntb.h:59     064C  8602      addi(r1, r4, 2),
+inc/cp2fntb.h:60     064E  5FFF      stc(),
+inc/cp2fntb.h:61     0650  E999      sbb(r2, r3),
+inc/cp2fntb.h:62     0652  FC09      jnz_label(cp2fnt_repeat)
+inc/cp2fntb.h:66     0654  A0FE    li16(r0, 0x1FF), // last char of font is U+FFFD
+inc/cp2fntb.h:66     0656  A007  
+inc/cp2fntb.h:67     0658  BC29    j_label(cp2fnt_done)
+inc/cp2fntb.h:71     065A  F661    lwp(r5, r4), // r5 has bit 8 of font index
+inc/cp2fntb.h:73     065C  879C    larpc_label(r1, cp2fnt_tab1)
+inc/cp2fntb.h:74     065E  F09B    sub(r4, r1),
+inc/cp2fntb.h:75     0660  CA03    sri(r4, 1),
+inc/cp2fntb.h:76     0662  87B6    larpc15_label(r1, cp2fnt_tab2)
+inc/cp2fntb.h:76     0664  A413  
+inc/cp2fntb.h:77     0666  E61A    add(r1, r4),
+inc/cp2fntb.h:79     0668  E0E0    lbp(r0, r1), // r0 has bits 7 through 0 of font index
+inc/cp2fntb.h:80     066A  CA9F    sri(r5, 15),
+inc/cp2fntb.h:81     066C  E2A8    sac(r0, r5, 8), // r0 = 9-bit font index
+inc/cp2fntb.h:84     066E  2700    lw(r1, sp, 0),
+inc/cp2fntb.h:85     0670  2B02    lw(r2, sp, 2),
+inc/cp2fntb.h:86     0672  2F04    lw(r3, sp, 4),
+inc/cp2fntb.h:87     0674  3306    lw(r4, sp, 6),
+inc/cp2fntb.h:88     0676  3708    lw(r5, sp, 8),
+inc/cp2fntb.h:89     0678  BB8A    last(10),
+inc/512_8_bold.tab:2      067A  00A0  CDPT(0x00A0) FIDX(0x020) CPFI(0x00A0) DX(0x20), //  
+inc/512_8_bold.tab:3      067C  00A1  CDPT(0x00A1) FIDX(0x0AD) CPFI(0x00A1) DX(0xAD), // ¡
+inc/512_8_bold.tab:4      067E  00A2  CDPT(0x00A2) FIDX(0x0BD) CPFI(0x00A2) DX(0xBD), // ¢
+inc/512_8_bold.tab:5      0680  00A3  CDPT(0x00A3) FIDX(0x09C) CPFI(0x00A3) DX(0x9C), // £
+inc/512_8_bold.tab:6      0682  00A4  CDPT(0x00A4) FIDX(0x0CF) CPFI(0x00A4) DX(0xCF), // ¤
+inc/512_8_bold.tab:7      0684  00A5  CDPT(0x00A5) FIDX(0x0BE) CPFI(0x00A5) DX(0xBE), // ¥
+inc/512_8_bold.tab:8      0686  80A6  CDPT(0x00A6) FIDX(0x1F8) CPFI(0x80A6) DX(0xF8), // ¦
+inc/512_8_bold.tab:9      0688  00A7  CDPT(0x00A7) FIDX(0x015) CPFI(0x00A7) DX(0x15), // §
+inc/512_8_bold.tab:10     068A  00A9  CDPT(0x00A9) FIDX(0x0B8) CPFI(0x00A9) DX(0xB8), // ©
+inc/512_8_bold.tab:11     068C  00AA  CDPT(0x00AA) FIDX(0x0A6) CPFI(0x00AA) DX(0xA6), // ª
+inc/512_8_bold.tab:12     068E  00AB  CDPT(0x00AB) FIDX(0x0AE) CPFI(0x00AB) DX(0xAE), // «
+inc/512_8_bold.tab:13     0690  00AC  CDPT(0x00AC) FIDX(0x0AA) CPFI(0x00AC) DX(0xAA), // ¬
+inc/512_8_bold.tab:14     0692  00AD  CDPT(0x00AD) FIDX(0x02D) CPFI(0x00AD) DX(0x2D), // ­
+inc/512_8_bold.tab:15     0694  00AE  CDPT(0x00AE) FIDX(0x0A9) CPFI(0x00AE) DX(0xA9), // ®
+inc/512_8_bold.tab:16     0696  00B0  CDPT(0x00B0) FIDX(0x0F8) CPFI(0x00B0) DX(0xF8), // °
+inc/512_8_bold.tab:17     0698  00B1  CDPT(0x00B1) FIDX(0x0F1) CPFI(0x00B1) DX(0xF1), // ±
+inc/512_8_bold.tab:18     069A  00B2  CDPT(0x00B2) FIDX(0x0FD) CPFI(0x00B2) DX(0xFD), // ²
+inc/512_8_bold.tab:19     069C  00B3  CDPT(0x00B3) FIDX(0x0FC) CPFI(0x00B3) DX(0xFC), // ³
+inc/512_8_bold.tab:20     069E  00B4  CDPT(0x00B4) FIDX(0x0EF) CPFI(0x00B4) DX(0xEF), // ´
+inc/512_8_bold.tab:21     06A0  00B5  CDPT(0x00B5) FIDX(0x0E6) CPFI(0x00B5) DX(0xE6), // µ
+inc/512_8_bold.tab:22     06A2  00B6  CDPT(0x00B6) FIDX(0x014) CPFI(0x00B6) DX(0x14), // ¶
+inc/512_8_bold.tab:23     06A4  00B7  CDPT(0x00B7) FIDX(0x0FA) CPFI(0x00B7) DX(0xFA), // ·
+inc/512_8_bold.tab:24     06A6  00B8  CDPT(0x00B8) FIDX(0x02C) CPFI(0x00B8) DX(0x2C), // ¸
+inc/512_8_bold.tab:25     06A8  00B9  CDPT(0x00B9) FIDX(0x0FF) CPFI(0x00B9) DX(0xFF), // ¹
+inc/512_8_bold.tab:26     06AA  00BA  CDPT(0x00BA) FIDX(0x0A7) CPFI(0x00BA) DX(0xA7), // º
+inc/512_8_bold.tab:27     06AC  00BB  CDPT(0x00BB) FIDX(0x0AF) CPFI(0x00BB) DX(0xAF), // »
+inc/512_8_bold.tab:28     06AE  00BC  CDPT(0x00BC) FIDX(0x0AC) CPFI(0x00BC) DX(0xAC), // ¼
+inc/512_8_bold.tab:29     06B0  00BD  CDPT(0x00BD) FIDX(0x0AB) CPFI(0x00BD) DX(0xAB), // ½
+inc/512_8_bold.tab:30     06B2  00BE  CDPT(0x00BE) FIDX(0x0EE) CPFI(0x00BE) DX(0xEE), // ¾
+inc/512_8_bold.tab:31     06B4  00BF  CDPT(0x00BF) FIDX(0x0A8) CPFI(0x00BF) DX(0xA8), // ¿
+inc/512_8_bold.tab:32     06B6  00C0  CDPT(0x00C0) FIDX(0x0B7) CPFI(0x00C0) DX(0xB7), // À
+inc/512_8_bold.tab:33     06B8  00C1  CDPT(0x00C1) FIDX(0x0B5) CPFI(0x00C1) DX(0xB5), // Á
+inc/512_8_bold.tab:34     06BA  00C2  CDPT(0x00C2) FIDX(0x0B6) CPFI(0x00C2) DX(0xB6), // Â
+inc/512_8_bold.tab:35     06BC  00C3  CDPT(0x00C3) FIDX(0x0C7) CPFI(0x00C3) DX(0xC7), // Ã
+inc/512_8_bold.tab:36     06BE  00C4  CDPT(0x00C4) FIDX(0x08E) CPFI(0x00C4) DX(0x8E), // Ä
+inc/512_8_bold.tab:37     06C0  00C5  CDPT(0x00C5) FIDX(0x08F) CPFI(0x00C5) DX(0x8F), // Å
+inc/512_8_bold.tab:38     06C2  00C6  CDPT(0x00C6) FIDX(0x092) CPFI(0x00C6) DX(0x92), // Æ
+inc/512_8_bold.tab:39     06C4  00C7  CDPT(0x00C7) FIDX(0x080) CPFI(0x00C7) DX(0x80), // Ç
+inc/512_8_bold.tab:40     06C6  00C8  CDPT(0x00C8) FIDX(0x0D4) CPFI(0x00C8) DX(0xD4), // È
+inc/512_8_bold.tab:41     06C8  00C9  CDPT(0x00C9) FIDX(0x090) CPFI(0x00C9) DX(0x90), // É
+inc/512_8_bold.tab:42     06CA  00CA  CDPT(0x00CA) FIDX(0x0D2) CPFI(0x00CA) DX(0xD2), // Ê
+inc/512_8_bold.tab:43     06CC  00CB  CDPT(0x00CB) FIDX(0x0D3) CPFI(0x00CB) DX(0xD3), // Ë
+inc/512_8_bold.tab:44     06CE  00CC  CDPT(0x00CC) FIDX(0x0DE) CPFI(0x00CC) DX(0xDE), // Ì
+inc/512_8_bold.tab:45     06D0  00CD  CDPT(0x00CD) FIDX(0x0D6) CPFI(0x00CD) DX(0xD6), // Í
+inc/512_8_bold.tab:46     06D2  00CE  CDPT(0x00CE) FIDX(0x0D7) CPFI(0x00CE) DX(0xD7), // Î
+inc/512_8_bold.tab:47     06D4  00CF  CDPT(0x00CF) FIDX(0x0D8) CPFI(0x00CF) DX(0xD8), // Ï
+inc/512_8_bold.tab:48     06D6  00D0  CDPT(0x00D0) FIDX(0x0D1) CPFI(0x00D0) DX(0xD1), // Ð
+inc/512_8_bold.tab:49     06D8  00D1  CDPT(0x00D1) FIDX(0x0A5) CPFI(0x00D1) DX(0xA5), // Ñ
+inc/512_8_bold.tab:50     06DA  00D2  CDPT(0x00D2) FIDX(0x0E3) CPFI(0x00D2) DX(0xE3), // Ò
+inc/512_8_bold.tab:51     06DC  00D3  CDPT(0x00D3) FIDX(0x0E0) CPFI(0x00D3) DX(0xE0), // Ó
+inc/512_8_bold.tab:52     06DE  00D4  CDPT(0x00D4) FIDX(0x0E2) CPFI(0x00D4) DX(0xE2), // Ô
+inc/512_8_bold.tab:53     06E0  00D5  CDPT(0x00D5) FIDX(0x0E5) CPFI(0x00D5) DX(0xE5), // Õ
+inc/512_8_bold.tab:54     06E2  00D6  CDPT(0x00D6) FIDX(0x099) CPFI(0x00D6) DX(0x99), // Ö
+inc/512_8_bold.tab:55     06E4  00D7  CDPT(0x00D7) FIDX(0x09E) CPFI(0x00D7) DX(0x9E), // ×
+inc/512_8_bold.tab:56     06E6  00D8  CDPT(0x00D8) FIDX(0x09D) CPFI(0x00D8) DX(0x9D), // Ø
+inc/512_8_bold.tab:57     06E8  00D9  CDPT(0x00D9) FIDX(0x0EB) CPFI(0x00D9) DX(0xEB), // Ù
+inc/512_8_bold.tab:58     06EA  00DA  CDPT(0x00DA) FIDX(0x0E9) CPFI(0x00DA) DX(0xE9), // Ú
+inc/512_8_bold.tab:59     06EC  00DB  CDPT(0x00DB) FIDX(0x0EA) CPFI(0x00DB) DX(0xEA), // Û
+inc/512_8_bold.tab:60     06EE  00DC  CDPT(0x00DC) FIDX(0x09A) CPFI(0x00DC) DX(0x9A), // Ü
+inc/512_8_bold.tab:61     06F0  00DD  CDPT(0x00DD) FIDX(0x0ED) CPFI(0x00DD) DX(0xED), // Ý
+inc/512_8_bold.tab:62     06F2  00DE  CDPT(0x00DE) FIDX(0x0E8) CPFI(0x00DE) DX(0xE8), // Þ
+inc/512_8_bold.tab:63     06F4  00DF  CDPT(0x00DF) FIDX(0x0E1) CPFI(0x00DF) DX(0xE1), // ß
+inc/512_8_bold.tab:64     06F6  00E0  CDPT(0x00E0) FIDX(0x085) CPFI(0x00E0) DX(0x85), // à
+inc/512_8_bold.tab:65     06F8  00E1  CDPT(0x00E1) FIDX(0x0A0) CPFI(0x00E1) DX(0xA0), // á
+inc/512_8_bold.tab:66     06FA  00E2  CDPT(0x00E2) FIDX(0x083) CPFI(0x00E2) DX(0x83), // â
+inc/512_8_bold.tab:67     06FC  00E3  CDPT(0x00E3) FIDX(0x0C6) CPFI(0x00E3) DX(0xC6), // ã
+inc/512_8_bold.tab:68     06FE  00E4  CDPT(0x00E4) FIDX(0x084) CPFI(0x00E4) DX(0x84), // ä
+inc/512_8_bold.tab:69     0700  00E5  CDPT(0x00E5) FIDX(0x086) CPFI(0x00E5) DX(0x86), // å
+inc/512_8_bold.tab:70     0702  00E6  CDPT(0x00E6) FIDX(0x091) CPFI(0x00E6) DX(0x91), // æ
+inc/512_8_bold.tab:71     0704  00E7  CDPT(0x00E7) FIDX(0x087) CPFI(0x00E7) DX(0x87), // ç
+inc/512_8_bold.tab:72     0706  00E8  CDPT(0x00E8) FIDX(0x08A) CPFI(0x00E8) DX(0x8A), // è
+inc/512_8_bold.tab:73     0708  00E9  CDPT(0x00E9) FIDX(0x082) CPFI(0x00E9) DX(0x82), // é
+inc/512_8_bold.tab:74     070A  00EA  CDPT(0x00EA) FIDX(0x088) CPFI(0x00EA) DX(0x88), // ê
+inc/512_8_bold.tab:75     070C  00EB  CDPT(0x00EB) FIDX(0x089) CPFI(0x00EB) DX(0x89), // ë
+inc/512_8_bold.tab:76     070E  00EC  CDPT(0x00EC) FIDX(0x08D) CPFI(0x00EC) DX(0x8D), // ì
+inc/512_8_bold.tab:77     0710  00ED  CDPT(0x00ED) FIDX(0x0A1) CPFI(0x00ED) DX(0xA1), // í
+inc/512_8_bold.tab:78     0712  00EE  CDPT(0x00EE) FIDX(0x08C) CPFI(0x00EE) DX(0x8C), // î
+inc/512_8_bold.tab:79     0714  00EF  CDPT(0x00EF) FIDX(0x08B) CPFI(0x00EF) DX(0x8B), // ï
+inc/512_8_bold.tab:80     0716  00F0  CDPT(0x00F0) FIDX(0x0D0) CPFI(0x00F0) DX(0xD0), // ð
+inc/512_8_bold.tab:81     0718  00F1  CDPT(0x00F1) FIDX(0x0A4) CPFI(0x00F1) DX(0xA4), // ñ
+inc/512_8_bold.tab:82     071A  00F2  CDPT(0x00F2) FIDX(0x095) CPFI(0x00F2) DX(0x95), // ò
+inc/512_8_bold.tab:83     071C  00F3  CDPT(0x00F3) FIDX(0x0A2) CPFI(0x00F3) DX(0xA2), // ó
+inc/512_8_bold.tab:84     071E  00F4  CDPT(0x00F4) FIDX(0x093) CPFI(0x00F4) DX(0x93), // ô
+inc/512_8_bold.tab:85     0720  00F5  CDPT(0x00F5) FIDX(0x0E4) CPFI(0x00F5) DX(0xE4), // õ
+inc/512_8_bold.tab:86     0722  00F6  CDPT(0x00F6) FIDX(0x094) CPFI(0x00F6) DX(0x94), // ö
+inc/512_8_bold.tab:87     0724  00F7  CDPT(0x00F7) FIDX(0x0F6) CPFI(0x00F7) DX(0xF6), // ÷
+inc/512_8_bold.tab:88     0726  00F8  CDPT(0x00F8) FIDX(0x09B) CPFI(0x00F8) DX(0x9B), // ø
+inc/512_8_bold.tab:89     0728  00F9  CDPT(0x00F9) FIDX(0x097) CPFI(0x00F9) DX(0x97), // ù
+inc/512_8_bold.tab:90     072A  00FA  CDPT(0x00FA) FIDX(0x0A3) CPFI(0x00FA) DX(0xA3), // ú
+inc/512_8_bold.tab:91     072C  00FB  CDPT(0x00FB) FIDX(0x096) CPFI(0x00FB) DX(0x96), // û
+inc/512_8_bold.tab:92     072E  00FC  CDPT(0x00FC) FIDX(0x081) CPFI(0x00FC) DX(0x81), // ü
+inc/512_8_bold.tab:93     0730  00FD  CDPT(0x00FD) FIDX(0x0EC) CPFI(0x00FD) DX(0xEC), // ý
+inc/512_8_bold.tab:94     0732  00FE  CDPT(0x00FE) FIDX(0x0E7) CPFI(0x00FE) DX(0xE7), // þ
+inc/512_8_bold.tab:95     0734  00FF  CDPT(0x00FF) FIDX(0x098) CPFI(0x00FF) DX(0x98), // ÿ
+inc/512_8_bold.tab:96     0736  8100  CDPT(0x0100) FIDX(0x100) CPFI(0x8100) DX(0x00), // Ā
+inc/512_8_bold.tab:97     0738  8101  CDPT(0x0101) FIDX(0x101) CPFI(0x8101) DX(0x01), // ā
+inc/512_8_bold.tab:98     073A  8102  CDPT(0x0102) FIDX(0x102) CPFI(0x8102) DX(0x02), // Ă
+inc/512_8_bold.tab:99     073C  8103  CDPT(0x0103) FIDX(0x103) CPFI(0x8103) DX(0x03), // ă
+inc/512_8_bold.tab:100    073E  8104  CDPT(0x0104) FIDX(0x104) CPFI(0x8104) DX(0x04), // Ą
+inc/512_8_bold.tab:101    0740  8105  CDPT(0x0105) FIDX(0x105) CPFI(0x8105) DX(0x05), // ą
+inc/512_8_bold.tab:102    0742  8106  CDPT(0x0106) FIDX(0x106) CPFI(0x8106) DX(0x06), // Ć
+inc/512_8_bold.tab:103    0744  8107  CDPT(0x0107) FIDX(0x107) CPFI(0x8107) DX(0x07), // ć
+inc/512_8_bold.tab:104    0746  8108  CDPT(0x0108) FIDX(0x108) CPFI(0x8108) DX(0x08), // Ĉ
+inc/512_8_bold.tab:105    0748  8109  CDPT(0x0109) FIDX(0x109) CPFI(0x8109) DX(0x09), // ĉ
+inc/512_8_bold.tab:106    074A  010A  CDPT(0x010A) FIDX(0x043) CPFI(0x010A) DX(0x43), // Ċ
+inc/512_8_bold.tab:107    074C  010B  CDPT(0x010B) FIDX(0x063) CPFI(0x010B) DX(0x63), // ċ
+inc/512_8_bold.tab:108    074E  810C  CDPT(0x010C) FIDX(0x108) CPFI(0x810C) DX(0x08), // Č
+inc/512_8_bold.tab:109    0750  810D  CDPT(0x010D) FIDX(0x109) CPFI(0x810D) DX(0x09), // č
+inc/512_8_bold.tab:110    0752  810E  CDPT(0x010E) FIDX(0x10A) CPFI(0x810E) DX(0x0A), // Ď
+inc/512_8_bold.tab:111    0754  810F  CDPT(0x010F) FIDX(0x10B) CPFI(0x810F) DX(0x0B), // ď
+inc/512_8_bold.tab:112    0756  0110  CDPT(0x0110) FIDX(0x0D1) CPFI(0x0110) DX(0xD1), // Đ
+inc/512_8_bold.tab:113    0758  8111  CDPT(0x0111) FIDX(0x10D) CPFI(0x8111) DX(0x0D), // đ
+inc/512_8_bold.tab:114    075A  8112  CDPT(0x0112) FIDX(0x10E) CPFI(0x8112) DX(0x0E), // Ē
+inc/512_8_bold.tab:115    075C  8113  CDPT(0x0113) FIDX(0x10F) CPFI(0x8113) DX(0x0F), // ē
+inc/512_8_bold.tab:116    075E  8114  CDPT(0x0114) FIDX(0x114) CPFI(0x8114) DX(0x14), // Ĕ
+inc/512_8_bold.tab:117    0760  8115  CDPT(0x0115) FIDX(0x115) CPFI(0x8115) DX(0x15), // ĕ
+inc/512_8_bold.tab:118    0762  8116  CDPT(0x0116) FIDX(0x110) CPFI(0x8116) DX(0x10), // Ė
+inc/512_8_bold.tab:119    0764  8117  CDPT(0x0117) FIDX(0x111) CPFI(0x8117) DX(0x11), // ė
+inc/512_8_bold.tab:120    0766  8118  CDPT(0x0118) FIDX(0x112) CPFI(0x8118) DX(0x12), // Ę
+inc/512_8_bold.tab:121    0768  8119  CDPT(0x0119) FIDX(0x113) CPFI(0x8119) DX(0x13), // ę
+inc/512_8_bold.tab:122    076A  811A  CDPT(0x011A) FIDX(0x114) CPFI(0x811A) DX(0x14), // Ě
+inc/512_8_bold.tab:123    076C  811B  CDPT(0x011B) FIDX(0x115) CPFI(0x811B) DX(0x15), // ě
+inc/512_8_bold.tab:124    076E  811C  CDPT(0x011C) FIDX(0x116) CPFI(0x811C) DX(0x16), // Ĝ
+inc/512_8_bold.tab:125    0770  811D  CDPT(0x011D) FIDX(0x117) CPFI(0x811D) DX(0x17), // ĝ
+inc/512_8_bold.tab:126    0772  811E  CDPT(0x011E) FIDX(0x116) CPFI(0x811E) DX(0x16), // Ğ
+inc/512_8_bold.tab:127    0774  811F  CDPT(0x011F) FIDX(0x117) CPFI(0x811F) DX(0x17), // ğ
+inc/512_8_bold.tab:128    0776  0120  CDPT(0x0120) FIDX(0x047) CPFI(0x0120) DX(0x47), // Ġ
+inc/512_8_bold.tab:129    0778  8121  CDPT(0x0121) FIDX(0x119) CPFI(0x8121) DX(0x19), // ġ
+inc/512_8_bold.tab:130    077A  8122  CDPT(0x0122) FIDX(0x118) CPFI(0x8122) DX(0x18), // Ģ
+inc/512_8_bold.tab:131    077C  8123  CDPT(0x0123) FIDX(0x119) CPFI(0x8123) DX(0x19), // ģ
+inc/512_8_bold.tab:132    077E  0124  CDPT(0x0124) FIDX(0x048) CPFI(0x0124) DX(0x48), // Ĥ
+inc/512_8_bold.tab:133    0780  0125  CDPT(0x0125) FIDX(0x068) CPFI(0x0125) DX(0x68), // ĥ
+inc/512_8_bold.tab:134    0782  0126  CDPT(0x0126) FIDX(0x048) CPFI(0x0126) DX(0x48), // Ħ
+inc/512_8_bold.tab:135    0784  0127  CDPT(0x0127) FIDX(0x068) CPFI(0x0127) DX(0x68), // ħ
+inc/512_8_bold.tab:136    0786  8128  CDPT(0x0128) FIDX(0x11A) CPFI(0x8128) DX(0x1A), // Ĩ
+inc/512_8_bold.tab:137    0788  8129  CDPT(0x0129) FIDX(0x11B) CPFI(0x8129) DX(0x1B), // ĩ
+inc/512_8_bold.tab:138    078A  812A  CDPT(0x012A) FIDX(0x11A) CPFI(0x812A) DX(0x1A), // Ī
+inc/512_8_bold.tab:139    078C  812B  CDPT(0x012B) FIDX(0x11B) CPFI(0x812B) DX(0x1B), // ī
+inc/512_8_bold.tab:140    078E  012C  CDPT(0x012C) FIDX(0x0D7) CPFI(0x012C) DX(0xD7), // Ĭ
+inc/512_8_bold.tab:141    0790  012D  CDPT(0x012D) FIDX(0x08C) CPFI(0x012D) DX(0x8C), // ĭ
+inc/512_8_bold.tab:142    0792  812E  CDPT(0x012E) FIDX(0x11C) CPFI(0x812E) DX(0x1C), // Į
+inc/512_8_bold.tab:143    0794  812F  CDPT(0x012F) FIDX(0x11D) CPFI(0x812F) DX(0x1D), // į
+inc/512_8_bold.tab:144    0796  8130  CDPT(0x0130) FIDX(0x11E) CPFI(0x8130) DX(0x1E), // İ
+inc/512_8_bold.tab:145    0798  8131  CDPT(0x0131) FIDX(0x11F) CPFI(0x8131) DX(0x1F), // ı
+inc/512_8_bold.tab:146    079A  8132  CDPT(0x0132) FIDX(0x120) CPFI(0x8132) DX(0x20), // Ĳ
+inc/512_8_bold.tab:147    079C  8133  CDPT(0x0133) FIDX(0x121) CPFI(0x8133) DX(0x21), // ĳ
+inc/512_8_bold.tab:148    079E  0134  CDPT(0x0134) FIDX(0x04A) CPFI(0x0134) DX(0x4A), // Ĵ
+inc/512_8_bold.tab:149    07A0  0135  CDPT(0x0135) FIDX(0x06A) CPFI(0x0135) DX(0x6A), // ĵ
+inc/512_8_bold.tab:150    07A2  8136  CDPT(0x0136) FIDX(0x122) CPFI(0x8136) DX(0x22), // Ķ
+inc/512_8_bold.tab:151    07A4  8137  CDPT(0x0137) FIDX(0x123) CPFI(0x8137) DX(0x23), // ķ
+inc/512_8_bold.tab:152    07A6  8138  CDPT(0x0138) FIDX(0x164) CPFI(0x8138) DX(0x64), // ĸ
+inc/512_8_bold.tab:153    07A8  8139  CDPT(0x0139) FIDX(0x124) CPFI(0x8139) DX(0x24), // Ĺ
+inc/512_8_bold.tab:154    07AA  813A  CDPT(0x013A) FIDX(0x125) CPFI(0x813A) DX(0x25), // ĺ
+inc/512_8_bold.tab:155    07AC  813B  CDPT(0x013B) FIDX(0x126) CPFI(0x813B) DX(0x26), // Ļ
+inc/512_8_bold.tab:156    07AE  813C  CDPT(0x013C) FIDX(0x127) CPFI(0x813C) DX(0x27), // ļ
+inc/512_8_bold.tab:157    07B0  813D  CDPT(0x013D) FIDX(0x128) CPFI(0x813D) DX(0x28), // Ľ
+inc/512_8_bold.tab:158    07B2  813E  CDPT(0x013E) FIDX(0x129) CPFI(0x813E) DX(0x29), // ľ
+inc/512_8_bold.tab:159    07B4  813F  CDPT(0x013F) FIDX(0x128) CPFI(0x813F) DX(0x28), // Ŀ
+inc/512_8_bold.tab:160    07B6  8140  CDPT(0x0140) FIDX(0x129) CPFI(0x8140) DX(0x29), // ŀ
+inc/512_8_bold.tab:161    07B8  8141  CDPT(0x0141) FIDX(0x12A) CPFI(0x8141) DX(0x2A), // Ł
+inc/512_8_bold.tab:162    07BA  8142  CDPT(0x0142) FIDX(0x12B) CPFI(0x8142) DX(0x2B), // ł
+inc/512_8_bold.tab:163    07BC  8143  CDPT(0x0143) FIDX(0x12C) CPFI(0x8143) DX(0x2C), // Ń
+inc/512_8_bold.tab:164    07BE  8144  CDPT(0x0144) FIDX(0x12D) CPFI(0x8144) DX(0x2D), // ń
+inc/512_8_bold.tab:165    07C0  8145  CDPT(0x0145) FIDX(0x12E) CPFI(0x8145) DX(0x2E), // Ņ
+inc/512_8_bold.tab:166    07C2  8146  CDPT(0x0146) FIDX(0x12F) CPFI(0x8146) DX(0x2F), // ņ
+inc/512_8_bold.tab:167    07C4  8147  CDPT(0x0147) FIDX(0x130) CPFI(0x8147) DX(0x30), // Ň
+inc/512_8_bold.tab:168    07C6  8148  CDPT(0x0148) FIDX(0x131) CPFI(0x8148) DX(0x31), // ň
+inc/512_8_bold.tab:169    07C8  814A  CDPT(0x014A) FIDX(0x132) CPFI(0x814A) DX(0x32), // Ŋ
+inc/512_8_bold.tab:170    07CA  814B  CDPT(0x014B) FIDX(0x133) CPFI(0x814B) DX(0x33), // ŋ
+inc/512_8_bold.tab:171    07CC  014C  CDPT(0x014C) FIDX(0x0E5) CPFI(0x014C) DX(0xE5), // Ō
+inc/512_8_bold.tab:172    07CE  014D  CDPT(0x014D) FIDX(0x0E4) CPFI(0x014D) DX(0xE4), // ō
+inc/512_8_bold.tab:173    07D0  014E  CDPT(0x014E) FIDX(0x0E2) CPFI(0x014E) DX(0xE2), // Ŏ
+inc/512_8_bold.tab:174    07D2  014F  CDPT(0x014F) FIDX(0x093) CPFI(0x014F) DX(0x93), // ŏ
+inc/512_8_bold.tab:175    07D4  8150  CDPT(0x0150) FIDX(0x134) CPFI(0x8150) DX(0x34), // Ő
+inc/512_8_bold.tab:176    07D6  8151  CDPT(0x0151) FIDX(0x135) CPFI(0x8151) DX(0x35), // ő
+inc/512_8_bold.tab:177    07D8  0152  CDPT(0x0152) FIDX(0x0F4) CPFI(0x0152) DX(0xF4), // Œ
+inc/512_8_bold.tab:178    07DA  0153  CDPT(0x0153) FIDX(0x0F5) CPFI(0x0153) DX(0xF5), // œ
+inc/512_8_bold.tab:179    07DC  8154  CDPT(0x0154) FIDX(0x136) CPFI(0x8154) DX(0x36), // Ŕ
+inc/512_8_bold.tab:180    07DE  8155  CDPT(0x0155) FIDX(0x137) CPFI(0x8155) DX(0x37), // ŕ
+inc/512_8_bold.tab:181    07E0  0156  CDPT(0x0156) FIDX(0x052) CPFI(0x0156) DX(0x52), // Ŗ
+inc/512_8_bold.tab:182    07E2  0157  CDPT(0x0157) FIDX(0x072) CPFI(0x0157) DX(0x72), // ŗ
+inc/512_8_bold.tab:183    07E4  8158  CDPT(0x0158) FIDX(0x138) CPFI(0x8158) DX(0x38), // Ř
+inc/512_8_bold.tab:184    07E6  8159  CDPT(0x0159) FIDX(0x139) CPFI(0x8159) DX(0x39), // ř
+inc/512_8_bold.tab:185    07E8  815A  CDPT(0x015A) FIDX(0x13A) CPFI(0x815A) DX(0x3A), // Ś
+inc/512_8_bold.tab:186    07EA  815B  CDPT(0x015B) FIDX(0x13B) CPFI(0x815B) DX(0x3B), // ś
+inc/512_8_bold.tab:187    07EC  015C  CDPT(0x015C) FIDX(0x00E) CPFI(0x015C) DX(0x0E), // Ŝ
+inc/512_8_bold.tab:188    07EE  015D  CDPT(0x015D) FIDX(0x013) CPFI(0x015D) DX(0x13), // ŝ
+inc/512_8_bold.tab:189    07F0  815E  CDPT(0x015E) FIDX(0x13C) CPFI(0x815E) DX(0x3C), // Ş
+inc/512_8_bold.tab:190    07F2  815F  CDPT(0x015F) FIDX(0x13D) CPFI(0x815F) DX(0x3D), // ş
+inc/512_8_bold.tab:191    07F4  0160  CDPT(0x0160) FIDX(0x00E) CPFI(0x0160) DX(0x0E), // Š
+inc/512_8_bold.tab:192    07F6  0161  CDPT(0x0161) FIDX(0x013) CPFI(0x0161) DX(0x13), // š
+inc/512_8_bold.tab:193    07F8  8162  CDPT(0x0162) FIDX(0x13E) CPFI(0x8162) DX(0x3E), // Ţ
+inc/512_8_bold.tab:194    07FA  8163  CDPT(0x0163) FIDX(0x13F) CPFI(0x8163) DX(0x3F), // ţ
+inc/512_8_bold.tab:195    07FC  8164  CDPT(0x0164) FIDX(0x140) CPFI(0x8164) DX(0x40), // Ť
+inc/512_8_bold.tab:196    07FE  8165  CDPT(0x0165) FIDX(0x141) CPFI(0x8165) DX(0x41), // ť
+inc/512_8_bold.tab:197    0800  8166  CDPT(0x0166) FIDX(0x142) CPFI(0x8166) DX(0x42), // Ŧ
+inc/512_8_bold.tab:198    0802  8167  CDPT(0x0167) FIDX(0x143) CPFI(0x8167) DX(0x43), // ŧ
+inc/512_8_bold.tab:199    0804  8168  CDPT(0x0168) FIDX(0x144) CPFI(0x8168) DX(0x44), // Ũ
+inc/512_8_bold.tab:200    0806  8169  CDPT(0x0169) FIDX(0x145) CPFI(0x8169) DX(0x45), // ũ
+inc/512_8_bold.tab:201    0808  816A  CDPT(0x016A) FIDX(0x144) CPFI(0x816A) DX(0x44), // Ū
+inc/512_8_bold.tab:202    080A  816B  CDPT(0x016B) FIDX(0x145) CPFI(0x816B) DX(0x45), // ū
+inc/512_8_bold.tab:203    080C  816C  CDPT(0x016C) FIDX(0x144) CPFI(0x816C) DX(0x44), // Ŭ
+inc/512_8_bold.tab:204    080E  816D  CDPT(0x016D) FIDX(0x145) CPFI(0x816D) DX(0x45), // ŭ
+inc/512_8_bold.tab:205    0810  816E  CDPT(0x016E) FIDX(0x146) CPFI(0x816E) DX(0x46), // Ů
+inc/512_8_bold.tab:206    0812  816F  CDPT(0x016F) FIDX(0x147) CPFI(0x816F) DX(0x47), // ů
+inc/512_8_bold.tab:207    0814  8170  CDPT(0x0170) FIDX(0x148) CPFI(0x8170) DX(0x48), // Ű
+inc/512_8_bold.tab:208    0816  8171  CDPT(0x0171) FIDX(0x149) CPFI(0x8171) DX(0x49), // ű
+inc/512_8_bold.tab:209    0818  8172  CDPT(0x0172) FIDX(0x14A) CPFI(0x8172) DX(0x4A), // Ų
+inc/512_8_bold.tab:210    081A  8173  CDPT(0x0173) FIDX(0x14B) CPFI(0x8173) DX(0x4B), // ų
+inc/512_8_bold.tab:211    081C  8174  CDPT(0x0174) FIDX(0x14C) CPFI(0x8174) DX(0x4C), // Ŵ
+inc/512_8_bold.tab:212    081E  8175  CDPT(0x0175) FIDX(0x14D) CPFI(0x8175) DX(0x4D), // ŵ
+inc/512_8_bold.tab:213    0820  8176  CDPT(0x0176) FIDX(0x14E) CPFI(0x8176) DX(0x4E), // Ŷ
+inc/512_8_bold.tab:214    0822  8177  CDPT(0x0177) FIDX(0x14F) CPFI(0x8177) DX(0x4F), // ŷ
+inc/512_8_bold.tab:215    0824  0178  CDPT(0x0178) FIDX(0x0DD) CPFI(0x0178) DX(0xDD), // Ÿ
+inc/512_8_bold.tab:216    0826  8179  CDPT(0x0179) FIDX(0x150) CPFI(0x8179) DX(0x50), // Ź
+inc/512_8_bold.tab:217    0828  817A  CDPT(0x017A) FIDX(0x151) CPFI(0x817A) DX(0x51), // ź
+inc/512_8_bold.tab:218    082A  817B  CDPT(0x017B) FIDX(0x152) CPFI(0x817B) DX(0x52), // Ż
+inc/512_8_bold.tab:219    082C  817C  CDPT(0x017C) FIDX(0x153) CPFI(0x817C) DX(0x53), // ż
+inc/512_8_bold.tab:220    082E  017D  CDPT(0x017D) FIDX(0x017) CPFI(0x017D) DX(0x17), // Ž
+inc/512_8_bold.tab:221    0830  017E  CDPT(0x017E) FIDX(0x01C) CPFI(0x017E) DX(0x1C), // ž
+inc/512_8_bold.tab:222    0832  817F  CDPT(0x017F) FIDX(0x1FC) CPFI(0x817F) DX(0xFC), // ſ
+inc/512_8_bold.tab:223    0834  0192  CDPT(0x0192) FIDX(0x066) CPFI(0x0192) DX(0x66), // ƒ
+inc/512_8_bold.tab:224    0836  01B7  CDPT(0x01B7) FIDX(0x033) CPFI(0x01B7) DX(0x33), // Ʒ
+inc/512_8_bold.tab:225    0838  81CD  CDPT(0x01CD) FIDX(0x102) CPFI(0x81CD) DX(0x02), // Ǎ
+inc/512_8_bold.tab:226    083A  81CE  CDPT(0x01CE) FIDX(0x103) CPFI(0x81CE) DX(0x03), // ǎ
+inc/512_8_bold.tab:227    083C  81E6  CDPT(0x01E6) FIDX(0x116) CPFI(0x81E6) DX(0x16), // Ǧ
+inc/512_8_bold.tab:228    083E  81E7  CDPT(0x01E7) FIDX(0x117) CPFI(0x81E7) DX(0x17), // ǧ
+inc/512_8_bold.tab:229    0840  01FA  CDPT(0x01FA) FIDX(0x08F) CPFI(0x01FA) DX(0x8F), // Ǻ
+inc/512_8_bold.tab:230    0842  01FB  CDPT(0x01FB) FIDX(0x086) CPFI(0x01FB) DX(0x86), // ǻ
+inc/512_8_bold.tab:231    0844  01FC  CDPT(0x01FC) FIDX(0x092) CPFI(0x01FC) DX(0x92), // Ǽ
+inc/512_8_bold.tab:232    0846  01FD  CDPT(0x01FD) FIDX(0x091) CPFI(0x01FD) DX(0x91), // ǽ
+inc/512_8_bold.tab:233    0848  01FE  CDPT(0x01FE) FIDX(0x09D) CPFI(0x01FE) DX(0x9D), // Ǿ
+inc/512_8_bold.tab:234    084A  01FF  CDPT(0x01FF) FIDX(0x09B) CPFI(0x01FF) DX(0x9B), // ǿ
+inc/512_8_bold.tab:235    084C  8218  CDPT(0x0218) FIDX(0x13C) CPFI(0x8218) DX(0x3C), // Ș
+inc/512_8_bold.tab:236    084E  8219  CDPT(0x0219) FIDX(0x13D) CPFI(0x8219) DX(0x3D), // ș
+inc/512_8_bold.tab:237    0850  821A  CDPT(0x021A) FIDX(0x13E) CPFI(0x821A) DX(0x3E), // Ț
+inc/512_8_bold.tab:238    0852  821B  CDPT(0x021B) FIDX(0x13F) CPFI(0x821B) DX(0x3F), // ț
+inc/512_8_bold.tab:239    0854  0251  CDPT(0x0251) FIDX(0x061) CPFI(0x0251) DX(0x61), // ɑ
+inc/512_8_bold.tab:240    0856  0252  CDPT(0x0252) FIDX(0x0E8) CPFI(0x0252) DX(0xE8), // ɒ
+inc/512_8_bold.tab:241    0858  8254  CDPT(0x0254) FIDX(0x1CB) CPFI(0x8254) DX(0xCB), // ɔ
+inc/512_8_bold.tab:242    085A  8259  CDPT(0x0259) FIDX(0x1FA) CPFI(0x8259) DX(0xFA), // ə
+inc/512_8_bold.tab:243    085C  825B  CDPT(0x025B) FIDX(0x159) CPFI(0x825B) DX(0x59), // ɛ
+inc/512_8_bold.tab:244    085E  825C  CDPT(0x025C) FIDX(0x189) CPFI(0x825C) DX(0x89), // ɜ
+inc/512_8_bold.tab:245    0860  026A  CDPT(0x026A) FIDX(0x049) CPFI(0x026A) DX(0x49), // ɪ
+inc/512_8_bold.tab:246    0862  8283  CDPT(0x0283) FIDX(0x1FE) CPFI(0x8283) DX(0xFE), // ʃ
+inc/512_8_bold.tab:247    0864  828A  CDPT(0x028A) FIDX(0x172) CPFI(0x828A) DX(0x72), // ʊ
+inc/512_8_bold.tab:248    0866  828C  CDPT(0x028C) FIDX(0x165) CPFI(0x828C) DX(0x65), // ʌ
+inc/512_8_bold.tab:249    0868  0292  CDPT(0x0292) FIDX(0x033) CPFI(0x0292) DX(0x33), // ʒ
+inc/512_8_bold.tab:250    086A  02C6  CDPT(0x02C6) FIDX(0x05E) CPFI(0x02C6) DX(0x5E), // ˆ
+inc/512_8_bold.tab:251    086C  02DA  CDPT(0x02DA) FIDX(0x0F8) CPFI(0x02DA) DX(0xF8), // ˚
+inc/512_8_bold.tab:252    086E  02DC  CDPT(0x02DC) FIDX(0x07E) CPFI(0x02DC) DX(0x7E), // ˜
+inc/512_8_bold.tab:253    0870  82DD  CDPT(0x02DD) FIDX(0x1F3) CPFI(0x82DD) DX(0xF3), // ˝
+inc/512_8_bold.tab:254    0872  037E  CDPT(0x037E) FIDX(0x03B) CPFI(0x037E) DX(0x3B), // ;
+inc/512_8_bold.tab:255    0874  0384  CDPT(0x0384) FIDX(0x0EF) CPFI(0x0384) DX(0xEF), // ΄
+inc/512_8_bold.tab:256    0876  8386  CDPT(0x0386) FIDX(0x154) CPFI(0x8386) DX(0x54), // Ά
+inc/512_8_bold.tab:257    0878  8388  CDPT(0x0388) FIDX(0x15A) CPFI(0x8388) DX(0x5A), // Έ
+inc/512_8_bold.tab:258    087A  8389  CDPT(0x0389) FIDX(0x15E) CPFI(0x8389) DX(0x5E), // Ή
+inc/512_8_bold.tab:259    087C  838A  CDPT(0x038A) FIDX(0x162) CPFI(0x838A) DX(0x62), // Ί
+inc/512_8_bold.tab:260    087E  838C  CDPT(0x038C) FIDX(0x16A) CPFI(0x838C) DX(0x6A), // Ό
+inc/512_8_bold.tab:261    0880  838E  CDPT(0x038E) FIDX(0x174) CPFI(0x838E) DX(0x74), // Ύ
+inc/512_8_bold.tab:262    0882  838F  CDPT(0x038F) FIDX(0x17E) CPFI(0x838F) DX(0x7E), // Ώ
+inc/512_8_bold.tab:263    0884  8390  CDPT(0x0390) FIDX(0x163) CPFI(0x8390) DX(0x63), // ΐ
+inc/512_8_bold.tab:264    0886  0391  CDPT(0x0391) FIDX(0x041) CPFI(0x0391) DX(0x41), // Α
+inc/512_8_bold.tab:265    0888  0392  CDPT(0x0392) FIDX(0x042) CPFI(0x0392) DX(0x42), // Β
+inc/512_8_bold.tab:266    088A  8393  CDPT(0x0393) FIDX(0x156) CPFI(0x8393) DX(0x56), // Γ
+inc/512_8_bold.tab:267    088C  0394  CDPT(0x0394) FIDX(0x07F) CPFI(0x0394) DX(0x7F), // Δ
+inc/512_8_bold.tab:268    088E  0395  CDPT(0x0395) FIDX(0x045) CPFI(0x0395) DX(0x45), // Ε
+inc/512_8_bold.tab:269    0890  0396  CDPT(0x0396) FIDX(0x05A) CPFI(0x0396) DX(0x5A), // Ζ
+inc/512_8_bold.tab:270    0892  0397  CDPT(0x0397) FIDX(0x048) CPFI(0x0397) DX(0x48), // Η
+inc/512_8_bold.tab:271    0894  8398  CDPT(0x0398) FIDX(0x160) CPFI(0x8398) DX(0x60), // Θ
+inc/512_8_bold.tab:272    0896  0399  CDPT(0x0399) FIDX(0x049) CPFI(0x0399) DX(0x49), // Ι
+inc/512_8_bold.tab:273    0898  039A  CDPT(0x039A) FIDX(0x04B) CPFI(0x039A) DX(0x4B), // Κ
+inc/512_8_bold.tab:274    089A  839B  CDPT(0x039B) FIDX(0x165) CPFI(0x839B) DX(0x65), // Λ
+inc/512_8_bold.tab:275    089C  039C  CDPT(0x039C) FIDX(0x04D) CPFI(0x039C) DX(0x4D), // Μ
+inc/512_8_bold.tab:276    089E  039D  CDPT(0x039D) FIDX(0x04E) CPFI(0x039D) DX(0x4E), // Ν
+inc/512_8_bold.tab:277    08A0  839E  CDPT(0x039E) FIDX(0x168) CPFI(0x839E) DX(0x68), // Ξ
+inc/512_8_bold.tab:278    08A2  039F  CDPT(0x039F) FIDX(0x04F) CPFI(0x039F) DX(0x4F), // Ο
+inc/512_8_bold.tab:279    08A4  83A0  CDPT(0x03A0) FIDX(0x16B) CPFI(0x83A0) DX(0x6B), // Π
+inc/512_8_bold.tab:280    08A6  03A1  CDPT(0x03A1) FIDX(0x050) CPFI(0x03A1) DX(0x50), // Ρ
+inc/512_8_bold.tab:281    08A8  83A3  CDPT(0x03A3) FIDX(0x16E) CPFI(0x83A3) DX(0x6E), // Σ
+inc/512_8_bold.tab:282    08AA  03A4  CDPT(0x03A4) FIDX(0x054) CPFI(0x03A4) DX(0x54), // Τ
+inc/512_8_bold.tab:283    08AC  03A5  CDPT(0x03A5) FIDX(0x059) CPFI(0x03A5) DX(0x59), // Υ
+inc/512_8_bold.tab:284    08AE  83A6  CDPT(0x03A6) FIDX(0x177) CPFI(0x83A6) DX(0x77), // Φ
+inc/512_8_bold.tab:285    08B0  03A7  CDPT(0x03A7) FIDX(0x058) CPFI(0x03A7) DX(0x58), // Χ
+inc/512_8_bold.tab:286    08B2  83A8  CDPT(0x03A8) FIDX(0x17A) CPFI(0x83A8) DX(0x7A), // Ψ
+inc/512_8_bold.tab:287    08B4  83A9  CDPT(0x03A9) FIDX(0x17C) CPFI(0x83A9) DX(0x7C), // Ω
+inc/512_8_bold.tab:288    08B6  03AA  CDPT(0x03AA) FIDX(0x0D8) CPFI(0x03AA) DX(0xD8), // Ϊ
+inc/512_8_bold.tab:289    08B8  03AB  CDPT(0x03AB) FIDX(0x0DD) CPFI(0x03AB) DX(0xDD), // Ϋ
+inc/512_8_bold.tab:290    08BA  03AC  CDPT(0x03AC) FIDX(0x0A0) CPFI(0x03AC) DX(0xA0), // ά
+inc/512_8_bold.tab:291    08BC  83AD  CDPT(0x03AD) FIDX(0x15B) CPFI(0x83AD) DX(0x5B), // έ
+inc/512_8_bold.tab:292    08BE  83AE  CDPT(0x03AE) FIDX(0x15F) CPFI(0x83AE) DX(0x5F), // ή
+inc/512_8_bold.tab:293    08C0  03AF  CDPT(0x03AF) FIDX(0x0A1) CPFI(0x03AF) DX(0xA1), // ί
+inc/512_8_bold.tab:294    08C2  83B0  CDPT(0x03B0) FIDX(0x176) CPFI(0x83B0) DX(0x76), // ΰ
+inc/512_8_bold.tab:295    08C4  03B1  CDPT(0x03B1) FIDX(0x061) CPFI(0x03B1) DX(0x61), // α
+inc/512_8_bold.tab:296    08C6  83B2  CDPT(0x03B2) FIDX(0x155) CPFI(0x83B2) DX(0x55), // β
+inc/512_8_bold.tab:297    08C8  83B3  CDPT(0x03B3) FIDX(0x157) CPFI(0x83B3) DX(0x57), // γ
+inc/512_8_bold.tab:298    08CA  83B4  CDPT(0x03B4) FIDX(0x158) CPFI(0x83B4) DX(0x58), // δ
+inc/512_8_bold.tab:299    08CC  83B5  CDPT(0x03B5) FIDX(0x159) CPFI(0x83B5) DX(0x59), // ε
+inc/512_8_bold.tab:300    08CE  83B6  CDPT(0x03B6) FIDX(0x15C) CPFI(0x83B6) DX(0x5C), // ζ
+inc/512_8_bold.tab:301    08D0  83B7  CDPT(0x03B7) FIDX(0x15D) CPFI(0x83B7) DX(0x5D), // η
+inc/512_8_bold.tab:302    08D2  83B8  CDPT(0x03B8) FIDX(0x161) CPFI(0x83B8) DX(0x61), // θ
+inc/512_8_bold.tab:303    08D4  83B9  CDPT(0x03B9) FIDX(0x11F) CPFI(0x83B9) DX(0x1F), // ι
+inc/512_8_bold.tab:304    08D6  83BA  CDPT(0x03BA) FIDX(0x164) CPFI(0x83BA) DX(0x64), // κ
+inc/512_8_bold.tab:305    08D8  83BB  CDPT(0x03BB) FIDX(0x166) CPFI(0x83BB) DX(0x66), // λ
+inc/512_8_bold.tab:306    08DA  03BC  CDPT(0x03BC) FIDX(0x0E6) CPFI(0x03BC) DX(0xE6), // μ
+inc/512_8_bold.tab:307    08DC  83BD  CDPT(0x03BD) FIDX(0x167) CPFI(0x83BD) DX(0x67), // ν
+inc/512_8_bold.tab:308    08DE  83BE  CDPT(0x03BE) FIDX(0x169) CPFI(0x83BE) DX(0x69), // ξ
+inc/512_8_bold.tab:309    08E0  03BF  CDPT(0x03BF) FIDX(0x06F) CPFI(0x03BF) DX(0x6F), // ο
+inc/512_8_bold.tab:310    08E2  83C0  CDPT(0x03C0) FIDX(0x16C) CPFI(0x83C0) DX(0x6C), // π
+inc/512_8_bold.tab:311    08E4  83C1  CDPT(0x03C1) FIDX(0x16D) CPFI(0x83C1) DX(0x6D), // ρ
+inc/512_8_bold.tab:312    08E6  83C2  CDPT(0x03C2) FIDX(0x16F) CPFI(0x83C2) DX(0x6F), // ς
+inc/512_8_bold.tab:313    08E8  83C3  CDPT(0x03C3) FIDX(0x170) CPFI(0x83C3) DX(0x70), // σ
+inc/512_8_bold.tab:314    08EA  83C4  CDPT(0x03C4) FIDX(0x171) CPFI(0x83C4) DX(0x71), // τ
+inc/512_8_bold.tab:315    08EC  83C5  CDPT(0x03C5) FIDX(0x172) CPFI(0x83C5) DX(0x72), // υ
+inc/512_8_bold.tab:316    08EE  83C6  CDPT(0x03C6) FIDX(0x178) CPFI(0x83C6) DX(0x78), // φ
+inc/512_8_bold.tab:317    08F0  83C7  CDPT(0x03C7) FIDX(0x179) CPFI(0x83C7) DX(0x79), // χ
+inc/512_8_bold.tab:318    08F2  83C8  CDPT(0x03C8) FIDX(0x17B) CPFI(0x83C8) DX(0x7B), // ψ
+inc/512_8_bold.tab:319    08F4  83C9  CDPT(0x03C9) FIDX(0x17D) CPFI(0x83C9) DX(0x7D), // ω
+inc/512_8_bold.tab:320    08F6  03CA  CDPT(0x03CA) FIDX(0x08B) CPFI(0x03CA) DX(0x8B), // ϊ
+inc/512_8_bold.tab:321    08F8  83CB  CDPT(0x03CB) FIDX(0x173) CPFI(0x83CB) DX(0x73), // ϋ
+inc/512_8_bold.tab:322    08FA  03CC  CDPT(0x03CC) FIDX(0x0A2) CPFI(0x03CC) DX(0xA2), // ό
+inc/512_8_bold.tab:323    08FC  83CD  CDPT(0x03CD) FIDX(0x175) CPFI(0x83CD) DX(0x75), // ύ
+inc/512_8_bold.tab:324    08FE  83CE  CDPT(0x03CE) FIDX(0x17F) CPFI(0x83CE) DX(0x7F), // ώ
+inc/512_8_bold.tab:325    0900  0401  CDPT(0x0401) FIDX(0x0D3) CPFI(0x0401) DX(0xD3), // Ё
+inc/512_8_bold.tab:326    0902  8402  CDPT(0x0402) FIDX(0x1AE) CPFI(0x8402) DX(0xAE), // Ђ
+inc/512_8_bold.tab:327    0904  8403  CDPT(0x0403) FIDX(0x1B0) CPFI(0x8403) DX(0xB0), // Ѓ
+inc/512_8_bold.tab:328    0906  8404  CDPT(0x0404) FIDX(0x1AA) CPFI(0x8404) DX(0xAA), // Є
+inc/512_8_bold.tab:329    0908  0405  CDPT(0x0405) FIDX(0x053) CPFI(0x0405) DX(0x53), // Ѕ
+inc/512_8_bold.tab:330    090A  0406  CDPT(0x0406) FIDX(0x049) CPFI(0x0406) DX(0x49), // І
+inc/512_8_bold.tab:331    090C  0407  CDPT(0x0407) FIDX(0x0D8) CPFI(0x0407) DX(0xD8), // Ї
+inc/512_8_bold.tab:332    090E  0408  CDPT(0x0408) FIDX(0x04A) CPFI(0x0408) DX(0x4A), // Ј
+inc/512_8_bold.tab:333    0910  8409  CDPT(0x0409) FIDX(0x1B2) CPFI(0x8409) DX(0xB2), // Љ
+inc/512_8_bold.tab:334    0912  840A  CDPT(0x040A) FIDX(0x1B4) CPFI(0x840A) DX(0xB4), // Њ
+inc/512_8_bold.tab:335    0914  840B  CDPT(0x040B) FIDX(0x1B6) CPFI(0x840B) DX(0xB6), // Ћ
+inc/512_8_bold.tab:336    0916  840C  CDPT(0x040C) FIDX(0x1B8) CPFI(0x840C) DX(0xB8), // Ќ
+inc/512_8_bold.tab:337    0918  840E  CDPT(0x040E) FIDX(0x1AC) CPFI(0x840E) DX(0xAC), // Ў
+inc/512_8_bold.tab:338    091A  840F  CDPT(0x040F) FIDX(0x1BA) CPFI(0x840F) DX(0xBA), // Џ
+inc/512_8_bold.tab:339    091C  0410  CDPT(0x0410) FIDX(0x041) CPFI(0x0410) DX(0x41), // А
+inc/512_8_bold.tab:340    091E  8411  CDPT(0x0411) FIDX(0x180) CPFI(0x8411) DX(0x80), // Б
+inc/512_8_bold.tab:341    0920  0412  CDPT(0x0412) FIDX(0x042) CPFI(0x0412) DX(0x42), // В
+inc/512_8_bold.tab:342    0922  8413  CDPT(0x0413) FIDX(0x156) CPFI(0x8413) DX(0x56), // Г
+inc/512_8_bold.tab:343    0924  8414  CDPT(0x0414) FIDX(0x184) CPFI(0x8414) DX(0x84), // Д
+inc/512_8_bold.tab:344    0926  0415  CDPT(0x0415) FIDX(0x045) CPFI(0x0415) DX(0x45), // Е
+inc/512_8_bold.tab:345    0928  8416  CDPT(0x0416) FIDX(0x186) CPFI(0x8416) DX(0x86), // Ж
+inc/512_8_bold.tab:346    092A  0417  CDPT(0x0417) FIDX(0x033) CPFI(0x0417) DX(0x33), // З
+inc/512_8_bold.tab:347    092C  8418  CDPT(0x0418) FIDX(0x18A) CPFI(0x8418) DX(0x8A), // И
+inc/512_8_bold.tab:348    092E  8419  CDPT(0x0419) FIDX(0x18C) CPFI(0x8419) DX(0x8C), // Й
+inc/512_8_bold.tab:349    0930  041A  CDPT(0x041A) FIDX(0x04B) CPFI(0x041A) DX(0x4B), // К
+inc/512_8_bold.tab:350    0932  841B  CDPT(0x041B) FIDX(0x18E) CPFI(0x841B) DX(0x8E), // Л
+inc/512_8_bold.tab:351    0934  041C  CDPT(0x041C) FIDX(0x04D) CPFI(0x041C) DX(0x4D), // М
+inc/512_8_bold.tab:352    0936  041D  CDPT(0x041D) FIDX(0x048) CPFI(0x041D) DX(0x48), // Н
+inc/512_8_bold.tab:353    0938  041E  CDPT(0x041E) FIDX(0x04F) CPFI(0x041E) DX(0x4F), // О
+inc/512_8_bold.tab:354    093A  841F  CDPT(0x041F) FIDX(0x16B) CPFI(0x841F) DX(0x6B), // П
+inc/512_8_bold.tab:355    093C  0420  CDPT(0x0420) FIDX(0x050) CPFI(0x0420) DX(0x50), // Р
+inc/512_8_bold.tab:356    093E  0421  CDPT(0x0421) FIDX(0x043) CPFI(0x0421) DX(0x43), // С
+inc/512_8_bold.tab:357    0940  0422  CDPT(0x0422) FIDX(0x054) CPFI(0x0422) DX(0x54), // Т
+inc/512_8_bold.tab:358    0942  8423  CDPT(0x0423) FIDX(0x193) CPFI(0x8423) DX(0x93), // У
+inc/512_8_bold.tab:359    0944  8424  CDPT(0x0424) FIDX(0x177) CPFI(0x8424) DX(0x77), // Ф
+inc/512_8_bold.tab:360    0946  0425  CDPT(0x0425) FIDX(0x058) CPFI(0x0425) DX(0x58), // Х
+inc/512_8_bold.tab:361    0948  8426  CDPT(0x0426) FIDX(0x194) CPFI(0x8426) DX(0x94), // Ц
+inc/512_8_bold.tab:362    094A  8427  CDPT(0x0427) FIDX(0x196) CPFI(0x8427) DX(0x96), // Ч
+inc/512_8_bold.tab:363    094C  8428  CDPT(0x0428) FIDX(0x198) CPFI(0x8428) DX(0x98), // Ш
+inc/512_8_bold.tab:364    094E  8429  CDPT(0x0429) FIDX(0x19A) CPFI(0x8429) DX(0x9A), // Щ
+inc/512_8_bold.tab:365    0950  842A  CDPT(0x042A) FIDX(0x19C) CPFI(0x842A) DX(0x9C), // Ъ
+inc/512_8_bold.tab:366    0952  842B  CDPT(0x042B) FIDX(0x19E) CPFI(0x842B) DX(0x9E), // Ы
+inc/512_8_bold.tab:367    0954  842C  CDPT(0x042C) FIDX(0x1A0) CPFI(0x842C) DX(0xA0), // Ь
+inc/512_8_bold.tab:368    0956  842D  CDPT(0x042D) FIDX(0x1A2) CPFI(0x842D) DX(0xA2), // Э
+inc/512_8_bold.tab:369    0958  842E  CDPT(0x042E) FIDX(0x1A4) CPFI(0x842E) DX(0xA4), // Ю
+inc/512_8_bold.tab:370    095A  842F  CDPT(0x042F) FIDX(0x1A6) CPFI(0x842F) DX(0xA6), // Я
+inc/512_8_bold.tab:371    095C  0430  CDPT(0x0430) FIDX(0x061) CPFI(0x0430) DX(0x61), // а
+inc/512_8_bold.tab:372    095E  8431  CDPT(0x0431) FIDX(0x181) CPFI(0x8431) DX(0x81), // б
+inc/512_8_bold.tab:373    0960  8432  CDPT(0x0432) FIDX(0x182) CPFI(0x8432) DX(0x82), // в
+inc/512_8_bold.tab:374    0962  8433  CDPT(0x0433) FIDX(0x183) CPFI(0x8433) DX(0x83), // г
+inc/512_8_bold.tab:375    0964  8434  CDPT(0x0434) FIDX(0x185) CPFI(0x8434) DX(0x85), // д
+inc/512_8_bold.tab:376    0966  0435  CDPT(0x0435) FIDX(0x065) CPFI(0x0435) DX(0x65), // е
+inc/512_8_bold.tab:377    0968  8436  CDPT(0x0436) FIDX(0x187) CPFI(0x8436) DX(0x87), // ж
+inc/512_8_bold.tab:378    096A  8437  CDPT(0x0437) FIDX(0x189) CPFI(0x8437) DX(0x89), // з
+inc/512_8_bold.tab:379    096C  8438  CDPT(0x0438) FIDX(0x18B) CPFI(0x8438) DX(0x8B), // и
+inc/512_8_bold.tab:380    096E  8439  CDPT(0x0439) FIDX(0x18D) CPFI(0x8439) DX(0x8D), // й
+inc/512_8_bold.tab:381    0970  843A  CDPT(0x043A) FIDX(0x164) CPFI(0x843A) DX(0x64), // к
+inc/512_8_bold.tab:382    0972  843B  CDPT(0x043B) FIDX(0x18F) CPFI(0x843B) DX(0x8F), // л
+inc/512_8_bold.tab:383    0974  843C  CDPT(0x043C) FIDX(0x190) CPFI(0x843C) DX(0x90), // м
+inc/512_8_bold.tab:384    0976  843D  CDPT(0x043D) FIDX(0x191) CPFI(0x843D) DX(0x91), // н
+inc/512_8_bold.tab:385    0978  043E  CDPT(0x043E) FIDX(0x06F) CPFI(0x043E) DX(0x6F), // о
+inc/512_8_bold.tab:386    097A  843F  CDPT(0x043F) FIDX(0x16C) CPFI(0x843F) DX(0x6C), // п
+inc/512_8_bold.tab:387    097C  0440  CDPT(0x0440) FIDX(0x070) CPFI(0x0440) DX(0x70), // р
+inc/512_8_bold.tab:388    097E  0441  CDPT(0x0441) FIDX(0x063) CPFI(0x0441) DX(0x63), // с
+inc/512_8_bold.tab:389    0980  8442  CDPT(0x0442) FIDX(0x192) CPFI(0x8442) DX(0x92), // т
+inc/512_8_bold.tab:390    0982  0443  CDPT(0x0443) FIDX(0x079) CPFI(0x0443) DX(0x79), // у
+inc/512_8_bold.tab:391    0984  8444  CDPT(0x0444) FIDX(0x178) CPFI(0x8444) DX(0x78), // ф
+inc/512_8_bold.tab:392    0986  0445  CDPT(0x0445) FIDX(0x078) CPFI(0x0445) DX(0x78), // х
+inc/512_8_bold.tab:393    0988  8446  CDPT(0x0446) FIDX(0x195) CPFI(0x8446) DX(0x95), // ц
+inc/512_8_bold.tab:394    098A  8447  CDPT(0x0447) FIDX(0x197) CPFI(0x8447) DX(0x97), // ч
+inc/512_8_bold.tab:395    098C  8448  CDPT(0x0448) FIDX(0x199) CPFI(0x8448) DX(0x99), // ш
+inc/512_8_bold.tab:396    098E  8449  CDPT(0x0449) FIDX(0x19B) CPFI(0x8449) DX(0x9B), // щ
+inc/512_8_bold.tab:397    0990  844A  CDPT(0x044A) FIDX(0x19D) CPFI(0x844A) DX(0x9D), // ъ
+inc/512_8_bold.tab:398    0992  844B  CDPT(0x044B) FIDX(0x19F) CPFI(0x844B) DX(0x9F), // ы
+inc/512_8_bold.tab:399    0994  844C  CDPT(0x044C) FIDX(0x1A1) CPFI(0x844C) DX(0xA1), // ь
+inc/512_8_bold.tab:400    0996  844D  CDPT(0x044D) FIDX(0x1A3) CPFI(0x844D) DX(0xA3), // э
+inc/512_8_bold.tab:401    0998  844E  CDPT(0x044E) FIDX(0x1A5) CPFI(0x844E) DX(0xA5), // ю
+inc/512_8_bold.tab:402    099A  844F  CDPT(0x044F) FIDX(0x1A7) CPFI(0x844F) DX(0xA7), // я
+inc/512_8_bold.tab:403    099C  0451  CDPT(0x0451) FIDX(0x089) CPFI(0x0451) DX(0x89), // ё
+inc/512_8_bold.tab:404    099E  8452  CDPT(0x0452) FIDX(0x1AF) CPFI(0x8452) DX(0xAF), // ђ
+inc/512_8_bold.tab:405    09A0  8453  CDPT(0x0453) FIDX(0x1B1) CPFI(0x8453) DX(0xB1), // ѓ
+inc/512_8_bold.tab:406    09A2  8454  CDPT(0x0454) FIDX(0x1AB) CPFI(0x8454) DX(0xAB), // є
+inc/512_8_bold.tab:407    09A4  0455  CDPT(0x0455) FIDX(0x073) CPFI(0x0455) DX(0x73), // ѕ
+inc/512_8_bold.tab:408    09A6  0456  CDPT(0x0456) FIDX(0x069) CPFI(0x0456) DX(0x69), // і
+inc/512_8_bold.tab:409    09A8  0457  CDPT(0x0457) FIDX(0x08B) CPFI(0x0457) DX(0x8B), // ї
+inc/512_8_bold.tab:410    09AA  0458  CDPT(0x0458) FIDX(0x06A) CPFI(0x0458) DX(0x6A), // ј
+inc/512_8_bold.tab:411    09AC  8459  CDPT(0x0459) FIDX(0x1B3) CPFI(0x8459) DX(0xB3), // љ
+inc/512_8_bold.tab:412    09AE  845A  CDPT(0x045A) FIDX(0x1B5) CPFI(0x845A) DX(0xB5), // њ
+inc/512_8_bold.tab:413    09B0  845B  CDPT(0x045B) FIDX(0x1B7) CPFI(0x845B) DX(0xB7), // ћ
+inc/512_8_bold.tab:414    09B2  845C  CDPT(0x045C) FIDX(0x1B9) CPFI(0x845C) DX(0xB9), // ќ
+inc/512_8_bold.tab:415    09B4  845E  CDPT(0x045E) FIDX(0x1AD) CPFI(0x845E) DX(0xAD), // ў
+inc/512_8_bold.tab:416    09B6  845F  CDPT(0x045F) FIDX(0x1BB) CPFI(0x845F) DX(0xBB), // џ
+inc/512_8_bold.tab:417    09B8  8490  CDPT(0x0490) FIDX(0x1A8) CPFI(0x8490) DX(0xA8), // Ґ
+inc/512_8_bold.tab:418    09BA  8491  CDPT(0x0491) FIDX(0x1A9) CPFI(0x8491) DX(0xA9), // ґ
+inc/512_8_bold.tab:419    09BC  85D0  CDPT(0x05D0) FIDX(0x1C0) CPFI(0x85D0) DX(0xC0), // א
+inc/512_8_bold.tab:420    09BE  85D1  CDPT(0x05D1) FIDX(0x1C1) CPFI(0x85D1) DX(0xC1), // ב
+inc/512_8_bold.tab:421    09C0  85D2  CDPT(0x05D2) FIDX(0x1C2) CPFI(0x85D2) DX(0xC2), // ג
+inc/512_8_bold.tab:422    09C2  85D3  CDPT(0x05D3) FIDX(0x1C3) CPFI(0x85D3) DX(0xC3), // ד
+inc/512_8_bold.tab:423    09C4  85D4  CDPT(0x05D4) FIDX(0x1C4) CPFI(0x85D4) DX(0xC4), // ה
+inc/512_8_bold.tab:424    09C6  85D5  CDPT(0x05D5) FIDX(0x1C5) CPFI(0x85D5) DX(0xC5), // ו
+inc/512_8_bold.tab:425    09C8  85D6  CDPT(0x05D6) FIDX(0x1C6) CPFI(0x85D6) DX(0xC6), // ז
+inc/512_8_bold.tab:426    09CA  85D7  CDPT(0x05D7) FIDX(0x1C7) CPFI(0x85D7) DX(0xC7), // ח
+inc/512_8_bold.tab:427    09CC  85D8  CDPT(0x05D8) FIDX(0x1C8) CPFI(0x85D8) DX(0xC8), // ט
+inc/512_8_bold.tab:428    09CE  85D9  CDPT(0x05D9) FIDX(0x1C9) CPFI(0x85D9) DX(0xC9), // י
+inc/512_8_bold.tab:429    09D0  85DA  CDPT(0x05DA) FIDX(0x1CA) CPFI(0x85DA) DX(0xCA), // ך
+inc/512_8_bold.tab:430    09D2  85DB  CDPT(0x05DB) FIDX(0x1CB) CPFI(0x85DB) DX(0xCB), // כ
+inc/512_8_bold.tab:431    09D4  85DC  CDPT(0x05DC) FIDX(0x1CC) CPFI(0x85DC) DX(0xCC), // ל
+inc/512_8_bold.tab:432    09D6  85DD  CDPT(0x05DD) FIDX(0x1CD) CPFI(0x85DD) DX(0xCD), // ם
+inc/512_8_bold.tab:433    09D8  85DE  CDPT(0x05DE) FIDX(0x1CE) CPFI(0x85DE) DX(0xCE), // מ
+inc/512_8_bold.tab:434    09DA  85DF  CDPT(0x05DF) FIDX(0x1CF) CPFI(0x85DF) DX(0xCF), // ן
+inc/512_8_bold.tab:435    09DC  85E0  CDPT(0x05E0) FIDX(0x1D0) CPFI(0x85E0) DX(0xD0), // נ
+inc/512_8_bold.tab:436    09DE  85E1  CDPT(0x05E1) FIDX(0x1D1) CPFI(0x85E1) DX(0xD1), // ס
+inc/512_8_bold.tab:437    09E0  85E2  CDPT(0x05E2) FIDX(0x1D2) CPFI(0x85E2) DX(0xD2), // ע
+inc/512_8_bold.tab:438    09E2  85E3  CDPT(0x05E3) FIDX(0x1D3) CPFI(0x85E3) DX(0xD3), // ף
+inc/512_8_bold.tab:439    09E4  85E4  CDPT(0x05E4) FIDX(0x1D4) CPFI(0x85E4) DX(0xD4), // פ
+inc/512_8_bold.tab:440    09E6  85E5  CDPT(0x05E5) FIDX(0x1D5) CPFI(0x85E5) DX(0xD5), // ץ
+inc/512_8_bold.tab:441    09E8  85E6  CDPT(0x05E6) FIDX(0x1D6) CPFI(0x85E6) DX(0xD6), // צ
+inc/512_8_bold.tab:442    09EA  85E7  CDPT(0x05E7) FIDX(0x1D7) CPFI(0x85E7) DX(0xD7), // ק
+inc/512_8_bold.tab:443    09EC  85E8  CDPT(0x05E8) FIDX(0x1D8) CPFI(0x85E8) DX(0xD8), // ר
+inc/512_8_bold.tab:444    09EE  85E9  CDPT(0x05E9) FIDX(0x1D9) CPFI(0x85E9) DX(0xD9), // ש
+inc/512_8_bold.tab:445    09F0  85EA  CDPT(0x05EA) FIDX(0x1DA) CPFI(0x85EA) DX(0xDA), // ת
+inc/512_8_bold.tab:446    09F2  1E02  CDPT(0x1E02) FIDX(0x042) CPFI(0x1E02) DX(0x42), // Ḃ
+inc/512_8_bold.tab:447    09F4  1E03  CDPT(0x1E03) FIDX(0x062) CPFI(0x1E03) DX(0x62), // ḃ
+inc/512_8_bold.tab:448    09F6  1E0A  CDPT(0x1E0A) FIDX(0x044) CPFI(0x1E0A) DX(0x44), // Ḋ
+inc/512_8_bold.tab:449    09F8  1E0B  CDPT(0x1E0B) FIDX(0x064) CPFI(0x1E0B) DX(0x64), // ḋ
+inc/512_8_bold.tab:450    09FA  1E1E  CDPT(0x1E1E) FIDX(0x046) CPFI(0x1E1E) DX(0x46), // Ḟ
+inc/512_8_bold.tab:451    09FC  1E1F  CDPT(0x1E1F) FIDX(0x066) CPFI(0x1E1F) DX(0x66), // ḟ
+inc/512_8_bold.tab:452    09FE  1E40  CDPT(0x1E40) FIDX(0x04D) CPFI(0x1E40) DX(0x4D), // Ṁ
+inc/512_8_bold.tab:453    0A00  1E41  CDPT(0x1E41) FIDX(0x06D) CPFI(0x1E41) DX(0x6D), // ṁ
+inc/512_8_bold.tab:454    0A02  1E56  CDPT(0x1E56) FIDX(0x050) CPFI(0x1E56) DX(0x50), // Ṗ
+inc/512_8_bold.tab:455    0A04  1E57  CDPT(0x1E57) FIDX(0x070) CPFI(0x1E57) DX(0x70), // ṗ
+inc/512_8_bold.tab:456    0A06  1E60  CDPT(0x1E60) FIDX(0x053) CPFI(0x1E60) DX(0x53), // Ṡ
+inc/512_8_bold.tab:457    0A08  1E61  CDPT(0x1E61) FIDX(0x073) CPFI(0x1E61) DX(0x73), // ṡ
+inc/512_8_bold.tab:458    0A0A  1E6A  CDPT(0x1E6A) FIDX(0x054) CPFI(0x1E6A) DX(0x54), // Ṫ
+inc/512_8_bold.tab:459    0A0C  1E6B  CDPT(0x1E6B) FIDX(0x074) CPFI(0x1E6B) DX(0x74), // ṫ
+inc/512_8_bold.tab:460    0A0E  1E80  CDPT(0x1E80) FIDX(0x057) CPFI(0x1E80) DX(0x57), // Ẁ
+inc/512_8_bold.tab:461    0A10  1E81  CDPT(0x1E81) FIDX(0x077) CPFI(0x1E81) DX(0x77), // ẁ
+inc/512_8_bold.tab:462    0A12  1E82  CDPT(0x1E82) FIDX(0x057) CPFI(0x1E82) DX(0x57), // Ẃ
+inc/512_8_bold.tab:463    0A14  1E83  CDPT(0x1E83) FIDX(0x077) CPFI(0x1E83) DX(0x77), // ẃ
+inc/512_8_bold.tab:464    0A16  1E84  CDPT(0x1E84) FIDX(0x057) CPFI(0x1E84) DX(0x57), // Ẅ
+inc/512_8_bold.tab:465    0A18  1E85  CDPT(0x1E85) FIDX(0x077) CPFI(0x1E85) DX(0x77), // ẅ
+inc/512_8_bold.tab:466    0A1A  1E9E  CDPT(0x1E9E) FIDX(0x09F) CPFI(0x1E9E) DX(0x9F), // ẞ
+inc/512_8_bold.tab:467    0A1C  1EF2  CDPT(0x1EF2) FIDX(0x0ED) CPFI(0x1EF2) DX(0xED), // Ỳ
+inc/512_8_bold.tab:468    0A1E  1EF3  CDPT(0x1EF3) FIDX(0x0EC) CPFI(0x1EF3) DX(0xEC), // ỳ
+inc/512_8_bold.tab:469    0A20  A012  CDPT(0x2012) FIDX(0x1DD) CPFI(0xA012) DX(0xDD), // ‒
+inc/512_8_bold.tab:470    0A22  A013  CDPT(0x2013) FIDX(0x1DC) CPFI(0xA013) DX(0xDC), // –
+inc/512_8_bold.tab:471    0A24  A014  CDPT(0x2014) FIDX(0x1DD) CPFI(0xA014) DX(0xDD), // —
+inc/512_8_bold.tab:472    0A26  A015  CDPT(0x2015) FIDX(0x1DD) CPFI(0xA015) DX(0xDD), // ―
+inc/512_8_bold.tab:473    0A28  2017  CDPT(0x2017) FIDX(0x05F) CPFI(0x2017) DX(0x5F), // ‗
+inc/512_8_bold.tab:474    0A2A  A018  CDPT(0x2018) FIDX(0x1F0) CPFI(0xA018) DX(0xF0), // ‘
+inc/512_8_bold.tab:475    0A2C  2019  CDPT(0x2019) FIDX(0x027) CPFI(0x2019) DX(0x27), // ’
+inc/512_8_bold.tab:476    0A2E  201A  CDPT(0x201A) FIDX(0x02C) CPFI(0x201A) DX(0x2C), // ‚
+inc/512_8_bold.tab:477    0A30  A01C  CDPT(0x201C) FIDX(0x1F2) CPFI(0xA01C) DX(0xF2), // “
+inc/512_8_bold.tab:478    0A32  A01D  CDPT(0x201D) FIDX(0x1F3) CPFI(0xA01D) DX(0xF3), // ”
+inc/512_8_bold.tab:479    0A34  A01E  CDPT(0x201E) FIDX(0x1F1) CPFI(0xA01E) DX(0xF1), // „
+inc/512_8_bold.tab:480    0A36  A020  CDPT(0x2020) FIDX(0x1BE) CPFI(0xA020) DX(0xBE), // †
+inc/512_8_bold.tab:481    0A38  A021  CDPT(0x2021) FIDX(0x1BF) CPFI(0xA021) DX(0xBF), // ‡
+inc/512_8_bold.tab:482    0A3A  2022  CDPT(0x2022) FIDX(0x007) CPFI(0x2022) DX(0x07), // •
+inc/512_8_bold.tab:483    0A3C  A026  CDPT(0x2026) FIDX(0x1F6) CPFI(0xA026) DX(0xF6), // …
+inc/512_8_bold.tab:484    0A3E  A030  CDPT(0x2030) FIDX(0x1F9) CPFI(0xA030) DX(0xF9), // ‰
+inc/512_8_bold.tab:485    0A40  A039  CDPT(0x2039) FIDX(0x1F4) CPFI(0xA039) DX(0xF4), // ‹
+inc/512_8_bold.tab:486    0A42  A03A  CDPT(0x203A) FIDX(0x1F5) CPFI(0xA03A) DX(0xF5), // ›
+inc/512_8_bold.tab:487    0A44  203C  CDPT(0x203C) FIDX(0x021) CPFI(0x203C) DX(0x21), // ‼
+inc/512_8_bold.tab:488    0A46  2044  CDPT(0x2044) FIDX(0x02F) CPFI(0x2044) DX(0x2F), // ⁄
+inc/512_8_bold.tab:489    0A48  A07F  CDPT(0x207F) FIDX(0x1FB) CPFI(0xA07F) DX(0xFB), // ⁿ
+inc/512_8_bold.tab:490    0A4A  A0AA  CDPT(0x20AA) FIDX(0x1DB) CPFI(0xA0AA) DX(0xDB), // ₪
+inc/512_8_bold.tab:491    0A4C  20AC  CDPT(0x20AC) FIDX(0x0D5) CPFI(0x20AC) DX(0xD5), // €
+inc/512_8_bold.tab:492    0A4E  A0BD  CDPT(0x20BD) FIDX(0x1BC) CPFI(0xA0BD) DX(0xBC), // ₽
+inc/512_8_bold.tab:493    0A50  A116  CDPT(0x2116) FIDX(0x188) CPFI(0xA116) DX(0x88), // №
+inc/512_8_bold.tab:494    0A52  2122  CDPT(0x2122) FIDX(0x0F9) CPFI(0x2122) DX(0xF9), // ™
+inc/512_8_bold.tab:495    0A54  A126  CDPT(0x2126) FIDX(0x17C) CPFI(0xA126) DX(0x7C), // Ω
+inc/512_8_bold.tab:496    0A56  2190  CDPT(0x2190) FIDX(0x01B) CPFI(0x2190) DX(0x1B), // ←
+inc/512_8_bold.tab:497    0A58  2191  CDPT(0x2191) FIDX(0x018) CPFI(0x2191) DX(0x18), // ↑
+inc/512_8_bold.tab:498    0A5A  2192  CDPT(0x2192) FIDX(0x01A) CPFI(0x2192) DX(0x1A), // →
+inc/512_8_bold.tab:499    0A5C  2193  CDPT(0x2193) FIDX(0x019) CPFI(0x2193) DX(0x19), // ↓
+inc/512_8_bold.tab:500    0A5E  2194  CDPT(0x2194) FIDX(0x01D) CPFI(0x2194) DX(0x1D), // ↔
+inc/512_8_bold.tab:501    0A60  2195  CDPT(0x2195) FIDX(0x012) CPFI(0x2195) DX(0x12), // ↕
+inc/512_8_bold.tab:502    0A62  21A8  CDPT(0x21A8) FIDX(0x012) CPFI(0x21A8) DX(0x12), // ↨
+inc/512_8_bold.tab:503    0A64  A202  CDPT(0x2202) FIDX(0x10C) CPFI(0xA202) DX(0x0C), // ∂
+inc/512_8_bold.tab:504    0A66  2205  CDPT(0x2205) FIDX(0x09D) CPFI(0x2205) DX(0x9D), // ∅
+inc/512_8_bold.tab:505    0A68  2206  CDPT(0x2206) FIDX(0x07F) CPFI(0x2206) DX(0x7F), // ∆
+inc/512_8_bold.tab:506    0A6A  220E  CDPT(0x220E) FIDX(0x0FE) CPFI(0x220E) DX(0xFE), // ∎
+inc/512_8_bold.tab:507    0A6C  A20F  CDPT(0x220F) FIDX(0x16B) CPFI(0xA20F) DX(0x6B), // ∏
+inc/512_8_bold.tab:508    0A6E  A211  CDPT(0x2211) FIDX(0x16E) CPFI(0xA211) DX(0x6E), // ∑
+inc/512_8_bold.tab:509    0A70  2212  CDPT(0x2212) FIDX(0x02D) CPFI(0x2212) DX(0x2D), // −
+inc/512_8_bold.tab:510    0A72  2215  CDPT(0x2215) FIDX(0x02F) CPFI(0x2215) DX(0x2F), // ∕
+inc/512_8_bold.tab:511    0A74  2219  CDPT(0x2219) FIDX(0x0FA) CPFI(0x2219) DX(0xFA), // ∙
+inc/512_8_bold.tab:512    0A76  221A  CDPT(0x221A) FIDX(0x0FB) CPFI(0x221A) DX(0xFB), // √
+inc/512_8_bold.tab:513    0A78  221E  CDPT(0x221E) FIDX(0x002) CPFI(0x221E) DX(0x02), // ∞
+inc/512_8_bold.tab:514    0A7A  221F  CDPT(0x221F) FIDX(0x0C0) CPFI(0x221F) DX(0xC0), // ∟
+inc/512_8_bold.tab:515    0A7C  A22B  CDPT(0x222B) FIDX(0x1FE) CPFI(0xA22B) DX(0xFE), // ∫
+inc/512_8_bold.tab:516    0A7E  2248  CDPT(0x2248) FIDX(0x0F7) CPFI(0x2248) DX(0xF7), // ≈
+inc/512_8_bold.tab:517    0A80  2260  CDPT(0x2260) FIDX(0x016) CPFI(0x2260) DX(0x16), // ≠
+inc/512_8_bold.tab:518    0A82  2261  CDPT(0x2261) FIDX(0x0F0) CPFI(0x2261) DX(0xF0), // ≡
+inc/512_8_bold.tab:519    0A84  2264  CDPT(0x2264) FIDX(0x0F3) CPFI(0x2264) DX(0xF3), // ≤
+inc/512_8_bold.tab:520    0A86  2265  CDPT(0x2265) FIDX(0x0F2) CPFI(0x2265) DX(0xF2), // ≥
+inc/512_8_bold.tab:521    0A88  2302  CDPT(0x2302) FIDX(0x07F) CPFI(0x2302) DX(0x7F), // ⌂
+inc/512_8_bold.tab:522    0A8A  2310  CDPT(0x2310) FIDX(0x0DA) CPFI(0x2310) DX(0xDA), // ⌐
+inc/512_8_bold.tab:523    0A8C  A320  CDPT(0x2320) FIDX(0x1FC) CPFI(0xA320) DX(0xFC), // ⌠
+inc/512_8_bold.tab:524    0A8E  A321  CDPT(0x2321) FIDX(0x1FD) CPFI(0xA321) DX(0xFD), // ⌡
+inc/512_8_bold.tab:525    0A90  2500  CDPT(0x2500) FIDX(0x0C4) CPFI(0x2500) DX(0xC4), // ─
+inc/512_8_bold.tab:526    0A92  2502  CDPT(0x2502) FIDX(0x0B3) CPFI(0x2502) DX(0xB3), // │
+inc/512_8_bold.tab:527    0A94  250C  CDPT(0x250C) FIDX(0x0DA) CPFI(0x250C) DX(0xDA), // ┌
+inc/512_8_bold.tab:528    0A96  2510  CDPT(0x2510) FIDX(0x0BF) CPFI(0x2510) DX(0xBF), // ┐
+inc/512_8_bold.tab:529    0A98  2514  CDPT(0x2514) FIDX(0x0C0) CPFI(0x2514) DX(0xC0), // └
+inc/512_8_bold.tab:530    0A9A  2518  CDPT(0x2518) FIDX(0x0D9) CPFI(0x2518) DX(0xD9), // ┘
+inc/512_8_bold.tab:531    0A9C  251C  CDPT(0x251C) FIDX(0x0C3) CPFI(0x251C) DX(0xC3), // ├
+inc/512_8_bold.tab:532    0A9E  2524  CDPT(0x2524) FIDX(0x0B4) CPFI(0x2524) DX(0xB4), // ┤
+inc/512_8_bold.tab:533    0AA0  252C  CDPT(0x252C) FIDX(0x0C2) CPFI(0x252C) DX(0xC2), // ┬
+inc/512_8_bold.tab:534    0AA2  2534  CDPT(0x2534) FIDX(0x0C1) CPFI(0x2534) DX(0xC1), // ┴
+inc/512_8_bold.tab:535    0AA4  253C  CDPT(0x253C) FIDX(0x0C5) CPFI(0x253C) DX(0xC5), // ┼
+inc/512_8_bold.tab:536    0AA6  2550  CDPT(0x2550) FIDX(0x0CD) CPFI(0x2550) DX(0xCD), // ═
+inc/512_8_bold.tab:537    0AA8  2551  CDPT(0x2551) FIDX(0x0BA) CPFI(0x2551) DX(0xBA), // ║
+inc/512_8_bold.tab:538    0AAA  A552  CDPT(0x2552) FIDX(0x1DE) CPFI(0xA552) DX(0xDE), // ╒
+inc/512_8_bold.tab:539    0AAC  A553  CDPT(0x2553) FIDX(0x1DF) CPFI(0xA553) DX(0xDF), // ╓
+inc/512_8_bold.tab:540    0AAE  2554  CDPT(0x2554) FIDX(0x0C9) CPFI(0x2554) DX(0xC9), // ╔
+inc/512_8_bold.tab:541    0AB0  A555  CDPT(0x2555) FIDX(0x1E0) CPFI(0xA555) DX(0xE0), // ╕
+inc/512_8_bold.tab:542    0AB2  A556  CDPT(0x2556) FIDX(0x1E1) CPFI(0xA556) DX(0xE1), // ╖
+inc/512_8_bold.tab:543    0AB4  2557  CDPT(0x2557) FIDX(0x0BB) CPFI(0x2557) DX(0xBB), // ╗
+inc/512_8_bold.tab:544    0AB6  A558  CDPT(0x2558) FIDX(0x1E2) CPFI(0xA558) DX(0xE2), // ╘
+inc/512_8_bold.tab:545    0AB8  A559  CDPT(0x2559) FIDX(0x1E3) CPFI(0xA559) DX(0xE3), // ╙
+inc/512_8_bold.tab:546    0ABA  255A  CDPT(0x255A) FIDX(0x0C8) CPFI(0x255A) DX(0xC8), // ╚
+inc/512_8_bold.tab:547    0ABC  A55B  CDPT(0x255B) FIDX(0x1E4) CPFI(0xA55B) DX(0xE4), // ╛
+inc/512_8_bold.tab:548    0ABE  A55C  CDPT(0x255C) FIDX(0x1E5) CPFI(0xA55C) DX(0xE5), // ╜
+inc/512_8_bold.tab:549    0AC0  255D  CDPT(0x255D) FIDX(0x0BC) CPFI(0x255D) DX(0xBC), // ╝
+inc/512_8_bold.tab:550    0AC2  A55E  CDPT(0x255E) FIDX(0x1E6) CPFI(0xA55E) DX(0xE6), // ╞
+inc/512_8_bold.tab:551    0AC4  A55F  CDPT(0x255F) FIDX(0x1E7) CPFI(0xA55F) DX(0xE7), // ╟
+inc/512_8_bold.tab:552    0AC6  2560  CDPT(0x2560) FIDX(0x0CC) CPFI(0x2560) DX(0xCC), // ╠
+inc/512_8_bold.tab:553    0AC8  A561  CDPT(0x2561) FIDX(0x1E8) CPFI(0xA561) DX(0xE8), // ╡
+inc/512_8_bold.tab:554    0ACA  A562  CDPT(0x2562) FIDX(0x1E9) CPFI(0xA562) DX(0xE9), // ╢
+inc/512_8_bold.tab:555    0ACC  2563  CDPT(0x2563) FIDX(0x0B9) CPFI(0x2563) DX(0xB9), // ╣
+inc/512_8_bold.tab:556    0ACE  A564  CDPT(0x2564) FIDX(0x1EA) CPFI(0xA564) DX(0xEA), // ╤
+inc/512_8_bold.tab:557    0AD0  A565  CDPT(0x2565) FIDX(0x1EB) CPFI(0xA565) DX(0xEB), // ╥
+inc/512_8_bold.tab:558    0AD2  2566  CDPT(0x2566) FIDX(0x0CB) CPFI(0x2566) DX(0xCB), // ╦
+inc/512_8_bold.tab:559    0AD4  A567  CDPT(0x2567) FIDX(0x1EC) CPFI(0xA567) DX(0xEC), // ╧
+inc/512_8_bold.tab:560    0AD6  A568  CDPT(0x2568) FIDX(0x1ED) CPFI(0xA568) DX(0xED), // ╨
+inc/512_8_bold.tab:561    0AD8  2569  CDPT(0x2569) FIDX(0x0CA) CPFI(0x2569) DX(0xCA), // ╩
+inc/512_8_bold.tab:562    0ADA  A56A  CDPT(0x256A) FIDX(0x1EE) CPFI(0xA56A) DX(0xEE), // ╪
+inc/512_8_bold.tab:563    0ADC  A56B  CDPT(0x256B) FIDX(0x1EF) CPFI(0xA56B) DX(0xEF), // ╫
+inc/512_8_bold.tab:564    0ADE  256C  CDPT(0x256C) FIDX(0x0CE) CPFI(0x256C) DX(0xCE), // ╬
+inc/512_8_bold.tab:565    0AE0  2580  CDPT(0x2580) FIDX(0x0DF) CPFI(0x2580) DX(0xDF), // ▀
+inc/512_8_bold.tab:566    0AE2  2584  CDPT(0x2584) FIDX(0x0DC) CPFI(0x2584) DX(0xDC), // ▄
+inc/512_8_bold.tab:567    0AE4  2588  CDPT(0x2588) FIDX(0x0DB) CPFI(0x2588) DX(0xDB), // █
+inc/512_8_bold.tab:568    0AE6  258C  CDPT(0x258C) FIDX(0x008) CPFI(0x258C) DX(0x08), // ▌
+inc/512_8_bold.tab:569    0AE8  2590  CDPT(0x2590) FIDX(0x00A) CPFI(0x2590) DX(0x0A), // ▐
+inc/512_8_bold.tab:570    0AEA  2591  CDPT(0x2591) FIDX(0x0B0) CPFI(0x2591) DX(0xB0), // ░
+inc/512_8_bold.tab:571    0AEC  2592  CDPT(0x2592) FIDX(0x0B1) CPFI(0x2592) DX(0xB1), // ▒
+inc/512_8_bold.tab:572    0AEE  2593  CDPT(0x2593) FIDX(0x0B2) CPFI(0x2593) DX(0xB2), // ▓
+inc/512_8_bold.tab:573    0AF0  25A0  CDPT(0x25A0) FIDX(0x0FE) CPFI(0x25A0) DX(0xFE), // ■
+inc/512_8_bold.tab:574    0AF2  25AC  CDPT(0x25AC) FIDX(0x0C4) CPFI(0x25AC) DX(0xC4), // ▬
+inc/512_8_bold.tab:575    0AF4  25B2  CDPT(0x25B2) FIDX(0x01E) CPFI(0x25B2) DX(0x1E), // ▲
+inc/512_8_bold.tab:576    0AF6  25BA  CDPT(0x25BA) FIDX(0x010) CPFI(0x25BA) DX(0x10), // ►
+inc/512_8_bold.tab:577    0AF8  25BC  CDPT(0x25BC) FIDX(0x01F) CPFI(0x25BC) DX(0x1F), // ▼
+inc/512_8_bold.tab:578    0AFA  25C4  CDPT(0x25C4) FIDX(0x011) CPFI(0x25C4) DX(0x11), // ◄
+inc/512_8_bold.tab:579    0AFC  A5C7  CDPT(0x25C7) FIDX(0x1F7) CPFI(0xA5C7) DX(0xF7), // ◇
+inc/512_8_bold.tab:580    0AFE  A5CA  CDPT(0x25CA) FIDX(0x1F7) CPFI(0xA5CA) DX(0xF7), // ◊
+inc/512_8_bold.tab:581    0B00  25CB  CDPT(0x25CB) FIDX(0x009) CPFI(0x25CB) DX(0x09), // ○
+inc/512_8_bold.tab:582    0B02  263A  CDPT(0x263A) FIDX(0x001) CPFI(0x263A) DX(0x01), // ☺
+inc/512_8_bold.tab:583    0B04  263C  CDPT(0x263C) FIDX(0x00F) CPFI(0x263C) DX(0x0F), // ☼
+inc/512_8_bold.tab:584    0B06  2640  CDPT(0x2640) FIDX(0x00C) CPFI(0x2640) DX(0x0C), // ♀
+inc/512_8_bold.tab:585    0B08  2642  CDPT(0x2642) FIDX(0x00B) CPFI(0x2642) DX(0x0B), // ♂
+inc/512_8_bold.tab:586    0B0A  2660  CDPT(0x2660) FIDX(0x006) CPFI(0x2660) DX(0x06), // ♠
+inc/512_8_bold.tab:587    0B0C  A662  CDPT(0x2662) FIDX(0x1F7) CPFI(0xA662) DX(0xF7), // ♢
+inc/512_8_bold.tab:588    0B0E  2663  CDPT(0x2663) FIDX(0x005) CPFI(0x2663) DX(0x05), // ♣
+inc/512_8_bold.tab:589    0B10  2665  CDPT(0x2665) FIDX(0x003) CPFI(0x2665) DX(0x03), // ♥
+inc/512_8_bold.tab:590    0B12  2666  CDPT(0x2666) FIDX(0x004) CPFI(0x2666) DX(0x04), // ♦
+inc/512_8_bold.tab:591    0B14  266A  CDPT(0x266A) FIDX(0x00D) CPFI(0x266A) DX(0x0D), // ♪
+inc/512_8_bold.tab:592    0B16  266B  CDPT(0x266B) FIDX(0x00D) CPFI(0x266B) DX(0x0D), // ♫
+inc/512_8_bold.tab:593    0B18  2713  CDPT(0x2713) FIDX(0x0FB) CPFI(0x2713) DX(0xFB) // ✓
+inc/512_8_bold.tab:595    0B1A  AD20  DXPAIR(0xAD20),
+inc/512_8_bold.tab:596    0B1C  9CBD  DXPAIR(0x9CBD),
+inc/512_8_bold.tab:597    0B1E  BECF  DXPAIR(0xBECF),
+inc/512_8_bold.tab:598    0B20  15F8  DXPAIR(0x15F8),
+inc/512_8_bold.tab:599    0B22  A6B8  DXPAIR(0xA6B8),
+inc/512_8_bold.tab:600    0B24  AAAE  DXPAIR(0xAAAE),
+inc/512_8_bold.tab:601    0B26  A92D  DXPAIR(0xA92D),
+inc/512_8_bold.tab:602    0B28  F1F8  DXPAIR(0xF1F8),
+inc/512_8_bold.tab:603    0B2A  FCFD  DXPAIR(0xFCFD),
+inc/512_8_bold.tab:604    0B2C  E6EF  DXPAIR(0xE6EF),
+inc/512_8_bold.tab:605    0B2E  FA14  DXPAIR(0xFA14),
+inc/512_8_bold.tab:606    0B30  FF2C  DXPAIR(0xFF2C),
+inc/512_8_bold.tab:607    0B32  AFA7  DXPAIR(0xAFA7),
+inc/512_8_bold.tab:608    0B34  ABAC  DXPAIR(0xABAC),
+inc/512_8_bold.tab:609    0B36  A8EE  DXPAIR(0xA8EE),
+inc/512_8_bold.tab:610    0B38  B5B7  DXPAIR(0xB5B7),
+inc/512_8_bold.tab:611    0B3A  C7B6  DXPAIR(0xC7B6),
+inc/512_8_bold.tab:612    0B3C  8F8E  DXPAIR(0x8F8E),
+inc/512_8_bold.tab:613    0B3E  8092  DXPAIR(0x8092),
+inc/512_8_bold.tab:614    0B40  90D4  DXPAIR(0x90D4),
+inc/512_8_bold.tab:615    0B42  D3D2  DXPAIR(0xD3D2),
+inc/512_8_bold.tab:616    0B44  D6DE  DXPAIR(0xD6DE),
+inc/512_8_bold.tab:617    0B46  D8D7  DXPAIR(0xD8D7),
+inc/512_8_bold.tab:618    0B48  A5D1  DXPAIR(0xA5D1),
+inc/512_8_bold.tab:619    0B4A  E0E3  DXPAIR(0xE0E3),
+inc/512_8_bold.tab:620    0B4C  E5E2  DXPAIR(0xE5E2),
+inc/512_8_bold.tab:621    0B4E  9E99  DXPAIR(0x9E99),
+inc/512_8_bold.tab:622    0B50  EB9D  DXPAIR(0xEB9D),
+inc/512_8_bold.tab:623    0B52  EAE9  DXPAIR(0xEAE9),
+inc/512_8_bold.tab:624    0B54  ED9A  DXPAIR(0xED9A),
+inc/512_8_bold.tab:625    0B56  E1E8  DXPAIR(0xE1E8),
+inc/512_8_bold.tab:626    0B58  A085  DXPAIR(0xA085),
+inc/512_8_bold.tab:627    0B5A  C683  DXPAIR(0xC683),
+inc/512_8_bold.tab:628    0B5C  8684  DXPAIR(0x8684),
+inc/512_8_bold.tab:629    0B5E  8791  DXPAIR(0x8791),
+inc/512_8_bold.tab:630    0B60  828A  DXPAIR(0x828A),
+inc/512_8_bold.tab:631    0B62  8988  DXPAIR(0x8988),
+inc/512_8_bold.tab:632    0B64  A18D  DXPAIR(0xA18D),
+inc/512_8_bold.tab:633    0B66  8B8C  DXPAIR(0x8B8C),
+inc/512_8_bold.tab:634    0B68  A4D0  DXPAIR(0xA4D0),
+inc/512_8_bold.tab:635    0B6A  A295  DXPAIR(0xA295),
+inc/512_8_bold.tab:636    0B6C  E493  DXPAIR(0xE493),
+inc/512_8_bold.tab:637    0B6E  F694  DXPAIR(0xF694),
+inc/512_8_bold.tab:638    0B70  979B  DXPAIR(0x979B),
+inc/512_8_bold.tab:639    0B72  96A3  DXPAIR(0x96A3),
+inc/512_8_bold.tab:640    0B74  EC81  DXPAIR(0xEC81),
+inc/512_8_bold.tab:641    0B76  98E7  DXPAIR(0x98E7),
+inc/512_8_bold.tab:642    0B78  0100  DXPAIR(0x0100),
+inc/512_8_bold.tab:643    0B7A  0302  DXPAIR(0x0302),
+inc/512_8_bold.tab:644    0B7C  0504  DXPAIR(0x0504),
+inc/512_8_bold.tab:645    0B7E  0706  DXPAIR(0x0706),
+inc/512_8_bold.tab:646    0B80  0908  DXPAIR(0x0908),
+inc/512_8_bold.tab:647    0B82  6343  DXPAIR(0x6343),
+inc/512_8_bold.tab:648    0B84  0908  DXPAIR(0x0908),
+inc/512_8_bold.tab:649    0B86  0B0A  DXPAIR(0x0B0A),
+inc/512_8_bold.tab:650    0B88  0DD1  DXPAIR(0x0DD1),
+inc/512_8_bold.tab:651    0B8A  0F0E  DXPAIR(0x0F0E),
+inc/512_8_bold.tab:652    0B8C  1514  DXPAIR(0x1514),
+inc/512_8_bold.tab:653    0B8E  1110  DXPAIR(0x1110),
+inc/512_8_bold.tab:654    0B90  1312  DXPAIR(0x1312),
+inc/512_8_bold.tab:655    0B92  1514  DXPAIR(0x1514),
+inc/512_8_bold.tab:656    0B94  1716  DXPAIR(0x1716),
+inc/512_8_bold.tab:657    0B96  1716  DXPAIR(0x1716),
+inc/512_8_bold.tab:658    0B98  1947  DXPAIR(0x1947),
+inc/512_8_bold.tab:659    0B9A  1918  DXPAIR(0x1918),
+inc/512_8_bold.tab:660    0B9C  6848  DXPAIR(0x6848),
+inc/512_8_bold.tab:661    0B9E  6848  DXPAIR(0x6848),
+inc/512_8_bold.tab:662    0BA0  1B1A  DXPAIR(0x1B1A),
+inc/512_8_bold.tab:663    0BA2  1B1A  DXPAIR(0x1B1A),
+inc/512_8_bold.tab:664    0BA4  8CD7  DXPAIR(0x8CD7),
+inc/512_8_bold.tab:665    0BA6  1D1C  DXPAIR(0x1D1C),
+inc/512_8_bold.tab:666    0BA8  1F1E  DXPAIR(0x1F1E),
+inc/512_8_bold.tab:667    0BAA  2120  DXPAIR(0x2120),
+inc/512_8_bold.tab:668    0BAC  6A4A  DXPAIR(0x6A4A),
+inc/512_8_bold.tab:669    0BAE  2322  DXPAIR(0x2322),
+inc/512_8_bold.tab:670    0BB0  2464  DXPAIR(0x2464),
+inc/512_8_bold.tab:671    0BB2  2625  DXPAIR(0x2625),
+inc/512_8_bold.tab:672    0BB4  2827  DXPAIR(0x2827),
+inc/512_8_bold.tab:673    0BB6  2829  DXPAIR(0x2829),
+inc/512_8_bold.tab:674    0BB8  2A29  DXPAIR(0x2A29),
+inc/512_8_bold.tab:675    0BBA  2C2B  DXPAIR(0x2C2B),
+inc/512_8_bold.tab:676    0BBC  2E2D  DXPAIR(0x2E2D),
+inc/512_8_bold.tab:677    0BBE  302F  DXPAIR(0x302F),
+inc/512_8_bold.tab:678    0BC0  3231  DXPAIR(0x3231),
+inc/512_8_bold.tab:679    0BC2  E533  DXPAIR(0xE533),
+inc/512_8_bold.tab:680    0BC4  E2E4  DXPAIR(0xE2E4),
+inc/512_8_bold.tab:681    0BC6  3493  DXPAIR(0x3493),
+inc/512_8_bold.tab:682    0BC8  F435  DXPAIR(0xF435),
+inc/512_8_bold.tab:683    0BCA  36F5  DXPAIR(0x36F5),
+inc/512_8_bold.tab:684    0BCC  5237  DXPAIR(0x5237),
+inc/512_8_bold.tab:685    0BCE  3872  DXPAIR(0x3872),
+inc/512_8_bold.tab:686    0BD0  3A39  DXPAIR(0x3A39),
+inc/512_8_bold.tab:687    0BD2  0E3B  DXPAIR(0x0E3B),
+inc/512_8_bold.tab:688    0BD4  3C13  DXPAIR(0x3C13),
+inc/512_8_bold.tab:689    0BD6  0E3D  DXPAIR(0x0E3D),
+inc/512_8_bold.tab:690    0BD8  3E13  DXPAIR(0x3E13),
+inc/512_8_bold.tab:691    0BDA  403F  DXPAIR(0x403F),
+inc/512_8_bold.tab:692    0BDC  4241  DXPAIR(0x4241),
+inc/512_8_bold.tab:693    0BDE  4443  DXPAIR(0x4443),
+inc/512_8_bold.tab:694    0BE0  4445  DXPAIR(0x4445),
+inc/512_8_bold.tab:695    0BE2  4445  DXPAIR(0x4445),
+inc/512_8_bold.tab:696    0BE4  4645  DXPAIR(0x4645),
+inc/512_8_bold.tab:697    0BE6  4847  DXPAIR(0x4847),
+inc/512_8_bold.tab:698    0BE8  4A49  DXPAIR(0x4A49),
+inc/512_8_bold.tab:699    0BEA  4C4B  DXPAIR(0x4C4B),
+inc/512_8_bold.tab:700    0BEC  4E4D  DXPAIR(0x4E4D),
+inc/512_8_bold.tab:701    0BEE  DD4F  DXPAIR(0xDD4F),
+inc/512_8_bold.tab:702    0BF0  5150  DXPAIR(0x5150),
+inc/512_8_bold.tab:703    0BF2  5352  DXPAIR(0x5352),
+inc/512_8_bold.tab:704    0BF4  1C17  DXPAIR(0x1C17),
+inc/512_8_bold.tab:705    0BF6  66FC  DXPAIR(0x66FC),
+inc/512_8_bold.tab:706    0BF8  0233  DXPAIR(0x0233),
+inc/512_8_bold.tab:707    0BFA  1603  DXPAIR(0x1603),
+inc/512_8_bold.tab:708    0BFC  8F17  DXPAIR(0x8F17),
+inc/512_8_bold.tab:709    0BFE  9286  DXPAIR(0x9286),
+inc/512_8_bold.tab:710    0C00  9D91  DXPAIR(0x9D91),
+inc/512_8_bold.tab:711    0C02  3C9B  DXPAIR(0x3C9B),
+inc/512_8_bold.tab:712    0C04  3E3D  DXPAIR(0x3E3D),
+inc/512_8_bold.tab:713    0C06  613F  DXPAIR(0x613F),
+inc/512_8_bold.tab:714    0C08  CBE8  DXPAIR(0xCBE8),
+inc/512_8_bold.tab:715    0C0A  59FA  DXPAIR(0x59FA),
+inc/512_8_bold.tab:716    0C0C  4989  DXPAIR(0x4989),
+inc/512_8_bold.tab:717    0C0E  72FE  DXPAIR(0x72FE),
+inc/512_8_bold.tab:718    0C10  3365  DXPAIR(0x3365),
+inc/512_8_bold.tab:719    0C12  F85E  DXPAIR(0xF85E),
+inc/512_8_bold.tab:720    0C14  F37E  DXPAIR(0xF37E),
+inc/512_8_bold.tab:721    0C16  EF3B  DXPAIR(0xEF3B),
+inc/512_8_bold.tab:722    0C18  5A54  DXPAIR(0x5A54),
+inc/512_8_bold.tab:723    0C1A  625E  DXPAIR(0x625E),
+inc/512_8_bold.tab:724    0C1C  746A  DXPAIR(0x746A),
+inc/512_8_bold.tab:725    0C1E  637E  DXPAIR(0x637E),
+inc/512_8_bold.tab:726    0C20  4241  DXPAIR(0x4241),
+inc/512_8_bold.tab:727    0C22  7F56  DXPAIR(0x7F56),
+inc/512_8_bold.tab:728    0C24  5A45  DXPAIR(0x5A45),
+inc/512_8_bold.tab:729    0C26  6048  DXPAIR(0x6048),
+inc/512_8_bold.tab:730    0C28  4B49  DXPAIR(0x4B49),
+inc/512_8_bold.tab:731    0C2A  4D65  DXPAIR(0x4D65),
+inc/512_8_bold.tab:732    0C2C  684E  DXPAIR(0x684E),
+inc/512_8_bold.tab:733    0C2E  6B4F  DXPAIR(0x6B4F),
+inc/512_8_bold.tab:734    0C30  6E50  DXPAIR(0x6E50),
+inc/512_8_bold.tab:735    0C32  5954  DXPAIR(0x5954),
+inc/512_8_bold.tab:736    0C34  5877  DXPAIR(0x5877),
+inc/512_8_bold.tab:737    0C36  7C7A  DXPAIR(0x7C7A),
+inc/512_8_bold.tab:738    0C38  DDD8  DXPAIR(0xDDD8),
+inc/512_8_bold.tab:739    0C3A  5BA0  DXPAIR(0x5BA0),
+inc/512_8_bold.tab:740    0C3C  A15F  DXPAIR(0xA15F),
+inc/512_8_bold.tab:741    0C3E  6176  DXPAIR(0x6176),
+inc/512_8_bold.tab:742    0C40  5755  DXPAIR(0x5755),
+inc/512_8_bold.tab:743    0C42  5958  DXPAIR(0x5958),
+inc/512_8_bold.tab:744    0C44  5D5C  DXPAIR(0x5D5C),
+inc/512_8_bold.tab:745    0C46  1F61  DXPAIR(0x1F61),
+inc/512_8_bold.tab:746    0C48  6664  DXPAIR(0x6664),
+inc/512_8_bold.tab:747    0C4A  67E6  DXPAIR(0x67E6),
+inc/512_8_bold.tab:748    0C4C  6F69  DXPAIR(0x6F69),
+inc/512_8_bold.tab:749    0C4E  6D6C  DXPAIR(0x6D6C),
+inc/512_8_bold.tab:750    0C50  706F  DXPAIR(0x706F),
+inc/512_8_bold.tab:751    0C52  7271  DXPAIR(0x7271),
+inc/512_8_bold.tab:752    0C54  7978  DXPAIR(0x7978),
+inc/512_8_bold.tab:753    0C56  7D7B  DXPAIR(0x7D7B),
+inc/512_8_bold.tab:754    0C58  738B  DXPAIR(0x738B),
+inc/512_8_bold.tab:755    0C5A  75A2  DXPAIR(0x75A2),
+inc/512_8_bold.tab:756    0C5C  D37F  DXPAIR(0xD37F),
+inc/512_8_bold.tab:757    0C5E  B0AE  DXPAIR(0xB0AE),
+inc/512_8_bold.tab:758    0C60  53AA  DXPAIR(0x53AA),
+inc/512_8_bold.tab:759    0C62  D849  DXPAIR(0xD849),
+inc/512_8_bold.tab:760    0C64  B24A  DXPAIR(0xB24A),
+inc/512_8_bold.tab:761    0C66  B6B4  DXPAIR(0xB6B4),
+inc/512_8_bold.tab:762    0C68  ACB8  DXPAIR(0xACB8),
+inc/512_8_bold.tab:763    0C6A  41BA  DXPAIR(0x41BA),
+inc/512_8_bold.tab:764    0C6C  4280  DXPAIR(0x4280),
+inc/512_8_bold.tab:765    0C6E  8456  DXPAIR(0x8456),
+inc/512_8_bold.tab:766    0C70  8645  DXPAIR(0x8645),
+inc/512_8_bold.tab:767    0C72  8A33  DXPAIR(0x8A33),
+inc/512_8_bold.tab:768    0C74  4B8C  DXPAIR(0x4B8C),
+inc/512_8_bold.tab:769    0C76  4D8E  DXPAIR(0x4D8E),
+inc/512_8_bold.tab:770    0C78  4F48  DXPAIR(0x4F48),
+inc/512_8_bold.tab:771    0C7A  506B  DXPAIR(0x506B),
+inc/512_8_bold.tab:772    0C7C  5443  DXPAIR(0x5443),
+inc/512_8_bold.tab:773    0C7E  7793  DXPAIR(0x7793),
+inc/512_8_bold.tab:774    0C80  9458  DXPAIR(0x9458),
+inc/512_8_bold.tab:775    0C82  9896  DXPAIR(0x9896),
+inc/512_8_bold.tab:776    0C84  9C9A  DXPAIR(0x9C9A),
+inc/512_8_bold.tab:777    0C86  A09E  DXPAIR(0xA09E),
+inc/512_8_bold.tab:778    0C88  A4A2  DXPAIR(0xA4A2),
+inc/512_8_bold.tab:779    0C8A  61A6  DXPAIR(0x61A6),
+inc/512_8_bold.tab:780    0C8C  8281  DXPAIR(0x8281),
+inc/512_8_bold.tab:781    0C8E  8583  DXPAIR(0x8583),
+inc/512_8_bold.tab:782    0C90  8765  DXPAIR(0x8765),
+inc/512_8_bold.tab:783    0C92  8B89  DXPAIR(0x8B89),
+inc/512_8_bold.tab:784    0C94  648D  DXPAIR(0x648D),
+inc/512_8_bold.tab:785    0C96  908F  DXPAIR(0x908F),
+inc/512_8_bold.tab:786    0C98  6F91  DXPAIR(0x6F91),
+inc/512_8_bold.tab:787    0C9A  706C  DXPAIR(0x706C),
+inc/512_8_bold.tab:788    0C9C  9263  DXPAIR(0x9263),
+inc/512_8_bold.tab:789    0C9E  7879  DXPAIR(0x7879),
+inc/512_8_bold.tab:790    0CA0  9578  DXPAIR(0x9578),
+inc/512_8_bold.tab:791    0CA2  9997  DXPAIR(0x9997),
+inc/512_8_bold.tab:792    0CA4  9D9B  DXPAIR(0x9D9B),
+inc/512_8_bold.tab:793    0CA6  A19F  DXPAIR(0xA19F),
+inc/512_8_bold.tab:794    0CA8  A5A3  DXPAIR(0xA5A3),
+inc/512_8_bold.tab:795    0CAA  89A7  DXPAIR(0x89A7),
+inc/512_8_bold.tab:796    0CAC  B1AF  DXPAIR(0xB1AF),
+inc/512_8_bold.tab:797    0CAE  73AB  DXPAIR(0x73AB),
+inc/512_8_bold.tab:798    0CB0  8B69  DXPAIR(0x8B69),
+inc/512_8_bold.tab:799    0CB2  B36A  DXPAIR(0xB36A),
+inc/512_8_bold.tab:800    0CB4  B7B5  DXPAIR(0xB7B5),
+inc/512_8_bold.tab:801    0CB6  ADB9  DXPAIR(0xADB9),
+inc/512_8_bold.tab:802    0CB8  A8BB  DXPAIR(0xA8BB),
+inc/512_8_bold.tab:803    0CBA  C0A9  DXPAIR(0xC0A9),
+inc/512_8_bold.tab:804    0CBC  C2C1  DXPAIR(0xC2C1),
+inc/512_8_bold.tab:805    0CBE  C4C3  DXPAIR(0xC4C3),
+inc/512_8_bold.tab:806    0CC0  C6C5  DXPAIR(0xC6C5),
+inc/512_8_bold.tab:807    0CC2  C8C7  DXPAIR(0xC8C7),
+inc/512_8_bold.tab:808    0CC4  CAC9  DXPAIR(0xCAC9),
+inc/512_8_bold.tab:809    0CC6  CCCB  DXPAIR(0xCCCB),
+inc/512_8_bold.tab:810    0CC8  CECD  DXPAIR(0xCECD),
+inc/512_8_bold.tab:811    0CCA  D0CF  DXPAIR(0xD0CF),
+inc/512_8_bold.tab:812    0CCC  D2D1  DXPAIR(0xD2D1),
+inc/512_8_bold.tab:813    0CCE  D4D3  DXPAIR(0xD4D3),
+inc/512_8_bold.tab:814    0CD0  D6D5  DXPAIR(0xD6D5),
+inc/512_8_bold.tab:815    0CD2  D8D7  DXPAIR(0xD8D7),
+inc/512_8_bold.tab:816    0CD4  DAD9  DXPAIR(0xDAD9),
+inc/512_8_bold.tab:817    0CD6  6242  DXPAIR(0x6242),
+inc/512_8_bold.tab:818    0CD8  6444  DXPAIR(0x6444),
+inc/512_8_bold.tab:819    0CDA  6646  DXPAIR(0x6646),
+inc/512_8_bold.tab:820    0CDC  6D4D  DXPAIR(0x6D4D),
+inc/512_8_bold.tab:821    0CDE  7050  DXPAIR(0x7050),
+inc/512_8_bold.tab:822    0CE0  7353  DXPAIR(0x7353),
+inc/512_8_bold.tab:823    0CE2  7454  DXPAIR(0x7454),
+inc/512_8_bold.tab:824    0CE4  7757  DXPAIR(0x7757),
+inc/512_8_bold.tab:825    0CE6  7757  DXPAIR(0x7757),
+inc/512_8_bold.tab:826    0CE8  7757  DXPAIR(0x7757),
+inc/512_8_bold.tab:827    0CEA  ED9F  DXPAIR(0xED9F),
+inc/512_8_bold.tab:828    0CEC  DDEC  DXPAIR(0xDDEC),
+inc/512_8_bold.tab:829    0CEE  DDDC  DXPAIR(0xDDDC),
+inc/512_8_bold.tab:830    0CF0  5FDD  DXPAIR(0x5FDD),
+inc/512_8_bold.tab:831    0CF2  27F0  DXPAIR(0x27F0),
+inc/512_8_bold.tab:832    0CF4  F22C  DXPAIR(0xF22C),
+inc/512_8_bold.tab:833    0CF6  F1F3  DXPAIR(0xF1F3),
+inc/512_8_bold.tab:834    0CF8  BFBE  DXPAIR(0xBFBE),
+inc/512_8_bold.tab:835    0CFA  F607  DXPAIR(0xF607),
+inc/512_8_bold.tab:836    0CFC  F4F9  DXPAIR(0xF4F9),
+inc/512_8_bold.tab:837    0CFE  21F5  DXPAIR(0x21F5),
+inc/512_8_bold.tab:838    0D00  FB2F  DXPAIR(0xFB2F),
+inc/512_8_bold.tab:839    0D02  D5DB  DXPAIR(0xD5DB),
+inc/512_8_bold.tab:840    0D04  88BC  DXPAIR(0x88BC),
+inc/512_8_bold.tab:841    0D06  7CF9  DXPAIR(0x7CF9),
+inc/512_8_bold.tab:842    0D08  181B  DXPAIR(0x181B),
+inc/512_8_bold.tab:843    0D0A  191A  DXPAIR(0x191A),
+inc/512_8_bold.tab:844    0D0C  121D  DXPAIR(0x121D),
+inc/512_8_bold.tab:845    0D0E  0C12  DXPAIR(0x0C12),
+inc/512_8_bold.tab:846    0D10  7F9D  DXPAIR(0x7F9D),
+inc/512_8_bold.tab:847    0D12  6BFE  DXPAIR(0x6BFE),
+inc/512_8_bold.tab:848    0D14  2D6E  DXPAIR(0x2D6E),
+inc/512_8_bold.tab:849    0D16  FA2F  DXPAIR(0xFA2F),
+inc/512_8_bold.tab:850    0D18  02FB  DXPAIR(0x02FB),
+inc/512_8_bold.tab:851    0D1A  FEC0  DXPAIR(0xFEC0),
+inc/512_8_bold.tab:852    0D1C  16F7  DXPAIR(0x16F7),
+inc/512_8_bold.tab:853    0D1E  F3F0  DXPAIR(0xF3F0),
+inc/512_8_bold.tab:854    0D20  7FF2  DXPAIR(0x7FF2),
+inc/512_8_bold.tab:855    0D22  FCDA  DXPAIR(0xFCDA),
+inc/512_8_bold.tab:856    0D24  C4FD  DXPAIR(0xC4FD),
+inc/512_8_bold.tab:857    0D26  DAB3  DXPAIR(0xDAB3),
+inc/512_8_bold.tab:858    0D28  C0BF  DXPAIR(0xC0BF),
+inc/512_8_bold.tab:859    0D2A  C3D9  DXPAIR(0xC3D9),
+inc/512_8_bold.tab:860    0D2C  C2B4  DXPAIR(0xC2B4),
+inc/512_8_bold.tab:861    0D2E  C5C1  DXPAIR(0xC5C1),
+inc/512_8_bold.tab:862    0D30  BACD  DXPAIR(0xBACD),
+inc/512_8_bold.tab:863    0D32  DFDE  DXPAIR(0xDFDE),
+inc/512_8_bold.tab:864    0D34  E0C9  DXPAIR(0xE0C9),
+inc/512_8_bold.tab:865    0D36  BBE1  DXPAIR(0xBBE1),
+inc/512_8_bold.tab:866    0D38  E3E2  DXPAIR(0xE3E2),
+inc/512_8_bold.tab:867    0D3A  E4C8  DXPAIR(0xE4C8),
+inc/512_8_bold.tab:868    0D3C  BCE5  DXPAIR(0xBCE5),
+inc/512_8_bold.tab:869    0D3E  E7E6  DXPAIR(0xE7E6),
+inc/512_8_bold.tab:870    0D40  E8CC  DXPAIR(0xE8CC),
+inc/512_8_bold.tab:871    0D42  B9E9  DXPAIR(0xB9E9),
+inc/512_8_bold.tab:872    0D44  EBEA  DXPAIR(0xEBEA),
+inc/512_8_bold.tab:873    0D46  ECCB  DXPAIR(0xECCB),
+inc/512_8_bold.tab:874    0D48  CAED  DXPAIR(0xCAED),
+inc/512_8_bold.tab:875    0D4A  EFEE  DXPAIR(0xEFEE),
+inc/512_8_bold.tab:876    0D4C  DFCE  DXPAIR(0xDFCE),
+inc/512_8_bold.tab:877    0D4E  DBDC  DXPAIR(0xDBDC),
+inc/512_8_bold.tab:878    0D50  0A08  DXPAIR(0x0A08),
+inc/512_8_bold.tab:879    0D52  B1B0  DXPAIR(0xB1B0),
+inc/512_8_bold.tab:880    0D54  FEB2  DXPAIR(0xFEB2),
+inc/512_8_bold.tab:881    0D56  1EC4  DXPAIR(0x1EC4),
+inc/512_8_bold.tab:882    0D58  1F10  DXPAIR(0x1F10),
+inc/512_8_bold.tab:883    0D5A  F711  DXPAIR(0xF711),
+inc/512_8_bold.tab:884    0D5C  09F7  DXPAIR(0x09F7),
+inc/512_8_bold.tab:885    0D5E  0F01  DXPAIR(0x0F01),
+inc/512_8_bold.tab:886    0D60  0B0C  DXPAIR(0x0B0C),
+inc/512_8_bold.tab:887    0D62  F706  DXPAIR(0xF706),
+inc/512_8_bold.tab:888    0D64  0305  DXPAIR(0x0305),
+inc/512_8_bold.tab:889    0D66  0D04  DXPAIR(0x0D04),
+inc/512_8_bold.tab:890    0D68  FB0D  DXPAIR(0xFB0D)

@@ -1,0 +1,3434 @@
+tst_isa.c:41     0000  A0D0    li16(r0, START_SP),
+tst_isa.c:41     0002  A0FF  
+tst_isa.c:42     0004  9800    addi(sp, r0, 0),
+tst_isa.c:43     0006  A500    li(r1, 0x80),
+tst_isa.c:44     0008  A008    li(r0, 4),
+tst_isa.c:45     000A  E41E    msr(r0, r1),
+tst_isa.c:53     000C  A800    li(r2,  0), mf2(), expect_no(), expect_ns(), expect_nz(), expect_nc(), expect_gu(), expect_ge(), expect_g(),
+tst_isa.c:53     000E  D3FF  
+tst_isa.c:53     0010  FFC6  
+tst_isa.c:53     0012  FFC2  
+tst_isa.c:53     0014  FFC1  
+tst_isa.c:53     0016  FFC0  
+tst_isa.c:53     0018  FFC3  
+tst_isa.c:53     001A  FFC4  
+tst_isa.c:53     001C  FFC5  
+tst_isa.c:54     001E  A802    li(r2,  1), mf2(), expect_no(), expect_ns(), expect_nz(), expect_c(), expect_leu(), expect_ge(), expect_g(),
+tst_isa.c:54     0020  D3FF  
+tst_isa.c:54     0022  FFC6  
+tst_isa.c:54     0024  FFC2  
+tst_isa.c:54     0026  FFC1  
+tst_isa.c:54     0028  FFC8  
+tst_isa.c:54     002A  FFCB  
+tst_isa.c:54     002C  FFC4  
+tst_isa.c:54     002E  FFC5  
+tst_isa.c:55     0030  A804    li(r2,  2), mf2(), expect_no(), expect_ns(), expect_z(), expect_nc(), expect_leu(), expect_ge(), expect_le(),
+tst_isa.c:55     0032  D3FF  
+tst_isa.c:55     0034  FFC6  
+tst_isa.c:55     0036  FFC2  
+tst_isa.c:55     0038  FFC9  
+tst_isa.c:55     003A  FFC0  
+tst_isa.c:55     003C  FFCB  
+tst_isa.c:55     003E  FFC4  
+tst_isa.c:55     0040  FFCD  
+tst_isa.c:56     0042  A806    li(r2,  3), mf2(), expect_no(), expect_ns(), expect_z(), expect_c(), expect_leu(), expect_ge(), expect_le(),
+tst_isa.c:56     0044  D3FF  
+tst_isa.c:56     0046  FFC6  
+tst_isa.c:56     0048  FFC2  
+tst_isa.c:56     004A  FFC9  
+tst_isa.c:56     004C  FFC8  
+tst_isa.c:56     004E  FFCB  
+tst_isa.c:56     0050  FFC4  
+tst_isa.c:56     0052  FFCD  
+tst_isa.c:57     0054  A808    li(r2,  4), mf2(), expect_no(), expect_s(), expect_nz(), expect_nc(), expect_gu(), expect_l(), expect_le(),
+tst_isa.c:57     0056  D3FF  
+tst_isa.c:57     0058  FFC6  
+tst_isa.c:57     005A  FFCA  
+tst_isa.c:57     005C  FFC1  
+tst_isa.c:57     005E  FFC0  
+tst_isa.c:57     0060  FFC3  
+tst_isa.c:57     0062  FFCC  
+tst_isa.c:57     0064  FFCD  
+tst_isa.c:58     0066  A80A    li(r2,  5), mf2(), expect_no(), expect_s(), expect_nz(), expect_c(), expect_leu(), expect_l(), expect_le(),
+tst_isa.c:58     0068  D3FF  
+tst_isa.c:58     006A  FFC6  
+tst_isa.c:58     006C  FFCA  
+tst_isa.c:58     006E  FFC1  
+tst_isa.c:58     0070  FFC8  
+tst_isa.c:58     0072  FFCB  
+tst_isa.c:58     0074  FFCC  
+tst_isa.c:58     0076  FFCD  
+tst_isa.c:59     0078  A80C    li(r2,  6), mf2(), expect_no(), expect_s(), expect_z(), expect_nc(), expect_leu(), expect_l(), expect_le(),
+tst_isa.c:59     007A  D3FF  
+tst_isa.c:59     007C  FFC6  
+tst_isa.c:59     007E  FFCA  
+tst_isa.c:59     0080  FFC9  
+tst_isa.c:59     0082  FFC0  
+tst_isa.c:59     0084  FFCB  
+tst_isa.c:59     0086  FFCC  
+tst_isa.c:59     0088  FFCD  
+tst_isa.c:60     008A  A80E    li(r2,  7), mf2(), expect_no(), expect_s(), expect_z(), expect_c(), expect_leu(), expect_l(), expect_le(),
+tst_isa.c:60     008C  D3FF  
+tst_isa.c:60     008E  FFC6  
+tst_isa.c:60     0090  FFCA  
+tst_isa.c:60     0092  FFC9  
+tst_isa.c:60     0094  FFC8  
+tst_isa.c:60     0096  FFCB  
+tst_isa.c:60     0098  FFCC  
+tst_isa.c:60     009A  FFCD  
+tst_isa.c:61     009C  A810    li(r2,  8), mf2(), expect_o(), expect_ns(), expect_nz(), expect_nc(), expect_gu(), expect_l(), expect_le(),
+tst_isa.c:61     009E  D3FF  
+tst_isa.c:61     00A0  FFC7  
+tst_isa.c:61     00A2  FFC2  
+tst_isa.c:61     00A4  FFC1  
+tst_isa.c:61     00A6  FFC0  
+tst_isa.c:61     00A8  FFC3  
+tst_isa.c:61     00AA  FFCC  
+tst_isa.c:61     00AC  FFCD  
+tst_isa.c:62     00AE  A812    li(r2,  9), mf2(), expect_o(), expect_ns(), expect_nz(), expect_c(), expect_leu(), expect_l(), expect_le(),
+tst_isa.c:62     00B0  D3FF  
+tst_isa.c:62     00B2  FFC7  
+tst_isa.c:62     00B4  FFC2  
+tst_isa.c:62     00B6  FFC1  
+tst_isa.c:62     00B8  FFC8  
+tst_isa.c:62     00BA  FFCB  
+tst_isa.c:62     00BC  FFCC  
+tst_isa.c:62     00BE  FFCD  
+tst_isa.c:63     00C0  A814    li(r2, 10), mf2(), expect_o(), expect_ns(), expect_z(), expect_nc(), expect_leu(), expect_l(), expect_le(),
+tst_isa.c:63     00C2  D3FF  
+tst_isa.c:63     00C4  FFC7  
+tst_isa.c:63     00C6  FFC2  
+tst_isa.c:63     00C8  FFC9  
+tst_isa.c:63     00CA  FFC0  
+tst_isa.c:63     00CC  FFCB  
+tst_isa.c:63     00CE  FFCC  
+tst_isa.c:63     00D0  FFCD  
+tst_isa.c:64     00D2  A816    li(r2, 11), mf2(), expect_o(), expect_ns(), expect_z(), expect_c(), expect_leu(), expect_l(), expect_le(),
+tst_isa.c:64     00D4  D3FF  
+tst_isa.c:64     00D6  FFC7  
+tst_isa.c:64     00D8  FFC2  
+tst_isa.c:64     00DA  FFC9  
+tst_isa.c:64     00DC  FFC8  
+tst_isa.c:64     00DE  FFCB  
+tst_isa.c:64     00E0  FFCC  
+tst_isa.c:64     00E2  FFCD  
+tst_isa.c:65     00E4  A818    li(r2, 12), mf2(), expect_o(), expect_s(), expect_nz(), expect_nc(), expect_gu(), expect_ge(), expect_g(),
+tst_isa.c:65     00E6  D3FF  
+tst_isa.c:65     00E8  FFC7  
+tst_isa.c:65     00EA  FFCA  
+tst_isa.c:65     00EC  FFC1  
+tst_isa.c:65     00EE  FFC0  
+tst_isa.c:65     00F0  FFC3  
+tst_isa.c:65     00F2  FFC4  
+tst_isa.c:65     00F4  FFC5  
+tst_isa.c:66     00F6  A81A    li(r2, 13), mf2(), expect_o(), expect_s(), expect_nz(), expect_c(), expect_leu(), expect_ge(), expect_g(),
+tst_isa.c:66     00F8  D3FF  
+tst_isa.c:66     00FA  FFC7  
+tst_isa.c:66     00FC  FFCA  
+tst_isa.c:66     00FE  FFC1  
+tst_isa.c:66     0100  FFC8  
+tst_isa.c:66     0102  FFCB  
+tst_isa.c:66     0104  FFC4  
+tst_isa.c:66     0106  FFC5  
+tst_isa.c:67     0108  A81C    li(r2, 14), mf2(), expect_o(), expect_s(), expect_z(), expect_nc(), expect_leu(), expect_ge(), expect_le(),
+tst_isa.c:67     010A  D3FF  
+tst_isa.c:67     010C  FFC7  
+tst_isa.c:67     010E  FFCA  
+tst_isa.c:67     0110  FFC9  
+tst_isa.c:67     0112  FFC0  
+tst_isa.c:67     0114  FFCB  
+tst_isa.c:67     0116  FFC4  
+tst_isa.c:67     0118  FFCD  
+tst_isa.c:68     011A  A81E    li(r2, 15), mf2(), expect_o(), expect_s(), expect_z(), expect_c(), expect_leu(), expect_ge(), expect_le(),
+tst_isa.c:68     011C  D3FF  
+tst_isa.c:68     011E  FFC7  
+tst_isa.c:68     0120  FFCA  
+tst_isa.c:68     0122  FFC9  
+tst_isa.c:68     0124  FFC8  
+tst_isa.c:68     0126  FFCB  
+tst_isa.c:68     0128  FFC4  
+tst_isa.c:68     012A  FFCD  
+tst_isa.c:70     012C  E01C    clc(), expect_nc(),
+tst_isa.c:70     012E  FFC0  
+tst_isa.c:71     0130  5FFF    stc(), expect_c(),
+tst_isa.c:71     0132  FFC8  
+tst_isa.c:73     0134  A406    li(r1, 3),
+tst_isa.c:74     0136  A842    li(r2, 33),
+tst_isa.c:75     0138  E49C    cmp(r1, r1), expect_e(),
+tst_isa.c:75     013A  FFC9  
+tst_isa.c:76     013C  E91C    cmp(r2, r2), expect_e(),
+tst_isa.c:76     013E  FFC9  
+tst_isa.c:77     0140  E51C    cmp(r1, r2), expect_ne(),
+tst_isa.c:77     0142  FFC1  
+tst_isa.c:78     0144  E89C    cmp(r2, r1), expect_ne(),
+tst_isa.c:78     0146  FFC1  
+tst_isa.c:84     0148  A380    li(r0, -64), addi(r0, r0, +63), addi_(100,r0, r0, +1), expect_z(),
+tst_isa.c:84     014A  803F  
+tst_isa.c:84     014C  8001  
+tst_isa.c:84     014E  FFC9  
+tst_isa.c:85     0150  A782    li(r1, -63), addi(r1, r1, +63), expect_z(),
+tst_isa.c:85     0152  84BF  
+tst_isa.c:85     0154  FFC9  
+tst_isa.c:86     0156  ABFE    li(r2,  -1), addi(r2, r2,  +1), expect_z(),
+tst_isa.c:86     0158  8901  
+tst_isa.c:86     015A  FFC9  
+tst_isa.c:87     015C  AC00    li(r3,  +0), addi(r3, r3,  +0), expect_z(),
+tst_isa.c:87     015E  8D80  
+tst_isa.c:87     0160  FFC9  
+tst_isa.c:88     0162  B002    li(r4,  +1), addi(r4, r4,  -1), expect_z(),
+tst_isa.c:88     0164  927F  
+tst_isa.c:88     0166  FFC9  
+tst_isa.c:89     0168  B47E    li(r5, +63), addi(r5, r5, -63), expect_z(),
+tst_isa.c:89     016A  96C1  
+tst_isa.c:89     016C  FFC9  
+tst_isa.c:92     016E  A000    li(r0, 0x000), expect_r16(r0, 0x0000),
+tst_isa.c:92     0170  8000  
+tst_isa.c:92     0172  A001  
+tst_isa.c:92     0174  FFC9  
+tst_isa.c:92     0176  A000  
+tst_isa.c:92     0178  A001  
+tst_isa.c:93     017A  A422    li(r1, 0x011), expect_r16(r1, 0x0011),
+tst_isa.c:93     017C  84EF  
+tst_isa.c:93     017E  A401  
+tst_isa.c:93     0180  FFC9  
+tst_isa.c:93     0182  A422  
+tst_isa.c:93     0184  A401  
+tst_isa.c:94     0186  A844    li(r2, 0x022), expect_r16(r2, 0x0022),
+tst_isa.c:94     0188  895E  
+tst_isa.c:94     018A  A801  
+tst_isa.c:94     018C  FFC9  
+tst_isa.c:94     018E  A844  
+tst_isa.c:94     0190  A801  
+tst_isa.c:95     0192  AE66    li(r3, 0xFF33), expect_r16(r3, 0xFF33),
+tst_isa.c:95     0194  8DCD  
+tst_isa.c:95     0196  AC05  
+tst_isa.c:95     0198  FFC9  
+tst_isa.c:95     019A  AC66  
+tst_isa.c:95     019C  AFFD  
+tst_isa.c:96     019E  B288    li(r4, 0xFF44), expect_r16(r4, 0xFF44),
+tst_isa.c:96     01A0  923C  
+tst_isa.c:96     01A2  B003  
+tst_isa.c:96     01A4  FFC9  
+tst_isa.c:96     01A6  B088  
+tst_isa.c:96     01A8  B3FD  
+tst_isa.c:97     01AA  B6AA    li(r5, 0xFF55), expect_r16(r5, 0xFF55),
+tst_isa.c:97     01AC  96AB  
+tst_isa.c:97     01AE  B403  
+tst_isa.c:97     01B0  FFC9  
+tst_isa.c:97     01B2  B4AA  
+tst_isa.c:97     01B4  B7FD  
+tst_isa.c:99     01B6  A0DC    li16(r0, 0xEEEE), expect_r16(r0, 0xEEEE),
+tst_isa.c:99     01B8  A3BB  
+tst_isa.c:99     01BA  8012  
+tst_isa.c:99     01BC  A045  
+tst_isa.c:99     01BE  FFC9  
+tst_isa.c:99     01C0  A0DC  
+tst_isa.c:99     01C2  A3BB  
+tst_isa.c:100    01C4  A498    li16(r1, 0xCCCC), expect_r16(r1, 0xCCCC),
+tst_isa.c:100    01C6  A733  
+tst_isa.c:100    01C8  84B4  
+tst_isa.c:100    01CA  A4CD  
+tst_isa.c:100    01CC  FFC9  
+tst_isa.c:100    01CE  A498  
+tst_isa.c:100    01D0  A733  
+tst_isa.c:101    01D2  A854    li16(r2, 0xAAAA), expect_r16(r2, 0xAAAA),
+tst_isa.c:101    01D4  AAAB  
+tst_isa.c:101    01D6  8956  
+tst_isa.c:101    01D8  A957  
+tst_isa.c:101    01DA  FFC9  
+tst_isa.c:101    01DC  A854  
+tst_isa.c:101    01DE  AAAB  
+tst_isa.c:102    01E0  AC10    li16(r3, 0x8888), expect_r16(r3, 0x8888),
+tst_isa.c:102    01E2  AE23  
+tst_isa.c:102    01E4  8DF8  
+tst_isa.c:102    01E6  ADDF  
+tst_isa.c:102    01E8  FFC9  
+tst_isa.c:102    01EA  AC10  
+tst_isa.c:102    01EC  AE23  
+tst_isa.c:103    01EE  B0CC    li16(r4, 0x6666), expect_r16(r4, 0x6666),
+tst_isa.c:103    01F0  B199  
+tst_isa.c:103    01F2  921A  
+tst_isa.c:103    01F4  B267  
+tst_isa.c:103    01F6  FFC9  
+tst_isa.c:103    01F8  B0CC  
+tst_isa.c:103    01FA  B199  
+tst_isa.c:104    01FC  B488    li16(r5, 0x4444), expect_r16(r5, 0x4444),
+tst_isa.c:104    01FE  B511  
+tst_isa.c:104    0200  96BC  
+tst_isa.c:104    0202  B6EF  
+tst_isa.c:104    0204  FFC9  
+tst_isa.c:104    0206  B488  
+tst_isa.c:104    0208  B511  
+tst_isa.c:106    020A  A022    li16(r0, 0x1111), expect_r16(r0, 0x1111),
+tst_isa.c:106    020C  A045  
+tst_isa.c:106    020E  806F  
+tst_isa.c:106    0210  A3BD  
+tst_isa.c:106    0212  FFC9  
+tst_isa.c:106    0214  A022  
+tst_isa.c:106    0216  A045  
+tst_isa.c:107    0218  A466    li16(r1, 0x3333), expect_r16(r1, 0x3333),
+tst_isa.c:107    021A  A4CD  
+tst_isa.c:107    021C  84CD  
+tst_isa.c:107    021E  A735  
+tst_isa.c:107    0220  FFC9  
+tst_isa.c:107    0222  A466  
+tst_isa.c:107    0224  A4CD  
+tst_isa.c:108    0226  A8AA    li16(r2, 0x5555), expect_r16(r2, 0x5555),
+tst_isa.c:108    0228  A955  
+tst_isa.c:108    022A  892B  
+tst_isa.c:108    022C  AAAB  
+tst_isa.c:108    022E  FFC9  
+tst_isa.c:108    0230  A8AA  
+tst_isa.c:108    0232  A955  
+tst_isa.c:109    0234  ACEE    li16(r3, 0x7777), expect_r16(r3, 0x7777),
+tst_isa.c:109    0236  ADDD  
+tst_isa.c:109    0238  8D89  
+tst_isa.c:109    023A  AE23  
+tst_isa.c:109    023C  FFC9  
+tst_isa.c:109    023E  ACEE  
+tst_isa.c:109    0240  ADDD  
+tst_isa.c:110    0242  B032    li16(r4, 0x9999), expect_r16(r4, 0x9999),
+tst_isa.c:110    0244  B267  
+tst_isa.c:110    0246  9267  
+tst_isa.c:110    0248  B19B  
+tst_isa.c:110    024A  FFC9  
+tst_isa.c:110    024C  B032  
+tst_isa.c:110    024E  B267  
+tst_isa.c:111    0250  B476    li16(r5, 0xBBBB), expect_r16(r5, 0xBBBB),
+tst_isa.c:111    0252  B6EF  
+tst_isa.c:111    0254  96C5  
+tst_isa.c:111    0256  B513  
+tst_isa.c:111    0258  FFC9  
+tst_isa.c:111    025A  B476  
+tst_isa.c:111    025C  B6EF  
+tst_isa.c:114    025E  C246    lurpc(r0, 0x123),
+tst_isa.c:115    0260  87FE    addi(r1, pc, -2), addu(r1, 0x123),
+tst_isa.c:115    0262  A647  
+tst_isa.c:116    0264  E09C    cmp(r0, r1), expect_e(),
+tst_isa.c:116    0266  FFC9  
+tst_isa.c:121    0268  A022    li16(r0, 0x1111),
+tst_isa.c:121    026A  A045  
+tst_isa.c:122    026C  A466    li16(r1, 0x3333),
+tst_isa.c:122    026E  A4CD  
+tst_isa.c:123    0270  A8AA    li16(r2, 0x5555),
+tst_isa.c:123    0272  A955  
+tst_isa.c:124    0274  ACEE    li16(r3, 0x7777),
+tst_isa.c:124    0276  ADDD  
+tst_isa.c:125    0278  B032    li16(r4, 0x9999),
+tst_isa.c:125    027A  B267  
+tst_isa.c:126    027C  B476    li16(r5, 0xBBBB),
+tst_isa.c:126    027E  B6EF  
+tst_isa.c:127    0280  E09D    mov(r0, r1), expect_r16(r0, 0x3333),
+tst_isa.c:127    0282  804D  
+tst_isa.c:127    0284  A335  
+tst_isa.c:127    0286  FFC9  
+tst_isa.c:127    0288  A066  
+tst_isa.c:127    028A  A0CD  
+tst_isa.c:128    028C  F41D    mov(r5, r0), expect_r16(r5, 0x3333),
+tst_isa.c:128    028E  96CD  
+tst_isa.c:128    0290  B735  
+tst_isa.c:128    0292  FFC9  
+tst_isa.c:128    0294  B466  
+tst_isa.c:128    0296  B4CD  
+tst_isa.c:129    0298  E61D    mov(r1, r4), expect_r16(r1, 0x9999),
+tst_isa.c:129    029A  84E7  
+tst_isa.c:129    029C  A59B  
+tst_isa.c:129    029E  FFC9  
+tst_isa.c:129    02A0  A432  
+tst_isa.c:129    02A2  A667  
+tst_isa.c:130    02A4  E99D    mov(r2, r3), expect_r16(r2, 0x7777),
+tst_isa.c:130    02A6  8909  
+tst_isa.c:130    02A8  AA23  
+tst_isa.c:130    02AA  FFC9  
+tst_isa.c:130    02AC  A8EE  
+tst_isa.c:130    02AE  A9DD  
+tst_isa.c:131    02B0  EE1D    mov(r3, r4), expect_r16(r3, 0x9999),
+tst_isa.c:131    02B2  8DE7  
+tst_isa.c:131    02B4  AD9B  
+tst_isa.c:131    02B6  FFC9  
+tst_isa.c:131    02B8  AC32  
+tst_isa.c:131    02BA  AE67  
+tst_isa.c:132    02BC  F01D    mov(r4, r0), expect_r16(r4, 0x3333),
+tst_isa.c:132    02BE  924D  
+tst_isa.c:132    02C0  B335  
+tst_isa.c:132    02C2  FFC9  
+tst_isa.c:132    02C4  B066  
+tst_isa.c:132    02C6  B0CD  
+tst_isa.c:137    02C8  A022    li(r0, 17),
+tst_isa.c:138    02CA  E01C    clc(),
+tst_isa.c:139    02CC  E088    jnc(2),
+tst_isa.c:140    02CE  8001    addi(r0, r0, 1),
+tst_isa.c:141    02D0  8002    addi(r0, r0, 2),
+tst_isa.c:142    02D2  8004    addi(r0, r0, 4),
+tst_isa.c:143    02D4  806B    expect_r16(r0, 21),
+tst_isa.c:143    02D6  A001  
+tst_isa.c:143    02D8  FFC9  
+tst_isa.c:143    02DA  A02A  
+tst_isa.c:143    02DC  A001  
+tst_isa.c:145    02DE  5FFF    stc(),
+tst_isa.c:146    02E0  E088    jnc(2),
+tst_isa.c:147    02E2  8001    addi(r0, r0, 1),
+tst_isa.c:148    02E4  8002    addi(r0, r0, 2),
+tst_isa.c:149    02E6  8004    addi(r0, r0, 4),
+tst_isa.c:150    02E8  8064    expect_r16(r0, 28),
+tst_isa.c:150    02EA  A001  
+tst_isa.c:150    02EC  FFC9  
+tst_isa.c:150    02EE  A038  
+tst_isa.c:150    02F0  A001  
+tst_isa.c:152    02F2  E01C    clc(),
+tst_isa.c:153    02F4  E080    jc(2),
+tst_isa.c:154    02F6  8001    addi(r0, r0, 1),
+tst_isa.c:155    02F8  8002    addi(r0, r0, 2),
+tst_isa.c:156    02FA  8004    addi(r0, r0, 4),
+tst_isa.c:157    02FC  805D    expect_r16(r0, 35),
+tst_isa.c:157    02FE  A001  
+tst_isa.c:157    0300  FFC9  
+tst_isa.c:157    0302  A046  
+tst_isa.c:157    0304  A001  
+tst_isa.c:159    0306  5FFF    stc(),
+tst_isa.c:160    0308  E080    jc(2),
+tst_isa.c:161    030A  8001    addi(r0, r0, 1),
+tst_isa.c:162    030C  8002    addi(r0, r0, 2),
+tst_isa.c:163    030E  8004    addi(r0, r0, 4),
+tst_isa.c:164    0310  8059    expect_r16(r0, 39),
+tst_isa.c:164    0312  A001  
+tst_isa.c:164    0314  FFC9  
+tst_isa.c:164    0316  A04E  
+tst_isa.c:164    0318  A001  
+tst_isa.c:166    031A  5FFF    stc(),
+tst_isa.c:167    031C  E080    jc(2),
+tst_isa.c:168    031E  8008    addi(r0, r0, 8),
+tst_isa.c:169    0320  E01C    clc(),
+tst_isa.c:170    0322  FF40    jc(-3),
+tst_isa.c:171    0324  8051    expect_r16(r0, 47),
+tst_isa.c:171    0326  A001  
+tst_isa.c:171    0328  FFC9  
+tst_isa.c:171    032A  A05E  
+tst_isa.c:171    032C  A001  
+tst_isa.c:176    032E  A054    li(r0, 42),
+tst_isa.c:177    0330  BC09    j(2),
+tst_isa.c:178    0332  8001    addi(r0, r0, 1),
+tst_isa.c:179    0334  8002    addi(r0, r0, 2),
+tst_isa.c:180    0336  8004    addi(r0, r0, 4),
+tst_isa.c:181    0338  8052    expect_r16(r0, 46),
+tst_isa.c:181    033A  A001  
+tst_isa.c:181    033C  FFC9  
+tst_isa.c:181    033E  A05C  
+tst_isa.c:181    0340  A001  
+tst_isa.c:183    0342  8008    addi(r0, r0, 8),
+tst_isa.c:184    0344  BC01    nop(),
+tst_isa.c:185    0346  804A    expect_r16(r0, 54),
+tst_isa.c:185    0348  A001  
+tst_isa.c:185    034A  FFC9  
+tst_isa.c:185    034C  A06C  
+tst_isa.c:185    034E  A001  
+tst_isa.c:187    0350  BC09    j(2),
+tst_isa.c:188    0352  8010    addi(r0, r0, 16),
+tst_isa.c:189    0354  BC05    j(1),
+tst_isa.c:190    0356  BFF5    j(-3),
+tst_isa.c:191    0358  803A    expect_r16(r0, 70),
+tst_isa.c:191    035A  A3FF  
+tst_isa.c:191    035C  FFC9  
+tst_isa.c:191    035E  A08C  
+tst_isa.c:191    0360  A001  
+tst_isa.c:196    0362  A054    li(r0, 42),
+tst_isa.c:197    0364  8F82    addi(r3, pc, 2),   // r3 points to first skipped addi()
+tst_isa.c:198    0366  D802    jal(2),            // r5 points to first skipped addi()
+tst_isa.c:199    0368  8001    addi(r0, r0, 1),   // skipped
+tst_isa.c:200    036A  8002    addi(r0, r0, 2),   // skipped
+tst_isa.c:201    036C  8004    addi(r0, r0, 4),   // executed
+tst_isa.c:202    036E  8052    expect_r16(r0, 46),
+tst_isa.c:202    0370  A001  
+tst_isa.c:202    0372  FFC9  
+tst_isa.c:202    0374  A05C  
+tst_isa.c:202    0376  A001  
+tst_isa.c:203    0378  F59C    cmp(r5, r3),
+tst_isa.c:204    037A  FFC9    expect_e(),
+tst_isa.c:206    037C  8F8C    addi(r3, pc, 12),  // r3 points to expect_r16()
+tst_isa.c:207    037E  D804    jal(4),
+tst_isa.c:208    0380  8010    addi(r0, r0, 16),
+tst_isa.c:209    0382  F59C    cmp(r5, r3),
+tst_isa.c:210    0384  FFC9    expect_e(),
+tst_isa.c:211    0386  D801    jal(1),
+tst_isa.c:212    0388  DFFB    jal(-5),           // r5 points to expect_r16()
+tst_isa.c:213    038A  8042    expect_r16(r0, 62),
+tst_isa.c:213    038C  A001  
+tst_isa.c:213    038E  FFC9  
+tst_isa.c:213    0390  A07C  
+tst_isa.c:213    0392  A001  
+tst_isa.c:218    0394  A7FE    li(r1, -1),
+tst_isa.c:219    0396  A954    li(r2, 0xAA),
+tst_isa.c:220    0398  AC66    li16(r3, 0x7C33),
+tst_isa.c:220    039A  ADF1  
+tst_isa.c:221    039C  F19D    mov(r4, r3),
+tst_isa.c:223    039E  18D5    andi(r1, 0x55), expect_nz(), expect_r16(r1, 0x0055),
+tst_isa.c:223    03A0  FFC1  
+tst_isa.c:223    03A2  84AB  
+tst_isa.c:223    03A4  A7FF  
+tst_isa.c:223    03A6  FFC9  
+tst_isa.c:223    03A8  A4AA  
+tst_isa.c:223    03AA  A401  
+tst_isa.c:224    03AC  1955    andi(r2, 0x55), expect_z(),  expect_r16(r2, 0x0000),
+tst_isa.c:224    03AE  FFC9  
+tst_isa.c:224    03B0  8900  
+tst_isa.c:224    03B2  A801  
+tst_isa.c:224    03B4  FFC9  
+tst_isa.c:224    03B6  A800  
+tst_isa.c:224    03B8  A801  
+tst_isa.c:225    03BA  1DC5    ori(r3, 0x45),  expect_nz(), expect_r16(r3, 0x7C77),
+tst_isa.c:225    03BC  FFC1  
+tst_isa.c:225    03BE  8D89  
+tst_isa.c:225    03C0  AE0F  
+tst_isa.c:225    03C2  FFC9  
+tst_isa.c:225    03C4  ACEE  
+tst_isa.c:225    03C6  ADF1  
+tst_isa.c:226    03C8  5A7A    xori(r4, 0x7A), expect_nz(), expect_r16(r4, 0x7C49),
+tst_isa.c:226    03CA  FFC1  
+tst_isa.c:226    03CC  9237  
+tst_isa.c:226    03CE  B20F  
+tst_isa.c:226    03D0  FFC9  
+tst_isa.c:226    03D2  B092  
+tst_isa.c:226    03D4  B1F1  
+tst_isa.c:231    03D6  9B7E    addi(sp, sp, -2),
+tst_isa.c:232    03D8  A068    li16(r0, 0x1234), sw(r0, sp, 0),
+tst_isa.c:232    03DA  A049  
+tst_isa.c:232    03DC  6300  
+tst_isa.c:233    03DE  2700    lw(r1, sp, 0), expect_r16(r1, 0x1234),
+tst_isa.c:233    03E0  84CC  
+tst_isa.c:233    03E2  A7B9  
+tst_isa.c:233    03E4  FFC9  
+tst_isa.c:233    03E6  A468  
+tst_isa.c:233    03E8  A449  
+tst_isa.c:234    03EA  A096    li16(r0, 0xEDCB), sw(r0, sp, 0),
+tst_isa.c:234    03EC  A3B7  
+tst_isa.c:234    03EE  6300  
+tst_isa.c:235    03F0  2700    lw(r1, sp, 0), expect_r16(r1, 0xEDCB),
+tst_isa.c:235    03F2  84B5  
+tst_isa.c:235    03F4  A449  
+tst_isa.c:235    03F6  FFC9  
+tst_isa.c:235    03F8  A496  
+tst_isa.c:235    03FA  A7B7  
+tst_isa.c:236    03FC  9B02    addi(sp, sp, 2),
+tst_isa.c:241    03FE  E31D    mov(r0, sp),
+tst_isa.c:242    0400  8018    expect_r16(r0, START_SP),
+tst_isa.c:242    0402  A301  
+tst_isa.c:242    0404  FFC9  
+tst_isa.c:242    0406  A0D0  
+tst_isa.c:242    0408  A0FF  
+tst_isa.c:243    040A  7FC0    pushi(-64),
+tst_isa.c:244    040C  7FBF    pushi(63),
+tst_isa.c:245    040E  E31D    mov(r0, sp),
+tst_isa.c:246    0410  801C    expect_r16(r0, START_SP - 2 * 2),
+tst_isa.c:246    0412  A301  
+tst_isa.c:246    0414  FFC9  
+tst_isa.c:246    0416  A0C8  
+tst_isa.c:246    0418  A0FF  
+tst_isa.c:247    041A  2300    lw(r0, sp, 0), expect_r16(r0, 0x003F),
+tst_isa.c:247    041C  8041  
+tst_isa.c:247    041E  A001  
+tst_isa.c:247    0420  FFC9  
+tst_isa.c:247    0422  A07E  
+tst_isa.c:247    0424  A001  
+tst_isa.c:248    0426  2302    lw(r0, sp, 2), expect_r16(r0, 0xFFC0),
+tst_isa.c:248    0428  8040  
+tst_isa.c:248    042A  A003  
+tst_isa.c:248    042C  FFC9  
+tst_isa.c:248    042E  A080  
+tst_isa.c:248    0430  A3FF  
+tst_isa.c:249    0432  E3E3    pop(r0), // 003F
+tst_isa.c:250    0434  E7E3    pop(r1), // FFC0
+tst_isa.c:251    0436  8041    expect_r16(r0, 0x003F),
+tst_isa.c:251    0438  A001  
+tst_isa.c:251    043A  FFC9  
+tst_isa.c:251    043C  A07E  
+tst_isa.c:251    043E  A001  
+tst_isa.c:252    0440  84C0    expect_r16(r1, 0xFFC0),
+tst_isa.c:252    0442  A403  
+tst_isa.c:252    0444  FFC9  
+tst_isa.c:252    0446  A480  
+tst_isa.c:252    0448  A7FF  
+tst_isa.c:253    044A  E31D    mov(r0, sp),
+tst_isa.c:254    044C  8018    expect_r16(r0, START_SP),
+tst_isa.c:254    044E  A301  
+tst_isa.c:254    0450  FFC9  
+tst_isa.c:254    0452  A0D0  
+tst_isa.c:254    0454  A0FF  
+tst_isa.c:256    0456  A022    li16(r0, 0x1111),
+tst_isa.c:256    0458  A045  
+tst_isa.c:257    045A  A466    li16(r1, 0x3333),
+tst_isa.c:257    045C  A4CD  
+tst_isa.c:258    045E  A8AA    li16(r2, 0x5555),
+tst_isa.c:258    0460  A955  
+tst_isa.c:259    0462  ACEE    li16(r3, 0x7777),
+tst_isa.c:259    0464  ADDD  
+tst_isa.c:260    0466  B032    li16(r4, 0x9999),
+tst_isa.c:260    0468  B267  
+tst_isa.c:261    046A  B476    li16(r5, 0xBBBB),
+tst_isa.c:261    046C  B6EF  
+tst_isa.c:262    046E  E3E7    push(r0),
+tst_isa.c:263    0470  E7E7    push(r1),
+tst_isa.c:264    0472  EBE7    push(r2),
+tst_isa.c:265    0474  EFE7    push(r3),
+tst_isa.c:266    0476  F3E7    push(r4),
+tst_isa.c:267    0478  F7E7    push(r5),
+tst_isa.c:268    047A  E31D    mov(r0, sp),
+tst_isa.c:269    047C  8024    expect_r16(r0, START_SP - 6 * 2),
+tst_isa.c:269    047E  A301  
+tst_isa.c:269    0480  FFC9  
+tst_isa.c:269    0482  A0B8  
+tst_isa.c:269    0484  A0FF  
+tst_isa.c:270    0486  2700    lw(r1, sp, 0), expect_r16(r1, 0xBBBB),
+tst_isa.c:270    0488  84C5  
+tst_isa.c:270    048A  A513  
+tst_isa.c:270    048C  FFC9  
+tst_isa.c:270    048E  A476  
+tst_isa.c:270    0490  A6EF  
+tst_isa.c:271    0492  270A    lw(r1, sp, 5 * 2), expect_r16(r1, 0x1111),
+tst_isa.c:271    0494  84EF  
+tst_isa.c:271    0496  A7BD  
+tst_isa.c:271    0498  FFC9  
+tst_isa.c:271    049A  A422  
+tst_isa.c:271    049C  A445  
+tst_isa.c:272    049E  E3E3    pop(r0),
+tst_isa.c:273    04A0  E7E3    pop(r1),
+tst_isa.c:274    04A2  EBE3    pop(r2),
+tst_isa.c:275    04A4  EFE3    pop(r3),
+tst_isa.c:276    04A6  F3E3    pop(r4),
+tst_isa.c:277    04A8  F7E3    pop(r5),
+tst_isa.c:278    04AA  8045    expect_r16(r0, 0xBBBB),
+tst_isa.c:278    04AC  A113  
+tst_isa.c:278    04AE  FFC9  
+tst_isa.c:278    04B0  A076  
+tst_isa.c:278    04B2  A2EF  
+tst_isa.c:279    04B4  84E7    expect_r16(r1, 0x9999),
+tst_isa.c:279    04B6  A59B  
+tst_isa.c:279    04B8  FFC9  
+tst_isa.c:279    04BA  A432  
+tst_isa.c:279    04BC  A667  
+tst_isa.c:280    04BE  8909    expect_r16(r2, 0x7777),
+tst_isa.c:280    04C0  AA23  
+tst_isa.c:280    04C2  FFC9  
+tst_isa.c:280    04C4  A8EE  
+tst_isa.c:280    04C6  A9DD  
+tst_isa.c:281    04C8  8DAB    expect_r16(r3, 0x5555),
+tst_isa.c:281    04CA  AEAB  
+tst_isa.c:281    04CC  FFC9  
+tst_isa.c:281    04CE  ACAA  
+tst_isa.c:281    04D0  AD55  
+tst_isa.c:282    04D2  924D    expect_r16(r4, 0x3333),
+tst_isa.c:282    04D4  B335  
+tst_isa.c:282    04D6  FFC9  
+tst_isa.c:282    04D8  B066  
+tst_isa.c:282    04DA  B0CD  
+tst_isa.c:283    04DC  96EF    expect_r16(r5, 0x1111),
+tst_isa.c:283    04DE  B7BD  
+tst_isa.c:283    04E0  FFC9  
+tst_isa.c:283    04E2  B422  
+tst_isa.c:283    04E4  B445  
+tst_isa.c:284    04E6  E31D    mov(r0, sp),
+tst_isa.c:285    04E8  8018    expect_r16(r0, START_SP),
+tst_isa.c:285    04EA  A301  
+tst_isa.c:285    04EC  FFC9  
+tst_isa.c:285    04EE  A0D0  
+tst_isa.c:285    04F0  A0FF  
+tst_isa.c:290    04F2  A0FE    li(r0, 0x7F),
+tst_isa.c:291    04F4  A4AA    li16(r1, 0x5555),
+tst_isa.c:291    04F6  A555  
+tst_isa.c:292    04F8  A8FE    li16(r2, 0xFF7F),
+tst_isa.c:292    04FA  ABFD  
+tst_isa.c:293    04FC  ED1D    mov(r3, r2),
+tst_isa.c:294    04FE  B100    li(r4, 0x80),
+tst_isa.c:295    0500  F61D    mov(r5, r4),
+tst_isa.c:296    0502  E3CF    neg(r0), expect_r16(r0, 0xFF81),
+tst_isa.c:296    0504  807F  
+tst_isa.c:296    0506  A003  
+tst_isa.c:296    0508  FFC9  
+tst_isa.c:296    050A  A002  
+tst_isa.c:296    050C  A3FF  
+tst_isa.c:297    050E  E78F    cpl(r1), expect_r16(r1, 0xAAAA),
+tst_isa.c:297    0510  84D6  
+tst_isa.c:297    0512  A557  
+tst_isa.c:297    0514  FFC9  
+tst_isa.c:297    0516  A454  
+tst_isa.c:297    0518  A6AB  
+tst_isa.c:298    051A  EB8E    zxtb(r2), expect_r16(r2, 0x007F),
+tst_isa.c:298    051C  8901  
+tst_isa.c:298    051E  ABFF  
+tst_isa.c:298    0520  FFC9  
+tst_isa.c:298    0522  A8FE  
+tst_isa.c:298    0524  A801  
+tst_isa.c:299    0526  EFCE    sxtb(r3), expect_r16(r3, 0x007F),
+tst_isa.c:299    0528  8D81  
+tst_isa.c:299    052A  AFFF  
+tst_isa.c:299    052C  FFC9  
+tst_isa.c:299    052E  ACFE  
+tst_isa.c:299    0530  AC01  
+tst_isa.c:300    0532  F38E    zxtb(r4), expect_r16(r4, 0x0080),
+tst_isa.c:300    0534  9200  
+tst_isa.c:300    0536  B3FF  
+tst_isa.c:300    0538  FFC9  
+tst_isa.c:300    053A  B000  
+tst_isa.c:300    053C  B003  
+tst_isa.c:301    053E  F7CE    sxtb(r5), expect_r16(r5, 0xFF80),
+tst_isa.c:301    0540  9680  
+tst_isa.c:301    0542  B403  
+tst_isa.c:301    0544  FFC9  
+tst_isa.c:301    0546  B400  
+tst_isa.c:301    0548  B7FF  
+tst_isa.c:306    054A  A4F8    li16(r1, 0x3FFC),
+tst_isa.c:306    054C  A4FF  
+tst_isa.c:307    054E  A0E6    li16(r0, 0xCFF3),
+tst_isa.c:307    0550  A33F  
+tst_isa.c:308    0552  E81D    mov(r2, r0),
+tst_isa.c:309    0554  EC1D    mov(r3, r0),
+tst_isa.c:310    0556  F01D    mov(r4, r0),
+tst_isa.c:311    0558  F41D    mov(r5, r0),
+tst_isa.c:312    055A  E09A    add(r0, r1), expect_r16(r0, 0x0FEF),
+tst_isa.c:312    055C  8011  
+tst_isa.c:312    055E  A3C1  
+tst_isa.c:312    0560  FFC9  
+tst_isa.c:312    0562  A0DE  
+tst_isa.c:312    0564  A03F  
+tst_isa.c:313    0566  E89B    sub(r2, r1), expect_r16(r2, 0x8FF7),
+tst_isa.c:313    0568  8909  
+tst_isa.c:313    056A  A9C1  
+tst_isa.c:313    056C  FFC9  
+tst_isa.c:313    056E  A8EE  
+tst_isa.c:313    0570  AA3F  
+tst_isa.c:314    0572  EC96    and(r3, r1), expect_r16(r3, 0x0FF0),
+tst_isa.c:314    0574  8D90  
+tst_isa.c:314    0576  AFC1  
+tst_isa.c:314    0578  FFC9  
+tst_isa.c:314    057A  ACE0  
+tst_isa.c:314    057C  AC3F  
+tst_isa.c:315    057E  F097    or(r4, r1),  expect_r16(r4, 0xFFFF),
+tst_isa.c:315    0580  9201  
+tst_isa.c:315    0582  B001  
+tst_isa.c:315    0584  FFC9  
+tst_isa.c:315    0586  B0FE  
+tst_isa.c:315    0588  B3FF  
+tst_isa.c:316    058A  F495    xor(r5, r1), expect_r16(r5, 0xF00F),
+tst_isa.c:316    058C  96F1  
+tst_isa.c:316    058E  B441  
+tst_isa.c:316    0590  FFC9  
+tst_isa.c:316    0592  B41E  
+tst_isa.c:316    0594  B7C1  
+tst_isa.c:321    0596  A402    li(r1, 1),
+tst_isa.c:322    0598  A806    li(r2, 3),
+tst_isa.c:323    059A  ED1D    mov(r3, r2),
+tst_isa.c:324    059C  F11D    mov(r4, r2),
+tst_isa.c:325    059E  F51D    mov(r5, r2),
+tst_isa.c:327    05A0  5FFF    stc(),
+tst_isa.c:328    05A2  E89A    add(r2, r1), expect_r16(r2, 0x0004),
+tst_isa.c:328    05A4  897C  
+tst_isa.c:328    05A6  A801  
+tst_isa.c:328    05A8  FFC9  
+tst_isa.c:328    05AA  A808  
+tst_isa.c:328    05AC  A801  
+tst_isa.c:329    05AE  E01C    clc(),
+tst_isa.c:330    05B0  E89A    add(r2, r1), expect_r16(r2, 0x0005),
+tst_isa.c:330    05B2  897B  
+tst_isa.c:330    05B4  A801  
+tst_isa.c:330    05B6  FFC9  
+tst_isa.c:330    05B8  A80A  
+tst_isa.c:330    05BA  A801  
+tst_isa.c:331    05BC  5FFF    stc(),
+tst_isa.c:332    05BE  EC98    adc(r3, r1), expect_r16(r3, 0x0005),
+tst_isa.c:332    05C0  8DFB  
+tst_isa.c:332    05C2  AC01  
+tst_isa.c:332    05C4  FFC9  
+tst_isa.c:332    05C6  AC0A  
+tst_isa.c:332    05C8  AC01  
+tst_isa.c:333    05CA  E01C    clc(),
+tst_isa.c:334    05CC  EC98    adc(r3, r1), expect_r16(r3, 0x0006),
+tst_isa.c:334    05CE  8DFA  
+tst_isa.c:334    05D0  AC01  
+tst_isa.c:334    05D2  FFC9  
+tst_isa.c:334    05D4  AC0C  
+tst_isa.c:334    05D6  AC01  
+tst_isa.c:335    05D8  5FFF    stc(),
+tst_isa.c:336    05DA  F09B    sub(r4, r1), expect_r16(r4, 0x0002),
+tst_isa.c:336    05DC  927E  
+tst_isa.c:336    05DE  B001  
+tst_isa.c:336    05E0  FFC9  
+tst_isa.c:336    05E2  B004  
+tst_isa.c:336    05E4  B001  
+tst_isa.c:337    05E6  E01C    clc(),
+tst_isa.c:338    05E8  F09B    sub(r4, r1), expect_r16(r4, 0x0001),
+tst_isa.c:338    05EA  927F  
+tst_isa.c:338    05EC  B001  
+tst_isa.c:338    05EE  FFC9  
+tst_isa.c:338    05F0  B002  
+tst_isa.c:338    05F2  B001  
+tst_isa.c:339    05F4  5FFF    stc(),
+tst_isa.c:340    05F6  F499    sbb(r5, r1), expect_r16(r5, 0x0001),
+tst_isa.c:340    05F8  96FF  
+tst_isa.c:340    05FA  B401  
+tst_isa.c:340    05FC  FFC9  
+tst_isa.c:340    05FE  B402  
+tst_isa.c:340    0600  B401  
+tst_isa.c:341    0602  E01C    clc(),
+tst_isa.c:342    0604  F499    sbb(r5, r1), expect_r16(r5, 0x0000),
+tst_isa.c:342    0606  9680  
+tst_isa.c:342    0608  B401  
+tst_isa.c:342    060A  FFC9  
+tst_isa.c:342    060C  B400  
+tst_isa.c:342    060E  B401  
+tst_isa.c:344    0610  A806    li(r2, 3),
+tst_isa.c:345    0612  ED1D    mov(r3, r2),
+tst_isa.c:346    0614  F11D    mov(r4, r2),
+tst_isa.c:347    0616  F51D    mov(r5, r2),
+tst_isa.c:349    0618  5FFF    stc(),
+tst_isa.c:350    061A  8901    addi(r2, r2, 1), expect_r16(r2, 0x0004),
+tst_isa.c:350    061C  897C  
+tst_isa.c:350    061E  A801  
+tst_isa.c:350    0620  FFC9  
+tst_isa.c:350    0622  A808  
+tst_isa.c:350    0624  A801  
+tst_isa.c:351    0626  E01C    clc(),
+tst_isa.c:352    0628  8901    addi(r2, r2, 1), expect_r16(r2, 0x0005),
+tst_isa.c:352    062A  897B  
+tst_isa.c:352    062C  A801  
+tst_isa.c:352    062E  FFC9  
+tst_isa.c:352    0630  A80A  
+tst_isa.c:352    0632  A801  
+tst_isa.c:354    0634  A406    li(r1, 3),
+tst_isa.c:355    0636  E89D    mov(r2, r1),
+tst_isa.c:356    0638  5FFF    stc(),
+tst_isa.c:357    063A  BCFE    adcz(r1), expect_r16(r1, 0x0004),
+tst_isa.c:357    063C  84FC  
+tst_isa.c:357    063E  A401  
+tst_isa.c:357    0640  FFC9  
+tst_isa.c:357    0642  A408  
+tst_isa.c:357    0644  A401  
+tst_isa.c:358    0646  E01C    clc(),
+tst_isa.c:359    0648  BD7E    adcz(r2), expect_r16(r2, 0x0003),
+tst_isa.c:359    064A  897D  
+tst_isa.c:359    064C  A801  
+tst_isa.c:359    064E  FFC9  
+tst_isa.c:359    0650  A806  
+tst_isa.c:359    0652  A801  
+tst_isa.c:364    0654  A7FE    li(r1, -1),
+tst_isa.c:365    0656  A800    li(r2, 0),
+tst_isa.c:366    0658  AC02    li(r3, 1),
+tst_isa.c:367    065A  E49C    cmp(r1, r1), expect_e(),  expect_le(), expect_ge(), expect_leu(), expect_geu(),
+tst_isa.c:367    065C  FFC9  
+tst_isa.c:367    065E  FFCD  
+tst_isa.c:367    0660  FFC4  
+tst_isa.c:367    0662  FFCB  
+tst_isa.c:367    0664  FFC0  
+tst_isa.c:368    0666  E51C    cmp(r1, r2), expect_ne(), expect_l(),  expect_le(), expect_gu(),  expect_geu(),
+tst_isa.c:368    0668  FFC1  
+tst_isa.c:368    066A  FFCC  
+tst_isa.c:368    066C  FFCD  
+tst_isa.c:368    066E  FFC3  
+tst_isa.c:368    0670  FFC0  
+tst_isa.c:369    0672  E59C    cmp(r1, r3), expect_ne(), expect_l(),  expect_le(), expect_gu(),  expect_geu(),
+tst_isa.c:369    0674  FFC1  
+tst_isa.c:369    0676  FFCC  
+tst_isa.c:369    0678  FFCD  
+tst_isa.c:369    067A  FFC3  
+tst_isa.c:369    067C  FFC0  
+tst_isa.c:370    067E  E89C    cmp(r2, r1), expect_ne(), expect_g(),  expect_ge(), expect_lu(),  expect_leu(),
+tst_isa.c:370    0680  FFC1  
+tst_isa.c:370    0682  FFC5  
+tst_isa.c:370    0684  FFC4  
+tst_isa.c:370    0686  FFC8  
+tst_isa.c:370    0688  FFCB  
+tst_isa.c:371    068A  E91C    cmp(r2, r2), expect_e(),  expect_le(), expect_ge(), expect_leu(), expect_geu(),
+tst_isa.c:371    068C  FFC9  
+tst_isa.c:371    068E  FFCD  
+tst_isa.c:371    0690  FFC4  
+tst_isa.c:371    0692  FFCB  
+tst_isa.c:371    0694  FFC0  
+tst_isa.c:372    0696  E99C    cmp(r2, r3), expect_ne(), expect_l(),  expect_le(), expect_lu(),  expect_leu(),
+tst_isa.c:372    0698  FFC1  
+tst_isa.c:372    069A  FFCC  
+tst_isa.c:372    069C  FFCD  
+tst_isa.c:372    069E  FFC8  
+tst_isa.c:372    06A0  FFCB  
+tst_isa.c:373    06A2  EC9C    cmp(r3, r1), expect_ne(), expect_g(),  expect_ge(), expect_lu(),  expect_leu(),
+tst_isa.c:373    06A4  FFC1  
+tst_isa.c:373    06A6  FFC5  
+tst_isa.c:373    06A8  FFC4  
+tst_isa.c:373    06AA  FFC8  
+tst_isa.c:373    06AC  FFCB  
+tst_isa.c:374    06AE  ED1C    cmp(r3, r2), expect_ne(), expect_g(),  expect_ge(), expect_gu(),  expect_geu(),
+tst_isa.c:374    06B0  FFC1  
+tst_isa.c:374    06B2  FFC5  
+tst_isa.c:374    06B4  FFC4  
+tst_isa.c:374    06B6  FFC3  
+tst_isa.c:374    06B8  FFC0  
+tst_isa.c:375    06BA  ED9C    cmp(r3, r3), expect_e(),  expect_le(), expect_ge(), expect_leu(), expect_geu(),
+tst_isa.c:375    06BC  FFC9  
+tst_isa.c:375    06BE  FFCD  
+tst_isa.c:375    06C0  FFC4  
+tst_isa.c:375    06C2  FFCB  
+tst_isa.c:375    06C4  FFC0  
+tst_isa.c:377    06C6  5CFF    cmpi(r1, -1), expect_e(),  expect_le(), expect_ge(), expect_leu(), expect_geu(),
+tst_isa.c:377    06C8  FFC9  
+tst_isa.c:377    06CA  FFCD  
+tst_isa.c:377    06CC  FFC4  
+tst_isa.c:377    06CE  FFCB  
+tst_isa.c:377    06D0  FFC0  
+tst_isa.c:378    06D2  5C80    cmpi(r1, +0), expect_ne(), expect_l(),  expect_le(), expect_gu(),  expect_geu(),
+tst_isa.c:378    06D4  FFC1  
+tst_isa.c:378    06D6  FFCC  
+tst_isa.c:378    06D8  FFCD  
+tst_isa.c:378    06DA  FFC3  
+tst_isa.c:378    06DC  FFC0  
+tst_isa.c:379    06DE  5C81    cmpi(r1, +1), expect_ne(), expect_l(),  expect_le(), expect_gu(),  expect_geu(),
+tst_isa.c:379    06E0  FFC1  
+tst_isa.c:379    06E2  FFCC  
+tst_isa.c:379    06E4  FFCD  
+tst_isa.c:379    06E6  FFC3  
+tst_isa.c:379    06E8  FFC0  
+tst_isa.c:380    06EA  5D7F    cmpi(r2, -1), expect_ne(), expect_g(),  expect_ge(), expect_lu(),  expect_leu(),
+tst_isa.c:380    06EC  FFC1  
+tst_isa.c:380    06EE  FFC5  
+tst_isa.c:380    06F0  FFC4  
+tst_isa.c:380    06F2  FFC8  
+tst_isa.c:380    06F4  FFCB  
+tst_isa.c:381    06F6  5D00    cmpi(r2, +0), expect_e(),  expect_le(), expect_ge(), expect_leu(), expect_geu(),
+tst_isa.c:381    06F8  FFC9  
+tst_isa.c:381    06FA  FFCD  
+tst_isa.c:381    06FC  FFC4  
+tst_isa.c:381    06FE  FFCB  
+tst_isa.c:381    0700  FFC0  
+tst_isa.c:382    0702  5D01    cmpi(r2, +1), expect_ne(), expect_l(),  expect_le(), expect_lu(),  expect_leu(),
+tst_isa.c:382    0704  FFC1  
+tst_isa.c:382    0706  FFCC  
+tst_isa.c:382    0708  FFCD  
+tst_isa.c:382    070A  FFC8  
+tst_isa.c:382    070C  FFCB  
+tst_isa.c:383    070E  5DFF    cmpi(r3, -1), expect_ne(), expect_g(),  expect_ge(), expect_lu(),  expect_leu(),
+tst_isa.c:383    0710  FFC1  
+tst_isa.c:383    0712  FFC5  
+tst_isa.c:383    0714  FFC4  
+tst_isa.c:383    0716  FFC8  
+tst_isa.c:383    0718  FFCB  
+tst_isa.c:384    071A  5D80    cmpi(r3, +0), expect_ne(), expect_g(),  expect_ge(), expect_gu(),  expect_geu(),
+tst_isa.c:384    071C  FFC1  
+tst_isa.c:384    071E  FFC5  
+tst_isa.c:384    0720  FFC4  
+tst_isa.c:384    0722  FFC3  
+tst_isa.c:384    0724  FFC0  
+tst_isa.c:385    0726  5D81    cmpi(r3, +1), expect_e(),  expect_le(), expect_ge(), expect_leu(), expect_geu(),
+tst_isa.c:385    0728  FFC9  
+tst_isa.c:385    072A  FFCD  
+tst_isa.c:385    072C  FFC4  
+tst_isa.c:385    072E  FFCB  
+tst_isa.c:385    0730  FFC0  
+tst_isa.c:390    0732  A3FE    li(r0, -1),
+tst_isa.c:392    0734  A4CA    li16(r1, 0x8765),
+tst_isa.c:392    0736  A61D  
+tst_isa.c:393    0738  E89D    mov(r2, r1),
+tst_isa.c:395    073A  AC10    li(r3, 8),
+tst_isa.c:396    073C  E593    rl(r1, r3), expect_r16(r1, 0x6587),
+tst_isa.c:396    073E  84F9  
+tst_isa.c:396    0740  A66B  
+tst_isa.c:396    0742  FFC9  
+tst_isa.c:396    0744  A40E  
+tst_isa.c:396    0746  A597  
+tst_isa.c:397    0748  E992    rr(r2, r3), expect_r16(r2, 0x6587),
+tst_isa.c:397    074A  8979  
+tst_isa.c:397    074C  AA6B  
+tst_isa.c:397    074E  FFC9  
+tst_isa.c:397    0750  A80E  
+tst_isa.c:397    0752  A997  
+tst_isa.c:399    0754  AC08    li(r3, 4),
+tst_isa.c:400    0756  E593    rl(r1, r3), expect_r16(r1, 0x5876),
+tst_isa.c:400    0758  848A  
+tst_isa.c:400    075A  A69F  
+tst_isa.c:400    075C  FFC9  
+tst_isa.c:400    075E  A4EC  
+tst_isa.c:400    0760  A561  
+tst_isa.c:401    0762  E992    rr(r2, r3), expect_r16(r2, 0x7658),
+tst_isa.c:401    0764  8928  
+tst_isa.c:401    0766  AA27  
+tst_isa.c:401    0768  FFC9  
+tst_isa.c:401    076A  A8B0  
+tst_isa.c:401    076C  A9D9  
+tst_isa.c:403    076E  E591    sl(r1, r3), expect_r16(r1, 0x8760),
+tst_isa.c:403    0770  84A0  
+tst_isa.c:403    0772  A5E3  
+tst_isa.c:403    0774  FFC9  
+tst_isa.c:403    0776  A4C0  
+tst_isa.c:403    0778  A61D  
+tst_isa.c:404    077A  E990    sr(r2, r3), expect_r16(r2, 0x0765),
+tst_isa.c:404    077C  891B  
+tst_isa.c:404    077E  ABE3  
+tst_isa.c:404    0780  FFC9  
+tst_isa.c:404    0782  A8CA  
+tst_isa.c:404    0784  A81D  
+tst_isa.c:406    0786  B010    li16(r4, 0x8888),
+tst_isa.c:406    0788  B223  
+tst_isa.c:407    078A  F61D    mov(r5, r4),
+tst_isa.c:408    078C  AC02    li(r3, 1),
+tst_isa.c:409    078E  F191    sl(r4, r3), expect_r16(r4, 0x1110),
+tst_isa.c:409    0790  9270  
+tst_isa.c:409    0792  B3BD  
+tst_isa.c:409    0794  FFC9  
+tst_isa.c:409    0796  B020  
+tst_isa.c:409    0798  B045  
+tst_isa.c:410    079A  F590    sr(r5, r3), expect_r16(r5, 0x4444),
+tst_isa.c:410    079C  96BC  
+tst_isa.c:410    079E  B6EF  
+tst_isa.c:410    07A0  FFC9  
+tst_isa.c:410    07A2  B488  
+tst_isa.c:410    07A4  B511  
+tst_isa.c:412    07A6  AC04    li(r3, 2),
+tst_isa.c:413    07A8  F191    sl(r4, r3), expect_r16(r4, 0x4440),
+tst_isa.c:413    07AA  9240  
+tst_isa.c:413    07AC  B2F1  
+tst_isa.c:413    07AE  FFC9  
+tst_isa.c:413    07B0  B080  
+tst_isa.c:413    07B2  B111  
+tst_isa.c:414    07B4  F590    sr(r5, r3), expect_r16(r5, 0x1111),
+tst_isa.c:414    07B6  96EF  
+tst_isa.c:414    07B8  B7BD  
+tst_isa.c:414    07BA  FFC9  
+tst_isa.c:414    07BC  B422  
+tst_isa.c:414    07BE  B445  
+tst_isa.c:416    07C0  A4CA    li16(r1, 0x8765),
+tst_isa.c:416    07C2  A61D  
+tst_isa.c:417    07C4  E89D    mov(r2, r1),
+tst_isa.c:418    07C6  AC08    li(r3, 4),
+tst_isa.c:419    07C8  E594    asr(r1, r3), expect_r16(r1, 0xF876),
+tst_isa.c:419    07CA  848A  
+tst_isa.c:419    07CC  A41F  
+tst_isa.c:419    07CE  FFC9  
+tst_isa.c:419    07D0  A4EC  
+tst_isa.c:419    07D2  A7E1  
+tst_isa.c:420    07D4  E990    sr(r2, r3),  expect_r16(r2, 0x0876),
+tst_isa.c:420    07D6  890A  
+tst_isa.c:420    07D8  ABDF  
+tst_isa.c:420    07DA  FFC9  
+tst_isa.c:420    07DC  A8EC  
+tst_isa.c:420    07DE  A821  
+tst_isa.c:421    07E0  AC10    li(r3, 8),
+tst_isa.c:422    07E2  E594    asr(r1, r3), expect_r16(r1, 0xFFF8),
+tst_isa.c:422    07E4  8488  
+tst_isa.c:422    07E6  A401  
+tst_isa.c:422    07E8  FFC9  
+tst_isa.c:422    07EA  A4F0  
+tst_isa.c:422    07EC  A7FF  
+tst_isa.c:423    07EE  E990    sr(r2, r3),  expect_r16(r2, 0x0008),
+tst_isa.c:423    07F0  8978  
+tst_isa.c:423    07F2  A801  
+tst_isa.c:423    07F4  FFC9  
+tst_isa.c:423    07F6  A810  
+tst_isa.c:423    07F8  A801  
+tst_isa.c:424    07FA  AC04    li(r3, 2),
+tst_isa.c:425    07FC  E594    asr(r1, r3), expect_r16(r1, 0xFFFE),
+tst_isa.c:425    07FE  8482  
+tst_isa.c:425    0800  A401  
+tst_isa.c:425    0802  FFC9  
+tst_isa.c:425    0804  A4FC  
+tst_isa.c:425    0806  A7FF  
+tst_isa.c:426    0808  E990    sr(r2, r3),  expect_r16(r2, 0x0002),
+tst_isa.c:426    080A  897E  
+tst_isa.c:426    080C  A801  
+tst_isa.c:426    080E  FFC9  
+tst_isa.c:426    0810  A804  
+tst_isa.c:426    0812  A801  
+tst_isa.c:427    0814  AC02    li(r3, 1),
+tst_isa.c:428    0816  E594    asr(r1, r3), expect_r16(r1, 0xFFFF),
+tst_isa.c:428    0818  8481  
+tst_isa.c:428    081A  A401  
+tst_isa.c:428    081C  FFC9  
+tst_isa.c:428    081E  A4FE  
+tst_isa.c:428    0820  A7FF  
+tst_isa.c:429    0822  E990    sr(r2, r3),  expect_r16(r2, 0x0001),
+tst_isa.c:429    0824  897F  
+tst_isa.c:429    0826  A801  
+tst_isa.c:429    0828  FFC9  
+tst_isa.c:429    082A  A802  
+tst_isa.c:429    082C  A801  
+tst_isa.c:431    082E  A4CA    li16(r1, 0x8765),
+tst_isa.c:431    0830  A61D  
+tst_isa.c:432    0832  E89D    mov(r2, r1),
+tst_isa.c:433    0834  EC9D    mov(r3, r1),
+tst_isa.c:434    0836  F09D    mov(r4, r1),
+tst_isa.c:435    0838  C489    rli(r1, 4),  expect_r16(r1, 0x7658),
+tst_isa.c:435    083A  84A8  
+tst_isa.c:435    083C  A627  
+tst_isa.c:435    083E  FFC9  
+tst_isa.c:435    0840  A4B0  
+tst_isa.c:435    0842  A5D9  
+tst_isa.c:436    0844  CD09    sli(r2, 4),  expect_r16(r2, 0x7650),
+tst_isa.c:436    0846  8930  
+tst_isa.c:436    0848  AA27  
+tst_isa.c:436    084A  FFC9  
+tst_isa.c:436    084C  A8A0  
+tst_isa.c:436    084E  A9D9  
+tst_isa.c:437    0850  C989    sri(r3, 4),  expect_r16(r3, 0x0876),
+tst_isa.c:437    0852  8D8A  
+tst_isa.c:437    0854  AFDF  
+tst_isa.c:437    0856  FFC9  
+tst_isa.c:437    0858  ACEC  
+tst_isa.c:437    085A  AC21  
+tst_isa.c:438    085C  C209    asri(r4, 4), expect_r16(r4, 0xF876),
+tst_isa.c:438    085E  920A  
+tst_isa.c:438    0860  B01F  
+tst_isa.c:438    0862  FFC9  
+tst_isa.c:438    0864  B0EC  
+tst_isa.c:438    0866  B3E1  
+tst_isa.c:443    0868  A406    li(r1, 3),
+tst_isa.c:444    086A  B40A    li(r5, 5),
+tst_isa.c:445    086C  E6A7    sac(r1, r5, 7), expect_r16(r1, 0x0283),
+tst_isa.c:445    086E  84FD  
+tst_isa.c:445    0870  A7F7  
+tst_isa.c:445    0872  FFC9  
+tst_isa.c:445    0874  A406  
+tst_isa.c:445    0876  A40B  
+tst_isa.c:446    0878  B00E    li(r4, 7),
+tst_isa.c:447    087A  A806    li(r2, 3),
+tst_isa.c:448    087C  F125    sac(r4, r2, 5), expect_r16(r4, 0x0067),
+tst_isa.c:448    087E  9219  
+tst_isa.c:448    0880  B3FF  
+tst_isa.c:448    0882  FFC9  
+tst_isa.c:448    0884  B0CE  
+tst_isa.c:448    0886  B001  
+tst_isa.c:449    0888  A006    li(r0, 3),
+tst_isa.c:450    088A  E025    sac(r0, r0, 5), expect_r16(r0, 0x0063),
+tst_isa.c:450    088C  801D  
+tst_isa.c:450    088E  A3FF  
+tst_isa.c:450    0890  FFC9  
+tst_isa.c:450    0892  A0C6  
+tst_isa.c:450    0894  A001  
+tst_isa.c:451    0896  ACAA    li(r3, 0x55),
+tst_isa.c:452    0898  EC28    sac(r3, r0, 8), expect_r16(r3, 0x6355),
+tst_isa.c:452    089A  8DAB  
+tst_isa.c:452    089C  AE73  
+tst_isa.c:452    089E  FFC9  
+tst_isa.c:452    08A0  ACAA  
+tst_isa.c:452    08A2  AD8D  
+tst_isa.c:453    08A4  A814    li(r2, 10),
+tst_isa.c:454    08A6  B412    li(r5, 9),
+tst_isa.c:455    08A8  EAA3    sac(r2, r5, 3),
+tst_isa.c:456    08AA  EAA1    sac(r2, r5, 1), expect_r16(r2, 0x0064),
+tst_isa.c:456    08AC  891C  
+tst_isa.c:456    08AE  ABFF  
+tst_isa.c:456    08B0  FFC9  
+tst_isa.c:456    08B2  A8C8  
+tst_isa.c:456    08B4  A801  
+tst_isa.c:462    08B6  B402    li(r5, 1),
+tst_isa.c:463    08B8  8782    addi(r1, pc, 2),   // r1 points to expect_e()
+tst_isa.c:464    08BA  E79C    cmp(r1, pc),
+tst_isa.c:465    08BC  FFC9    expect_e(),
+tst_isa.c:466    08BE  96FF    expect_r16(r5, 0x0001),
+tst_isa.c:466    08C0  B401  
+tst_isa.c:466    08C2  FFC9  
+tst_isa.c:466    08C4  B402  
+tst_isa.c:466    08C6  B401  
+tst_isa.c:468    08C8  A800    li(r2, 0),
+tst_isa.c:469    08CA  8780    addi(r1, pc, 0),   // r1 points to next addi()
+tst_isa.c:470    08CC  9C84    addi(pc, r1, 4),   // jump to executed
+tst_isa.c:471    08CE  8901    addi(r2, r2, 1),   // skipped
+tst_isa.c:472    08D0  8902    addi(r2, r2, 2),   // executed
+tst_isa.c:473    08D2  897E    expect_r16(r2, 0x0002),
+tst_isa.c:473    08D4  A801  
+tst_isa.c:473    08D6  FFC9  
+tst_isa.c:473    08D8  A804  
+tst_isa.c:473    08DA  A801  
+tst_isa.c:474    08DC  96FF    expect_r16(r5, 0x0001),
+tst_isa.c:474    08DE  B401  
+tst_isa.c:474    08E0  FFC9  
+tst_isa.c:474    08E2  B402  
+tst_isa.c:474    08E4  B401  
+tst_isa.c:476    08E6  A800    li(r2, 0),
+tst_isa.c:477    08E8  8780    addi(r1, pc, 0),     // r1 points to next addi()
+tst_isa.c:478    08EA  8F82    addi(r3, pc, 2),     // r3 points to skipped addi()
+tst_isa.c:479    08EC  9C87    addi(pc, r1, 6 + 1), // jump to executed and link to skipped
+tst_isa.c:480    08EE  8901    addi(r2, r2, 1),     // skipped
+tst_isa.c:481    08F0  8902    addi(r2, r2, 2),     // executed
+tst_isa.c:482    08F2  897E    expect_r16(r2, 0x0002),
+tst_isa.c:482    08F4  A801  
+tst_isa.c:482    08F6  FFC9  
+tst_isa.c:482    08F8  A804  
+tst_isa.c:482    08FA  A801  
+tst_isa.c:483    08FC  F59C    cmp(r5, r3),
+tst_isa.c:484    08FE  FFC9    expect_e(),
+tst_isa.c:489    0900  9B7E    addi(sp, sp, -2),
+tst_isa.c:490    0902  A200    li(r0, -256),
+tst_isa.c:491    0904  6300    sw(r0, sp, 0),
+tst_isa.c:492    0906  E31D    mov(r0, sp),
+tst_isa.c:493    0908  0700    lb(r1, sp, 0), expect_r16(r1, 0x0000),
+tst_isa.c:493    090A  8480  
+tst_isa.c:493    090C  A401  
+tst_isa.c:493    090E  FFC9  
+tst_isa.c:493    0910  A400  
+tst_isa.c:493    0912  A401  
+tst_isa.c:494    0914  0801    lb(r2, r0, 1), expect_r16(r2, 0x00FF),
+tst_isa.c:494    0916  8901  
+tst_isa.c:494    0918  ABFD  
+tst_isa.c:494    091A  FFC9  
+tst_isa.c:494    091C  A8FE  
+tst_isa.c:494    091E  A803  
+tst_isa.c:495    0920  4701    sb(r1, sp, 1),
+tst_isa.c:496    0922  4800    sb(r2, r0, 0),
+tst_isa.c:497    0924  0700    lb(r1, sp, 0), expect_r16(r1, 0x00FF),
+tst_isa.c:497    0926  8481  
+tst_isa.c:497    0928  A7FD  
+tst_isa.c:497    092A  FFC9  
+tst_isa.c:497    092C  A4FE  
+tst_isa.c:497    092E  A403  
+tst_isa.c:498    0930  0801    lb(r2, r0, 1), expect_r16(r2, 0x0000),
+tst_isa.c:498    0932  8900  
+tst_isa.c:498    0934  A801  
+tst_isa.c:498    0936  FFC9  
+tst_isa.c:498    0938  A800  
+tst_isa.c:498    093A  A801  
+tst_isa.c:499    093C  9B02    addi(sp, sp, 2),
+tst_isa.c:504    093E  07FE    lb(r1, pc, -2), expect_r16(r1, 0x00FE),
+tst_isa.c:504    0940  8482  
+tst_isa.c:504    0942  A7FD  
+tst_isa.c:504    0944  FFC9  
+tst_isa.c:504    0946  A4FC  
+tst_isa.c:504    0948  A403  
+tst_isa.c:505    094A  07FF    lb(r1, pc, -1), expect_r16(r1, 0x0007),
+tst_isa.c:505    094C  84F9  
+tst_isa.c:505    094E  A401  
+tst_isa.c:505    0950  FFC9  
+tst_isa.c:505    0952  A40E  
+tst_isa.c:505    0954  A401  
+tst_isa.c:506    0956  27FE    lw(r1, pc, -2), expect_r16(r1, 0x27FE),
+tst_isa.c:506    0958  8482  
+tst_isa.c:506    095A  A761  
+tst_isa.c:506    095C  FFC9  
+tst_isa.c:506    095E  A4FC  
+tst_isa.c:506    0960  A49F  
+tst_isa.c:507    0962  8380    addi(r0, pc, 0), lwp(r1, r0), expect_r16(r1, 0xE461),
+tst_isa.c:507    0964  E461  
+tst_isa.c:507    0966  849F  
+tst_isa.c:507    0968  A46F  
+tst_isa.c:507    096A  FFC9  
+tst_isa.c:507    096C  A4C2  
+tst_isa.c:507    096E  A791  
+tst_isa.c:508    0970  D801    jal(1), // r5 = address of the following "constant"
+tst_isa.c:509    0972  1234    const16(0x1234),
+tst_isa.c:510    0974  23FC    lw(r0, pc, -4), expect_r16(r0, 0x1234),
+tst_isa.c:510    0976  804C  
+tst_isa.c:510    0978  A3B9  
+tst_isa.c:510    097A  FFC9  
+tst_isa.c:510    097C  A068  
+tst_isa.c:510    097E  A049  
+tst_isa.c:511    0980  A042    li16(r0, 0x4321), sw(r0, pc, -20), lw(r1, pc, -22), expect_r16(r1, 0x4321),
+tst_isa.c:511    0982  A10D  
+tst_isa.c:511    0984  63EC  
+tst_isa.c:511    0986  27EA  
+tst_isa.c:511    0988  84DF  
+tst_isa.c:511    098A  A6F5  
+tst_isa.c:511    098C  FFC9  
+tst_isa.c:511    098E  A442  
+tst_isa.c:511    0990  A50D  
+tst_isa.c:512    0992  EAE1    lwp(r2, r5), expect_r16(r2, 0x4321),
+tst_isa.c:512    0994  895F  
+tst_isa.c:512    0996  AAF5  
+tst_isa.c:512    0998  FFC9  
+tst_isa.c:512    099A  A842  
+tst_isa.c:512    099C  A90D  
+tst_isa.c:513    099E  A868    li16(r2, 0x1234), swp(r2, r5), lwp(r0, r5), expect_r16(r0, 0x1234),
+tst_isa.c:513    09A0  A849  
+tst_isa.c:513    09A2  EAE5  
+tst_isa.c:513    09A4  E2E1  
+tst_isa.c:513    09A6  804C  
+tst_isa.c:513    09A8  A3B9  
+tst_isa.c:513    09AA  FFC9  
+tst_isa.c:513    09AC  A068  
+tst_isa.c:513    09AE  A049  
+tst_isa.c:514    09B0  27C0    lw(r1, pc, -64), expect_r16(r1, 0x1234),
+tst_isa.c:514    09B2  84CC  
+tst_isa.c:514    09B4  A7B9  
+tst_isa.c:514    09B6  FFC9  
+tst_isa.c:514    09B8  A468  
+tst_isa.c:514    09BA  A449  
+tst_isa.c:515    09BC  D801    jal(1), // r5 = address of the following "constant"
+tst_isa.c:516    09BE  1234    const16(0x1234),
+tst_isa.c:517    09C0  9281    addi(r4, r5, 1), // r4 points to "constant's" MSB
+tst_isa.c:518    09C2  EAE0    lbp(r2, r5), expect_r16(r2, 0x0034),
+tst_isa.c:518    09C4  894C  
+tst_isa.c:518    09C6  A801  
+tst_isa.c:518    09C8  FFC9  
+tst_isa.c:518    09CA  A868  
+tst_isa.c:518    09CC  A801  
+tst_isa.c:519    09CE  EE60    lbp(r3, r4), expect_r16(r3, 0x0012),
+tst_isa.c:519    09D0  8DEE  
+tst_isa.c:519    09D2  AC01  
+tst_isa.c:519    09D4  FFC9  
+tst_isa.c:519    09D6  AC24  
+tst_isa.c:519    09D8  AC01  
+tst_isa.c:520    09DA  EEE4    sbp(r3, r5), lwp(r0, r5), expect_r16(r0, 0x1212),
+tst_isa.c:520    09DC  E2E1  
+tst_isa.c:520    09DE  806E  
+tst_isa.c:520    09E0  A3B9  
+tst_isa.c:520    09E2  FFC9  
+tst_isa.c:520    09E4  A024  
+tst_isa.c:520    09E6  A049  
+tst_isa.c:521    09E8  EA64    sbp(r2, r4), lwp(r0, r5), expect_r16(r0, 0x3412),
+tst_isa.c:521    09EA  E2E1  
+tst_isa.c:521    09EC  806E  
+tst_isa.c:521    09EE  A331  
+tst_isa.c:521    09F0  FFC9  
+tst_isa.c:521    09F2  A024  
+tst_isa.c:521    09F4  A0D1  
+tst_isa.c:526    09F6  A000    li(r0, 0),
+tst_isa.c:527    09F8  A400    li(r1, 0),
+tst_isa.c:528    09FA  A9BC    li(r2, 222),
+tst_isa.c:529    09FC  ADB6    li(r3, 0333),
+tst_isa.c:530    09FE  F31D    mov(r4, sp),
+tst_isa.c:531    0A00  B422    pushi16(0xBB11),
+tst_isa.c:531    0A02  B6ED  
+tst_isa.c:531    0A04  F7E7  
+tst_isa.c:532    0A06  B400    pushi16(0xAA00),
+tst_isa.c:532    0A08  B6A9  
+tst_isa.c:532    0A0A  F7E7  
+tst_isa.c:533    0A0C  D817    jal(23),
+tst_isa.c:534    0A0E  8000    expect_r16(r0, 0xAA00),
+tst_isa.c:534    0A10  A159  
+tst_isa.c:534    0A12  FFC9  
+tst_isa.c:534    0A14  A000  
+tst_isa.c:534    0A16  A2A9  
+tst_isa.c:535    0A18  84EF    expect_r16(r1, 0xBB11),
+tst_isa.c:535    0A1A  A515  
+tst_isa.c:535    0A1C  FFC9  
+tst_isa.c:535    0A1E  A422  
+tst_isa.c:535    0A20  A6ED  
+tst_isa.c:536    0A22  8922    expect_r16(r2, 222),
+tst_isa.c:536    0A24  ABFD  
+tst_isa.c:536    0A26  FFC9  
+tst_isa.c:536    0A28  A8BC  
+tst_isa.c:536    0A2A  A803  
+tst_isa.c:537    0A2C  8DA5    expect_r16(r3, 0333),
+tst_isa.c:537    0A2E  AFFD  
+tst_isa.c:537    0A30  FFC9  
+tst_isa.c:537    0A32  ACB6  
+tst_isa.c:537    0A34  AC03  
+tst_isa.c:538    0A36  F31C    cmp(r4, sp), expect_e(),
+tst_isa.c:538    0A38  FFC9  
+tst_isa.c:539    0A3A  BC41    j(16),
+tst_isa.c:540    0A3C  9B78    addi(sp, sp, -8),
+tst_isa.c:541    0A3E  6B06    sw(r2, sp, 6),
+tst_isa.c:542    0A40  6F04    sw(r3, sp, 4),
+tst_isa.c:543    0A42  7302    ss5r(r4),
+tst_isa.c:543    0A44  7700  
+tst_isa.c:544    0A46  2308    lw(r0, sp, 8),
+tst_isa.c:545    0A48  270A    lw(r1, sp, 10),
+tst_isa.c:546    0A4A  EBCF    neg(r2),
+tst_isa.c:547    0A4C  EFCF    neg(r3),
+tst_isa.c:548    0A4E  F3CF    neg(r4),
+tst_isa.c:549    0A50  F7CF    neg(r5),
+tst_isa.c:550    0A52  3302    ls5r(r4),
+tst_isa.c:550    0A54  3700  
+tst_isa.c:551    0A56  2F04    lw(r3, sp, 4),
+tst_isa.c:552    0A58  2B06    lw(r2, sp, 6),
+tst_isa.c:553    0A5A  BB8C    last(12),
+tst_isa.c:560    0A5C  A800    li(r2, FLAGS_BASE + 0), // -16 to keep IRQs unmasked
+tst_isa.c:561    0A5E  E51D    mov(r1, r2),
+tst_isa.c:562    0A60  D3FF    mf2(),
+tst_isa.c:563    0A62  D7FF    m2f(),
+tst_isa.c:564    0A64  E515    xor(r1, r2), rli(r1, 6), sli(r1, 6), expect_z(), expect_r16(r1, 0),
+tst_isa.c:564    0A66  C48D  
+tst_isa.c:564    0A68  CC8D  
+tst_isa.c:564    0A6A  FFC9  
+tst_isa.c:564    0A6C  8480  
+tst_isa.c:564    0A6E  A401  
+tst_isa.c:564    0A70  FFC9  
+tst_isa.c:564    0A72  A400  
+tst_isa.c:564    0A74  A401  
+tst_isa.c:565    0A76  A802    li(r2, FLAGS_BASE + 1),
+tst_isa.c:566    0A78  E51D    mov(r1, r2),
+tst_isa.c:567    0A7A  D3FF    mf2(),
+tst_isa.c:568    0A7C  D7FF    m2f(),
+tst_isa.c:569    0A7E  E515    xor(r1, r2), rli(r1, 6), sli(r1, 6), expect_z(), expect_r16(r1, 0),
+tst_isa.c:569    0A80  C48D  
+tst_isa.c:569    0A82  CC8D  
+tst_isa.c:569    0A84  FFC9  
+tst_isa.c:569    0A86  8480  
+tst_isa.c:569    0A88  A401  
+tst_isa.c:569    0A8A  FFC9  
+tst_isa.c:569    0A8C  A400  
+tst_isa.c:569    0A8E  A401  
+tst_isa.c:570    0A90  A804    li(r2, FLAGS_BASE + 2),
+tst_isa.c:571    0A92  E51D    mov(r1, r2),
+tst_isa.c:572    0A94  D3FF    mf2(),
+tst_isa.c:573    0A96  D7FF    m2f(),
+tst_isa.c:574    0A98  E515    xor(r1, r2), rli(r1, 6), sli(r1, 6), expect_z(), expect_r16(r1, 0),
+tst_isa.c:574    0A9A  C48D  
+tst_isa.c:574    0A9C  CC8D  
+tst_isa.c:574    0A9E  FFC9  
+tst_isa.c:574    0AA0  8480  
+tst_isa.c:574    0AA2  A401  
+tst_isa.c:574    0AA4  FFC9  
+tst_isa.c:574    0AA6  A400  
+tst_isa.c:574    0AA8  A401  
+tst_isa.c:575    0AAA  A808    li(r2, FLAGS_BASE + 4),
+tst_isa.c:576    0AAC  E51D    mov(r1, r2),
+tst_isa.c:577    0AAE  D3FF    mf2(),
+tst_isa.c:578    0AB0  D7FF    m2f(),
+tst_isa.c:579    0AB2  E515    xor(r1, r2), rli(r1, 6), sli(r1, 6), expect_z(), expect_r16(r1, 0),
+tst_isa.c:579    0AB4  C48D  
+tst_isa.c:579    0AB6  CC8D  
+tst_isa.c:579    0AB8  FFC9  
+tst_isa.c:579    0ABA  8480  
+tst_isa.c:579    0ABC  A401  
+tst_isa.c:579    0ABE  FFC9  
+tst_isa.c:579    0AC0  A400  
+tst_isa.c:579    0AC2  A401  
+tst_isa.c:580    0AC4  A810    li(r2, FLAGS_BASE + 8),
+tst_isa.c:581    0AC6  E51D    mov(r1, r2),
+tst_isa.c:582    0AC8  D3FF    mf2(),
+tst_isa.c:583    0ACA  D7FF    m2f(),
+tst_isa.c:584    0ACC  E515    xor(r1, r2), rli(r1, 6), sli(r1, 6), expect_z(), expect_r16(r1, 0),
+tst_isa.c:584    0ACE  C48D  
+tst_isa.c:584    0AD0  CC8D  
+tst_isa.c:584    0AD2  FFC9  
+tst_isa.c:584    0AD4  8480  
+tst_isa.c:584    0AD6  A401  
+tst_isa.c:584    0AD8  FFC9  
+tst_isa.c:584    0ADA  A400  
+tst_isa.c:584    0ADC  A401  
+tst_isa.c:585    0ADE  A81E    li(r2, FLAGS_BASE + 15),
+tst_isa.c:586    0AE0  E51D    mov(r1, r2),
+tst_isa.c:587    0AE2  D3FF    mf2(),
+tst_isa.c:588    0AE4  D7FF    m2f(),
+tst_isa.c:589    0AE6  E515    xor(r1, r2), rli(r1, 6), sli(r1, 6), expect_z(), expect_r16(r1, 0),
+tst_isa.c:589    0AE8  C48D  
+tst_isa.c:589    0AEA  CC8D  
+tst_isa.c:589    0AEC  FFC9  
+tst_isa.c:589    0AEE  8480  
+tst_isa.c:589    0AF0  A401  
+tst_isa.c:589    0AF2  FFC9  
+tst_isa.c:589    0AF4  A400  
+tst_isa.c:589    0AF6  A401  
+tst_isa.c:595    0AF8  A006    li(r0, 3),
+tst_isa.c:596    0AFA  A500    li(r1, 0x80),
+tst_isa.c:597    0AFC  E41E    msr(r0, r1), // code selector 3 (which covers PC range 0xC000 to 0xFFFF)
+tst_isa.c:599    0AFE  8780    addi(r1, pc, 0),
+tst_isa.c:602    0B00  8484    addi16(r1, (isrs_src_start - isrs_src_start_base) * 2),
+tst_isa.c:602    0B02  A43F  
+tst_isa.c:603    0B04  A8D0    li16(r2, START_SP), // r2 = dest addr in data space
+tst_isa.c:603    0B06  A8FF  
+tst_isa.c:604    0B08  AC18    li(r3, isrs_src_end - isrs_src_start),
+tst_isa.c:606    0B0A  E0E1      lwp(r0, r1),
+tst_isa.c:607    0B0C  6100      sw(r0, r2, 0),
+tst_isa.c:608    0B0E  8482      addi(r1, r1, 2),
+tst_isa.c:609    0B10  8902      addi(r2, r2, 2),
+tst_isa.c:610    0B12  8DFF      addi(r3, r3, -1),
+tst_isa.c:611    0B14  FE89      jnz_label(isr_neg5_copy)
+tst_isa.c:615    0B16  9BE9    swi(isr_neg12_src - isrs_src_end),
+tst_isa.c:616    0B18  805F    expect_r16(r0, 0x4321),
+tst_isa.c:616    0B1A  A2F5  
+tst_isa.c:616    0B1C  FFC9  
+tst_isa.c:616    0B1E  A042  
+tst_isa.c:616    0B20  A10D  
+tst_isa.c:617    0B22  1881    andi(r1, 1), expect_z(), // expecting interrupts disabled
+tst_isa.c:617    0B24  FFC9  
+tst_isa.c:619    0B26  8B83    addi(r2, pc, 2 + /*ints enabled*/1), swi(isr_neg5_src - isrs_src_end),
+tst_isa.c:619    0B28  9BF7  
+tst_isa.c:620    0B2A  9BE9    swi(isr_neg12_src - isrs_src_end),
+tst_isa.c:621    0B2C  805F    expect_r16(r0, 0x4321),
+tst_isa.c:621    0B2E  A2F5  
+tst_isa.c:621    0B30  FFC9  
+tst_isa.c:621    0B32  A042  
+tst_isa.c:621    0B34  A10D  
+tst_isa.c:622    0B36  1881    andi(r1, 1), expect_nz(), // expecting interrupts enabled
+tst_isa.c:622    0B38  FFC1  
+tst_isa.c:624    0B3A  8B82    addi(r2, pc, 2 + /*ints enabled*/0), swi(isr_neg5_src - isrs_src_end),
+tst_isa.c:624    0B3C  9BF7  
+tst_isa.c:625    0B3E  9BE9    swi(isr_neg12_src - isrs_src_end),
+tst_isa.c:626    0B40  805F    expect_r16(r0, 0x4321),
+tst_isa.c:626    0B42  A2F5  
+tst_isa.c:626    0B44  FFC9  
+tst_isa.c:626    0B46  A042  
+tst_isa.c:626    0B48  A10D  
+tst_isa.c:627    0B4A  1881    andi(r1, 1), expect_z(), // expecting interrupts disabled
+tst_isa.c:627    0B4C  FFC9  
+tst_isa.c:639    0B4E  9B7C    addi(sp, sp, -2 * 2),
+tst_isa.c:644    0B50  A800    li(r2, FLAGS_BASE), mf2(), push(r0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:644    0B52  D3FF  
+tst_isa.c:644    0B54  E3E7  
+tst_isa.c:644    0B56  D7FF  
+tst_isa.c:644    0B58  190F  
+tst_isa.c:644    0B5A  FFC9  
+tst_isa.c:645    0B5C  A800    li(r2, FLAGS_BASE), mf2(), pushi(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:645    0B5E  D3FF  
+tst_isa.c:645    0B60  7F80  
+tst_isa.c:645    0B62  D7FF  
+tst_isa.c:645    0B64  190F  
+tst_isa.c:645    0B66  FFC9  
+tst_isa.c:646    0B68  A800    li(r2, FLAGS_BASE), mf2(), pop(r0), pop_(100,r0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:646    0B6A  D3FF  
+tst_isa.c:646    0B6C  E3E3  
+tst_isa.c:646    0B6E  E3E3  
+tst_isa.c:646    0B70  D7FF  
+tst_isa.c:646    0B72  190F  
+tst_isa.c:646    0B74  FFC9  
+tst_isa.c:647    0B76  A800    li(r2, FLAGS_BASE), mf2(), lb(r0, sp, 0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:647    0B78  D3FF  
+tst_isa.c:647    0B7A  0300  
+tst_isa.c:647    0B7C  D7FF  
+tst_isa.c:647    0B7E  190F  
+tst_isa.c:647    0B80  FFC9  
+tst_isa.c:648    0B82  A800    li(r2, FLAGS_BASE), mf2(), sb(r0, sp, 0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:648    0B84  D3FF  
+tst_isa.c:648    0B86  4300  
+tst_isa.c:648    0B88  D7FF  
+tst_isa.c:648    0B8A  190F  
+tst_isa.c:648    0B8C  FFC9  
+tst_isa.c:649    0B8E  A800    li(r2, FLAGS_BASE), mf2(), lw(r0, sp, 0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:649    0B90  D3FF  
+tst_isa.c:649    0B92  2300  
+tst_isa.c:649    0B94  D7FF  
+tst_isa.c:649    0B96  190F  
+tst_isa.c:649    0B98  FFC9  
+tst_isa.c:650    0B9A  A800    li(r2, FLAGS_BASE), mf2(), sw(r0, sp, 0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:650    0B9C  D3FF  
+tst_isa.c:650    0B9E  6300  
+tst_isa.c:650    0BA0  D7FF  
+tst_isa.c:650    0BA2  190F  
+tst_isa.c:650    0BA4  FFC9  
+tst_isa.c:651    0BA6  A800    li(r2, FLAGS_BASE), mf2(), li_(100,r0, 0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:651    0BA8  D3FF  
+tst_isa.c:651    0BAA  A000  
+tst_isa.c:651    0BAC  D7FF  
+tst_isa.c:651    0BAE  190F  
+tst_isa.c:651    0BB0  FFC9  
+tst_isa.c:652    0BB2  A800    li(r2, FLAGS_BASE), mf2(), lurpc(r0, 0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:652    0BB4  D3FF  
+tst_isa.c:652    0BB6  C000  
+tst_isa.c:652    0BB8  D7FF  
+tst_isa.c:652    0BBA  190F  
+tst_isa.c:652    0BBC  FFC9  
+tst_isa.c:653    0BBE  A800    li(r2, FLAGS_BASE), mf2(), mov(r0, r1), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:653    0BC0  D3FF  
+tst_isa.c:653    0BC2  E09D  
+tst_isa.c:653    0BC4  D7FF  
+tst_isa.c:653    0BC6  190F  
+tst_isa.c:653    0BC8  FFC9  
+tst_isa.c:654    0BCA  A800    li(r2, FLAGS_BASE), addi(r5, pc, 4), mf2(), last(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:654    0BCC  9784  
+tst_isa.c:654    0BCE  D3FF  
+tst_isa.c:654    0BD0  BB80  
+tst_isa.c:654    0BD2  D7FF  
+tst_isa.c:654    0BD4  190F  
+tst_isa.c:654    0BD6  FFC9  
+tst_isa.c:655    0BD8  A800    li(r2, FLAGS_BASE), mf2(), zxtb(r2), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:655    0BDA  D3FF  
+tst_isa.c:655    0BDC  EB8E  
+tst_isa.c:655    0BDE  D7FF  
+tst_isa.c:655    0BE0  190F  
+tst_isa.c:655    0BE2  FFC9  
+tst_isa.c:656    0BE4  A800    li(r2, FLAGS_BASE), mf2(), sxtb(r2), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:656    0BE6  D3FF  
+tst_isa.c:656    0BE8  EBCE  
+tst_isa.c:656    0BEA  D7FF  
+tst_isa.c:656    0BEC  190F  
+tst_isa.c:656    0BEE  FFC9  
+tst_isa.c:657    0BF0  A800    li(r2, FLAGS_BASE), mf2(), cpl(r2), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:657    0BF2  D3FF  
+tst_isa.c:657    0BF4  EB8F  
+tst_isa.c:657    0BF6  D7FF  
+tst_isa.c:657    0BF8  190F  
+tst_isa.c:657    0BFA  FFC9  
+tst_isa.c:658    0BFC  A800    li(r2, FLAGS_BASE), mf2(), addi(sp, sp, 0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:658    0BFE  D3FF  
+tst_isa.c:658    0C00  9B00  
+tst_isa.c:658    0C02  D7FF  
+tst_isa.c:658    0C04  190F  
+tst_isa.c:658    0C06  FFC9  
+tst_isa.c:659    0C08  A800    li(r2, FLAGS_BASE), mf2(), mov(r0, sp), addi(sp, r0, 0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:659    0C0A  D3FF  
+tst_isa.c:659    0C0C  E31D  
+tst_isa.c:659    0C0E  9800  
+tst_isa.c:659    0C10  D7FF  
+tst_isa.c:659    0C12  190F  
+tst_isa.c:659    0C14  FFC9  
+tst_isa.c:660    0C16  A800    li(r2, FLAGS_BASE), addi(r5, pc, 4), mf2(), addi_(100,pc, r5, 0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:660    0C18  9784  
+tst_isa.c:660    0C1A  D3FF  
+tst_isa.c:660    0C1C  9E80  
+tst_isa.c:660    0C1E  D7FF  
+tst_isa.c:660    0C20  190F  
+tst_isa.c:660    0C22  FFC9  
+tst_isa.c:661    0C24  A800    li(r2, FLAGS_BASE), addi(r5, pc, 4), mf2(), addi_(100,pc, r5, 1), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:661    0C26  9784  
+tst_isa.c:661    0C28  D3FF  
+tst_isa.c:661    0C2A  9E81  
+tst_isa.c:661    0C2C  D7FF  
+tst_isa.c:661    0C2E  190F  
+tst_isa.c:661    0C30  FFC9  
+tst_isa.c:662    0C32  A800    li(r2, FLAGS_BASE), mf2(), addu(sp, 0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:662    0C34  D3FF  
+tst_isa.c:662    0C36  B801  
+tst_isa.c:662    0C38  D7FF  
+tst_isa.c:662    0C3A  190F  
+tst_isa.c:662    0C3C  FFC9  
+tst_isa.c:663    0C3E  A800    li(r2, FLAGS_BASE), mf2(), jc(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:663    0C40  D3FF  
+tst_isa.c:663    0C42  E000  
+tst_isa.c:663    0C44  D7FF  
+tst_isa.c:663    0C46  190F  
+tst_isa.c:663    0C48  FFC9  
+tst_isa.c:664    0C4A  A800    li(r2, FLAGS_BASE), mf2(), jz(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:664    0C4C  D3FF  
+tst_isa.c:664    0C4E  E001  
+tst_isa.c:664    0C50  D7FF  
+tst_isa.c:664    0C52  190F  
+tst_isa.c:664    0C54  FFC9  
+tst_isa.c:665    0C56  A800    li(r2, FLAGS_BASE), mf2(), js(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:665    0C58  D3FF  
+tst_isa.c:665    0C5A  E002  
+tst_isa.c:665    0C5C  D7FF  
+tst_isa.c:665    0C5E  190F  
+tst_isa.c:665    0C60  FFC9  
+tst_isa.c:666    0C62  A800    li(r2, FLAGS_BASE), mf2(), jo(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:666    0C64  D3FF  
+tst_isa.c:666    0C66  E006  
+tst_isa.c:666    0C68  D7FF  
+tst_isa.c:666    0C6A  190F  
+tst_isa.c:666    0C6C  FFC9  
+tst_isa.c:667    0C6E  A800    li(r2, FLAGS_BASE), mf2(), jleu(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:667    0C70  D3FF  
+tst_isa.c:667    0C72  E003  
+tst_isa.c:667    0C74  D7FF  
+tst_isa.c:667    0C76  190F  
+tst_isa.c:667    0C78  FFC9  
+tst_isa.c:668    0C7A  A800    li(r2, FLAGS_BASE), mf2(), jl(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:668    0C7C  D3FF  
+tst_isa.c:668    0C7E  E004  
+tst_isa.c:668    0C80  D7FF  
+tst_isa.c:668    0C82  190F  
+tst_isa.c:668    0C84  FFC9  
+tst_isa.c:669    0C86  A800    li(r2, FLAGS_BASE), mf2(), jle(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:669    0C88  D3FF  
+tst_isa.c:669    0C8A  E005  
+tst_isa.c:669    0C8C  D7FF  
+tst_isa.c:669    0C8E  190F  
+tst_isa.c:669    0C90  FFC9  
+tst_isa.c:670    0C92  A800    li(r2, FLAGS_BASE), mf2(), jnc(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:670    0C94  D3FF  
+tst_isa.c:670    0C96  E008  
+tst_isa.c:670    0C98  D7FF  
+tst_isa.c:670    0C9A  190F  
+tst_isa.c:670    0C9C  FFC9  
+tst_isa.c:671    0C9E  A800    li(r2, FLAGS_BASE), mf2(), jnz(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:671    0CA0  D3FF  
+tst_isa.c:671    0CA2  E009  
+tst_isa.c:671    0CA4  D7FF  
+tst_isa.c:671    0CA6  190F  
+tst_isa.c:671    0CA8  FFC9  
+tst_isa.c:672    0CAA  A800    li(r2, FLAGS_BASE), mf2(), jns(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:672    0CAC  D3FF  
+tst_isa.c:672    0CAE  E00A  
+tst_isa.c:672    0CB0  D7FF  
+tst_isa.c:672    0CB2  190F  
+tst_isa.c:672    0CB4  FFC9  
+tst_isa.c:673    0CB6  A800    li(r2, FLAGS_BASE), mf2(), jno(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:673    0CB8  D3FF  
+tst_isa.c:673    0CBA  E007  
+tst_isa.c:673    0CBC  D7FF  
+tst_isa.c:673    0CBE  190F  
+tst_isa.c:673    0CC0  FFC9  
+tst_isa.c:674    0CC2  A800    li(r2, FLAGS_BASE), mf2(), jgu(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:674    0CC4  D3FF  
+tst_isa.c:674    0CC6  E00B  
+tst_isa.c:674    0CC8  D7FF  
+tst_isa.c:674    0CCA  190F  
+tst_isa.c:674    0CCC  FFC9  
+tst_isa.c:675    0CCE  A800    li(r2, FLAGS_BASE), mf2(), jge(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:675    0CD0  D3FF  
+tst_isa.c:675    0CD2  E00C  
+tst_isa.c:675    0CD4  D7FF  
+tst_isa.c:675    0CD6  190F  
+tst_isa.c:675    0CD8  FFC9  
+tst_isa.c:676    0CDA  A800    li(r2, FLAGS_BASE), mf2(), jg(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:676    0CDC  D3FF  
+tst_isa.c:676    0CDE  E00D  
+tst_isa.c:676    0CE0  D7FF  
+tst_isa.c:676    0CE2  190F  
+tst_isa.c:676    0CE4  FFC9  
+tst_isa.c:677    0CE6  A800    li(r2, FLAGS_BASE), mf2(), j(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:677    0CE8  D3FF  
+tst_isa.c:677    0CEA  BC01  
+tst_isa.c:677    0CEC  D7FF  
+tst_isa.c:677    0CEE  190F  
+tst_isa.c:677    0CF0  FFC9  
+tst_isa.c:678    0CF2  A800    li(r2, FLAGS_BASE), mf2(), jal(0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:678    0CF4  D3FF  
+tst_isa.c:678    0CF6  D800  
+tst_isa.c:678    0CF8  D7FF  
+tst_isa.c:678    0CFA  190F  
+tst_isa.c:678    0CFC  FFC9  
+tst_isa.c:679    0CFE  A800    li(r2, FLAGS_BASE), li_(100,r0, 4), mf2(), mrs(r1, r0), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:679    0D00  A008  
+tst_isa.c:679    0D02  D3FF  
+tst_isa.c:679    0D04  E41F  
+tst_isa.c:679    0D06  D7FF  
+tst_isa.c:679    0D08  190F  
+tst_isa.c:679    0D0A  FFC9  
+tst_isa.c:680    0D0C  A800    li(r2, FLAGS_BASE), li_(100,r0, 4), mf2(), msr(r0, r1), m2f(), andi(r2, 15), expect_z(),
+tst_isa.c:680    0D0E  A008  
+tst_isa.c:680    0D10  D3FF  
+tst_isa.c:680    0D12  E41E  
+tst_isa.c:680    0D14  D7FF  
+tst_isa.c:680    0D16  190F  
+tst_isa.c:680    0D18  FFC9  
+tst_isa.c:681    0D1A  A800    li(r2, FLAGS_BASE), addi(r5, pc, 6 + /*ints enabled*/0), mf2(), mov(r2, r5),
+tst_isa.c:681    0D1C  9786  
+tst_isa.c:681    0D1E  D3FF  
+tst_isa.c:681    0D20  EA9D  
+tst_isa.c:682    0D22  9BF7      swi(isr_neg5_src - isrs_src_end),
+tst_isa.c:683    0D24  E11D      mov(r0, r2), m2f(), andi(r0, 15), expect_z(), andi_(100,r2, 15), expect_z_(101),
+tst_isa.c:683    0D26  D7FF  
+tst_isa.c:683    0D28  180F  
+tst_isa.c:683    0D2A  FFC9  
+tst_isa.c:683    0D2C  190F  
+tst_isa.c:683    0D2E  FFC9  
+tst_isa.c:689    0D30  A81E    li(r2, FLAGS_BASE), mf2(), push(r0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:689    0D32  D3FF  
+tst_isa.c:689    0D34  E3E7  
+tst_isa.c:689    0D36  D7FF  
+tst_isa.c:689    0D38  190F  
+tst_isa.c:689    0D3A  8971  
+tst_isa.c:689    0D3C  FFC9  
+tst_isa.c:690    0D3E  A81E    li(r2, FLAGS_BASE), mf2(), pushi(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:690    0D40  D3FF  
+tst_isa.c:690    0D42  7F80  
+tst_isa.c:690    0D44  D7FF  
+tst_isa.c:690    0D46  190F  
+tst_isa.c:690    0D48  8971  
+tst_isa.c:690    0D4A  FFC9  
+tst_isa.c:691    0D4C  A81E    li(r2, FLAGS_BASE), mf2(), pop(r0), pop_(100,r0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:691    0D4E  D3FF  
+tst_isa.c:691    0D50  E3E3  
+tst_isa.c:691    0D52  E3E3  
+tst_isa.c:691    0D54  D7FF  
+tst_isa.c:691    0D56  190F  
+tst_isa.c:691    0D58  8971  
+tst_isa.c:691    0D5A  FFC9  
+tst_isa.c:692    0D5C  A81E    li(r2, FLAGS_BASE), mf2(), lb(r0, sp, 0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:692    0D5E  D3FF  
+tst_isa.c:692    0D60  0300  
+tst_isa.c:692    0D62  D7FF  
+tst_isa.c:692    0D64  190F  
+tst_isa.c:692    0D66  8971  
+tst_isa.c:692    0D68  FFC9  
+tst_isa.c:693    0D6A  A81E    li(r2, FLAGS_BASE), mf2(), sb(r0, sp, 0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:693    0D6C  D3FF  
+tst_isa.c:693    0D6E  4300  
+tst_isa.c:693    0D70  D7FF  
+tst_isa.c:693    0D72  190F  
+tst_isa.c:693    0D74  8971  
+tst_isa.c:693    0D76  FFC9  
+tst_isa.c:694    0D78  A81E    li(r2, FLAGS_BASE), mf2(), lw(r0, sp, 0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:694    0D7A  D3FF  
+tst_isa.c:694    0D7C  2300  
+tst_isa.c:694    0D7E  D7FF  
+tst_isa.c:694    0D80  190F  
+tst_isa.c:694    0D82  8971  
+tst_isa.c:694    0D84  FFC9  
+tst_isa.c:695    0D86  A81E    li(r2, FLAGS_BASE), mf2(), sw(r0, sp, 0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:695    0D88  D3FF  
+tst_isa.c:695    0D8A  6300  
+tst_isa.c:695    0D8C  D7FF  
+tst_isa.c:695    0D8E  190F  
+tst_isa.c:695    0D90  8971  
+tst_isa.c:695    0D92  FFC9  
+tst_isa.c:696    0D94  A81E    li(r2, FLAGS_BASE), mf2(), li_(100,r0, 0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:696    0D96  D3FF  
+tst_isa.c:696    0D98  A000  
+tst_isa.c:696    0D9A  D7FF  
+tst_isa.c:696    0D9C  190F  
+tst_isa.c:696    0D9E  8971  
+tst_isa.c:696    0DA0  FFC9  
+tst_isa.c:697    0DA2  A81E    li(r2, FLAGS_BASE), mf2(), lurpc(r0, 0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:697    0DA4  D3FF  
+tst_isa.c:697    0DA6  C000  
+tst_isa.c:697    0DA8  D7FF  
+tst_isa.c:697    0DAA  190F  
+tst_isa.c:697    0DAC  8971  
+tst_isa.c:697    0DAE  FFC9  
+tst_isa.c:698    0DB0  A81E    li(r2, FLAGS_BASE), mf2(), mov(r0, r1), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:698    0DB2  D3FF  
+tst_isa.c:698    0DB4  E09D  
+tst_isa.c:698    0DB6  D7FF  
+tst_isa.c:698    0DB8  190F  
+tst_isa.c:698    0DBA  8971  
+tst_isa.c:698    0DBC  FFC9  
+tst_isa.c:699    0DBE  A81E    li(r2, FLAGS_BASE), addi(r5, pc, 4), mf2(), last(0), m2f(), andi(r2, 15), addi_(100,r2, r2, -15), expect_z(),
+tst_isa.c:699    0DC0  9784  
+tst_isa.c:699    0DC2  D3FF  
+tst_isa.c:699    0DC4  BB80  
+tst_isa.c:699    0DC6  D7FF  
+tst_isa.c:699    0DC8  190F  
+tst_isa.c:699    0DCA  8971  
+tst_isa.c:699    0DCC  FFC9  
+tst_isa.c:700    0DCE  A81E    li(r2, FLAGS_BASE), mf2(), zxtb(r2), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:700    0DD0  D3FF  
+tst_isa.c:700    0DD2  EB8E  
+tst_isa.c:700    0DD4  D7FF  
+tst_isa.c:700    0DD6  190F  
+tst_isa.c:700    0DD8  8971  
+tst_isa.c:700    0DDA  FFC9  
+tst_isa.c:701    0DDC  A81E    li(r2, FLAGS_BASE), mf2(), sxtb(r2), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:701    0DDE  D3FF  
+tst_isa.c:701    0DE0  EBCE  
+tst_isa.c:701    0DE2  D7FF  
+tst_isa.c:701    0DE4  190F  
+tst_isa.c:701    0DE6  8971  
+tst_isa.c:701    0DE8  FFC9  
+tst_isa.c:702    0DEA  A81E    li(r2, FLAGS_BASE), mf2(), cpl(r2), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:702    0DEC  D3FF  
+tst_isa.c:702    0DEE  EB8F  
+tst_isa.c:702    0DF0  D7FF  
+tst_isa.c:702    0DF2  190F  
+tst_isa.c:702    0DF4  8971  
+tst_isa.c:702    0DF6  FFC9  
+tst_isa.c:703    0DF8  A81E    li(r2, FLAGS_BASE), mf2(), addi(sp, sp, 0), m2f(), andi(r2, 15), addi_(100,r2, r2, -15), expect_z(),
+tst_isa.c:703    0DFA  D3FF  
+tst_isa.c:703    0DFC  9B00  
+tst_isa.c:703    0DFE  D7FF  
+tst_isa.c:703    0E00  190F  
+tst_isa.c:703    0E02  8971  
+tst_isa.c:703    0E04  FFC9  
+tst_isa.c:704    0E06  A81E    li(r2, FLAGS_BASE), mf2(), mov(r0, sp), addi(sp, r0, 0), m2f(), andi(r2, 15), addi_(100,r2, r2, -15), expect_z(),
+tst_isa.c:704    0E08  D3FF  
+tst_isa.c:704    0E0A  E31D  
+tst_isa.c:704    0E0C  9800  
+tst_isa.c:704    0E0E  D7FF  
+tst_isa.c:704    0E10  190F  
+tst_isa.c:704    0E12  8971  
+tst_isa.c:704    0E14  FFC9  
+tst_isa.c:705    0E16  A81E    li(r2, FLAGS_BASE), addi(r5, pc, 4), mf2(), addi_(100,pc, r5, 0), m2f(), andi(r2, 15), addi_(101,r2, r2, -15), expect_z(),
+tst_isa.c:705    0E18  9784  
+tst_isa.c:705    0E1A  D3FF  
+tst_isa.c:705    0E1C  9E80  
+tst_isa.c:705    0E1E  D7FF  
+tst_isa.c:705    0E20  190F  
+tst_isa.c:705    0E22  8971  
+tst_isa.c:705    0E24  FFC9  
+tst_isa.c:706    0E26  A81E    li(r2, FLAGS_BASE), addi(r5, pc, 4), mf2(), addi_(100,pc, r5, 1), m2f(), andi(r2, 15), addi_(101,r2, r2, -15), expect_z(),
+tst_isa.c:706    0E28  9784  
+tst_isa.c:706    0E2A  D3FF  
+tst_isa.c:706    0E2C  9E81  
+tst_isa.c:706    0E2E  D7FF  
+tst_isa.c:706    0E30  190F  
+tst_isa.c:706    0E32  8971  
+tst_isa.c:706    0E34  FFC9  
+tst_isa.c:707    0E36  A81E    li(r2, FLAGS_BASE), mf2(), addu(sp, 0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:707    0E38  D3FF  
+tst_isa.c:707    0E3A  B801  
+tst_isa.c:707    0E3C  D7FF  
+tst_isa.c:707    0E3E  190F  
+tst_isa.c:707    0E40  8971  
+tst_isa.c:707    0E42  FFC9  
+tst_isa.c:708    0E44  A81E    li(r2, FLAGS_BASE), mf2(), jc(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:708    0E46  D3FF  
+tst_isa.c:708    0E48  E000  
+tst_isa.c:708    0E4A  D7FF  
+tst_isa.c:708    0E4C  190F  
+tst_isa.c:708    0E4E  8971  
+tst_isa.c:708    0E50  FFC9  
+tst_isa.c:709    0E52  A81E    li(r2, FLAGS_BASE), mf2(), jz(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:709    0E54  D3FF  
+tst_isa.c:709    0E56  E001  
+tst_isa.c:709    0E58  D7FF  
+tst_isa.c:709    0E5A  190F  
+tst_isa.c:709    0E5C  8971  
+tst_isa.c:709    0E5E  FFC9  
+tst_isa.c:710    0E60  A81E    li(r2, FLAGS_BASE), mf2(), js(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:710    0E62  D3FF  
+tst_isa.c:710    0E64  E002  
+tst_isa.c:710    0E66  D7FF  
+tst_isa.c:710    0E68  190F  
+tst_isa.c:710    0E6A  8971  
+tst_isa.c:710    0E6C  FFC9  
+tst_isa.c:711    0E6E  A81E    li(r2, FLAGS_BASE), mf2(), jo(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:711    0E70  D3FF  
+tst_isa.c:711    0E72  E006  
+tst_isa.c:711    0E74  D7FF  
+tst_isa.c:711    0E76  190F  
+tst_isa.c:711    0E78  8971  
+tst_isa.c:711    0E7A  FFC9  
+tst_isa.c:712    0E7C  A81E    li(r2, FLAGS_BASE), mf2(), jleu(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:712    0E7E  D3FF  
+tst_isa.c:712    0E80  E003  
+tst_isa.c:712    0E82  D7FF  
+tst_isa.c:712    0E84  190F  
+tst_isa.c:712    0E86  8971  
+tst_isa.c:712    0E88  FFC9  
+tst_isa.c:713    0E8A  A81E    li(r2, FLAGS_BASE), mf2(), jl(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:713    0E8C  D3FF  
+tst_isa.c:713    0E8E  E004  
+tst_isa.c:713    0E90  D7FF  
+tst_isa.c:713    0E92  190F  
+tst_isa.c:713    0E94  8971  
+tst_isa.c:713    0E96  FFC9  
+tst_isa.c:714    0E98  A81E    li(r2, FLAGS_BASE), mf2(), jle(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:714    0E9A  D3FF  
+tst_isa.c:714    0E9C  E005  
+tst_isa.c:714    0E9E  D7FF  
+tst_isa.c:714    0EA0  190F  
+tst_isa.c:714    0EA2  8971  
+tst_isa.c:714    0EA4  FFC9  
+tst_isa.c:715    0EA6  A81E    li(r2, FLAGS_BASE), mf2(), jnc(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:715    0EA8  D3FF  
+tst_isa.c:715    0EAA  E008  
+tst_isa.c:715    0EAC  D7FF  
+tst_isa.c:715    0EAE  190F  
+tst_isa.c:715    0EB0  8971  
+tst_isa.c:715    0EB2  FFC9  
+tst_isa.c:716    0EB4  A81E    li(r2, FLAGS_BASE), mf2(), jnz(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:716    0EB6  D3FF  
+tst_isa.c:716    0EB8  E009  
+tst_isa.c:716    0EBA  D7FF  
+tst_isa.c:716    0EBC  190F  
+tst_isa.c:716    0EBE  8971  
+tst_isa.c:716    0EC0  FFC9  
+tst_isa.c:717    0EC2  A81E    li(r2, FLAGS_BASE), mf2(), jns(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:717    0EC4  D3FF  
+tst_isa.c:717    0EC6  E00A  
+tst_isa.c:717    0EC8  D7FF  
+tst_isa.c:717    0ECA  190F  
+tst_isa.c:717    0ECC  8971  
+tst_isa.c:717    0ECE  FFC9  
+tst_isa.c:718    0ED0  A81E    li(r2, FLAGS_BASE), mf2(), jno(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:718    0ED2  D3FF  
+tst_isa.c:718    0ED4  E007  
+tst_isa.c:718    0ED6  D7FF  
+tst_isa.c:718    0ED8  190F  
+tst_isa.c:718    0EDA  8971  
+tst_isa.c:718    0EDC  FFC9  
+tst_isa.c:719    0EDE  A81E    li(r2, FLAGS_BASE), mf2(), jgu(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:719    0EE0  D3FF  
+tst_isa.c:719    0EE2  E00B  
+tst_isa.c:719    0EE4  D7FF  
+tst_isa.c:719    0EE6  190F  
+tst_isa.c:719    0EE8  8971  
+tst_isa.c:719    0EEA  FFC9  
+tst_isa.c:720    0EEC  A81E    li(r2, FLAGS_BASE), mf2(), jge(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:720    0EEE  D3FF  
+tst_isa.c:720    0EF0  E00C  
+tst_isa.c:720    0EF2  D7FF  
+tst_isa.c:720    0EF4  190F  
+tst_isa.c:720    0EF6  8971  
+tst_isa.c:720    0EF8  FFC9  
+tst_isa.c:721    0EFA  A81E    li(r2, FLAGS_BASE), mf2(), jg(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:721    0EFC  D3FF  
+tst_isa.c:721    0EFE  E00D  
+tst_isa.c:721    0F00  D7FF  
+tst_isa.c:721    0F02  190F  
+tst_isa.c:721    0F04  8971  
+tst_isa.c:721    0F06  FFC9  
+tst_isa.c:722    0F08  A81E    li(r2, FLAGS_BASE), mf2(), j(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:722    0F0A  D3FF  
+tst_isa.c:722    0F0C  BC01  
+tst_isa.c:722    0F0E  D7FF  
+tst_isa.c:722    0F10  190F  
+tst_isa.c:722    0F12  8971  
+tst_isa.c:722    0F14  FFC9  
+tst_isa.c:723    0F16  A81E    li(r2, FLAGS_BASE), mf2(), jal(0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:723    0F18  D3FF  
+tst_isa.c:723    0F1A  D800  
+tst_isa.c:723    0F1C  D7FF  
+tst_isa.c:723    0F1E  190F  
+tst_isa.c:723    0F20  8971  
+tst_isa.c:723    0F22  FFC9  
+tst_isa.c:724    0F24  A81E    li(r2, FLAGS_BASE), li_(100,r0, 4), mf2(), mrs(r1, r0), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:724    0F26  A008  
+tst_isa.c:724    0F28  D3FF  
+tst_isa.c:724    0F2A  E41F  
+tst_isa.c:724    0F2C  D7FF  
+tst_isa.c:724    0F2E  190F  
+tst_isa.c:724    0F30  8971  
+tst_isa.c:724    0F32  FFC9  
+tst_isa.c:725    0F34  A81E    li(r2, FLAGS_BASE), li_(100,r0, 4), mf2(), msr(r0, r1), m2f(), andi(r2, 15), addi(r2, r2, -15), expect_z(),
+tst_isa.c:725    0F36  A008  
+tst_isa.c:725    0F38  D3FF  
+tst_isa.c:725    0F3A  E41E  
+tst_isa.c:725    0F3C  D7FF  
+tst_isa.c:725    0F3E  190F  
+tst_isa.c:725    0F40  8971  
+tst_isa.c:725    0F42  FFC9  
+tst_isa.c:726    0F44  A81E    li(r2, FLAGS_BASE), addi(r5, pc, 6 + /*ints enabled*/0), mf2(), mov(r2, r5),
+tst_isa.c:726    0F46  9786  
+tst_isa.c:726    0F48  D3FF  
+tst_isa.c:726    0F4A  EA9D  
+tst_isa.c:727    0F4C  9BF7      swi(isr_neg5_src - isrs_src_end),
+tst_isa.c:728    0F4E  E11D      mov(r0, r2), m2f(), andi(r0, 15), addi(r0, r0, -15), expect_z(), andi_(100,r2, 15), addi_(101,r2, r2, -15), expect_z_(102),
+tst_isa.c:728    0F50  D7FF  
+tst_isa.c:728    0F52  180F  
+tst_isa.c:728    0F54  8071  
+tst_isa.c:728    0F56  FFC9  
+tst_isa.c:728    0F58  190F  
+tst_isa.c:728    0F5A  8971  
+tst_isa.c:728    0F5C  FFC9  
+tst_isa.c:731    0F5E  9B04    addi(sp, sp, 2 * 2),
+tst_isa.c:747    0F60  A002    li(r0, 1),
+tst_isa.c:748    0F62  A400    li(r1, 0),
+tst_isa.c:749    0F64  AFFE    li(r3, -1),
+tst_isa.c:750    0F66  7FFF    pushi(-1),
+tst_isa.c:751    0F68  7F81    pushi(1),
+tst_isa.c:752    0F6A  7F80    pushi(0),
+tst_isa.c:754    0F6C  E016    and(r0, r0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:754    0F6E  FFC6  
+tst_isa.c:754    0F70  FFC0  
+tst_isa.c:754    0F72  FFC2  
+tst_isa.c:754    0F74  FFC1  
+tst_isa.c:755    0F76  E196    and(r0, r3), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:755    0F78  FFC6  
+tst_isa.c:755    0F7A  FFC0  
+tst_isa.c:755    0F7C  FFC2  
+tst_isa.c:755    0F7E  FFC1  
+tst_isa.c:756    0F80  E496    and(r1, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:756    0F82  FFC6  
+tst_isa.c:756    0F84  FFC0  
+tst_isa.c:756    0F86  FFC2  
+tst_isa.c:756    0F88  FFC9  
+tst_isa.c:757    0F8A  E416    and(r1, r0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:757    0F8C  FFC6  
+tst_isa.c:757    0F8E  FFC0  
+tst_isa.c:757    0F90  FFC2  
+tst_isa.c:757    0F92  FFC9  
+tst_isa.c:758    0F94  E596    and(r1, r3), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:758    0F96  FFC6  
+tst_isa.c:758    0F98  FFC0  
+tst_isa.c:758    0F9A  FFC2  
+tst_isa.c:758    0F9C  FFC9  
+tst_isa.c:759    0F9E  ED96    and(r3, r3), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:759    0FA0  FFC6  
+tst_isa.c:759    0FA2  FFC0  
+tst_isa.c:759    0FA4  FFCA  
+tst_isa.c:759    0FA6  FFC1  
+tst_isa.c:760    0FA8  1801    andi(r0, 1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:760    0FAA  FFC6  
+tst_isa.c:760    0FAC  FFC0  
+tst_isa.c:760    0FAE  FFC2  
+tst_isa.c:760    0FB0  FFC1  
+tst_isa.c:761    0FB2  1880    andi(r1, 0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:761    0FB4  FFC6  
+tst_isa.c:761    0FB6  FFC0  
+tst_isa.c:761    0FB8  FFC2  
+tst_isa.c:761    0FBA  FFC9  
+tst_isa.c:762    0FBC  1881    andi(r1, 1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:762    0FBE  FFC6  
+tst_isa.c:762    0FC0  FFC0  
+tst_isa.c:762    0FC2  FFC2  
+tst_isa.c:762    0FC4  FFC9  
+tst_isa.c:763    0FC6  E017    or(r0, r0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:763    0FC8  FFC6  
+tst_isa.c:763    0FCA  FFC0  
+tst_isa.c:763    0FCC  FFC2  
+tst_isa.c:763    0FCE  FFC1  
+tst_isa.c:764    0FD0  E097    or(r0, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:764    0FD2  FFC6  
+tst_isa.c:764    0FD4  FFC0  
+tst_isa.c:764    0FD6  FFC2  
+tst_isa.c:764    0FD8  FFC1  
+tst_isa.c:765    0FDA  E497    or(r1, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:765    0FDC  FFC6  
+tst_isa.c:765    0FDE  FFC0  
+tst_isa.c:765    0FE0  FFC2  
+tst_isa.c:765    0FE2  FFC9  
+tst_isa.c:766    0FE4  ED97    or(r3, r3), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:766    0FE6  FFC6  
+tst_isa.c:766    0FE8  FFC0  
+tst_isa.c:766    0FEA  FFCA  
+tst_isa.c:766    0FEC  FFC1  
+tst_isa.c:767    0FEE  EC17    or(r3, r0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:767    0FF0  FFC6  
+tst_isa.c:767    0FF2  FFC0  
+tst_isa.c:767    0FF4  FFCA  
+tst_isa.c:767    0FF6  FFC1  
+tst_isa.c:768    0FF8  EC97    or(r3, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:768    0FFA  FFC6  
+tst_isa.c:768    0FFC  FFC0  
+tst_isa.c:768    0FFE  FFCA  
+tst_isa.c:768    1000  FFC1  
+tst_isa.c:769    1002  1C01    ori(r0, 1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:769    1004  FFC6  
+tst_isa.c:769    1006  FFC0  
+tst_isa.c:769    1008  FFC2  
+tst_isa.c:769    100A  FFC1  
+tst_isa.c:770    100C  1C00    ori(r0, 0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:770    100E  FFC6  
+tst_isa.c:770    1010  FFC0  
+tst_isa.c:770    1012  FFC2  
+tst_isa.c:770    1014  FFC1  
+tst_isa.c:771    1016  1C80    ori(r1, 0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:771    1018  FFC6  
+tst_isa.c:771    101A  FFC0  
+tst_isa.c:771    101C  FFC2  
+tst_isa.c:771    101E  FFC9  
+tst_isa.c:772    1020  1D80    ori(r3, 0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:772    1022  FFC6  
+tst_isa.c:772    1024  FFC0  
+tst_isa.c:772    1026  FFCA  
+tst_isa.c:772    1028  FFC1  
+tst_isa.c:773    102A  1D81    ori(r3, 1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:773    102C  FFC6  
+tst_isa.c:773    102E  FFC0  
+tst_isa.c:773    1030  FFCA  
+tst_isa.c:773    1032  FFC1  
+tst_isa.c:774    1034  E095    xor(r0, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:774    1036  FFC6  
+tst_isa.c:774    1038  FFC0  
+tst_isa.c:774    103A  FFC2  
+tst_isa.c:774    103C  FFC1  
+tst_isa.c:775    103E  E495    xor(r1, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:775    1040  FFC6  
+tst_isa.c:775    1042  FFC0  
+tst_isa.c:775    1044  FFC2  
+tst_isa.c:775    1046  FFC9  
+tst_isa.c:776    1048  EC95    xor(r3, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:776    104A  FFC6  
+tst_isa.c:776    104C  FFC0  
+tst_isa.c:776    104E  FFCA  
+tst_isa.c:776    1050  FFC1  
+tst_isa.c:777    1052  EC15    xor(r3, r0), xor_(100,r3, r0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:777    1054  EC15  
+tst_isa.c:777    1056  FFC6  
+tst_isa.c:777    1058  FFC0  
+tst_isa.c:777    105A  FFCA  
+tst_isa.c:777    105C  FFC1  
+tst_isa.c:778    105E  E195    xor(r0, r3), xor_(100,r0, r3), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:778    1060  E195  
+tst_isa.c:778    1062  FFC6  
+tst_isa.c:778    1064  FFC0  
+tst_isa.c:778    1066  FFC2  
+tst_isa.c:778    1068  FFC1  
+tst_isa.c:779    106A  5800    xori(r0, 0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:779    106C  FFC6  
+tst_isa.c:779    106E  FFC0  
+tst_isa.c:779    1070  FFC2  
+tst_isa.c:779    1072  FFC1  
+tst_isa.c:780    1074  5880    xori(r1, 0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:780    1076  FFC6  
+tst_isa.c:780    1078  FFC0  
+tst_isa.c:780    107A  FFC2  
+tst_isa.c:780    107C  FFC9  
+tst_isa.c:781    107E  5980    xori(r3, 0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:781    1080  FFC6  
+tst_isa.c:781    1082  FFC0  
+tst_isa.c:781    1084  FFCA  
+tst_isa.c:781    1086  FFC1  
+tst_isa.c:782    1088  5801    xori(r0, 1), xori_(100,r0, 1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:782    108A  5801  
+tst_isa.c:782    108C  FFC6  
+tst_isa.c:782    108E  FFC0  
+tst_isa.c:782    1090  FFC2  
+tst_isa.c:782    1092  FFC1  
+tst_isa.c:783    1094  5981    xori(r3, 1), xori_(100,r3, 1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:783    1096  5981  
+tst_isa.c:783    1098  FFC6  
+tst_isa.c:783    109A  FFC0  
+tst_isa.c:783    109C  FFCA  
+tst_isa.c:783    109E  FFC1  
+tst_isa.c:785    10A0  E092    rr(r0, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:785    10A2  FFC6  
+tst_isa.c:785    10A4  FFC0  
+tst_isa.c:785    10A6  FFC2  
+tst_isa.c:785    10A8  FFC1  
+tst_isa.c:786    10AA  EC92    rr(r3, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:786    10AC  FFC6  
+tst_isa.c:786    10AE  FFC0  
+tst_isa.c:786    10B0  FFCA  
+tst_isa.c:786    10B2  FFC1  
+tst_isa.c:787    10B4  E492    rr(r1, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:787    10B6  FFC6  
+tst_isa.c:787    10B8  FFC0  
+tst_isa.c:787    10BA  FFC2  
+tst_isa.c:787    10BC  FFC9  
+tst_isa.c:788    10BE  E412    rr(r1, r0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:788    10C0  FFC6  
+tst_isa.c:788    10C2  FFC0  
+tst_isa.c:788    10C4  FFC2  
+tst_isa.c:788    10C6  FFC9  
+tst_isa.c:789    10C8  E592    rr(r1, r3), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:789    10CA  FFC6  
+tst_isa.c:789    10CC  FFC0  
+tst_isa.c:789    10CE  FFC2  
+tst_isa.c:789    10D0  FFC9  
+tst_isa.c:790    10D2  E093    rl(r0, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:790    10D4  FFC6  
+tst_isa.c:790    10D6  FFC0  
+tst_isa.c:790    10D8  FFC2  
+tst_isa.c:790    10DA  FFC1  
+tst_isa.c:791    10DC  EC93    rl(r3, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:791    10DE  FFC6  
+tst_isa.c:791    10E0  FFC0  
+tst_isa.c:791    10E2  FFCA  
+tst_isa.c:791    10E4  FFC1  
+tst_isa.c:792    10E6  E493    rl(r1, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:792    10E8  FFC6  
+tst_isa.c:792    10EA  FFC0  
+tst_isa.c:792    10EC  FFC2  
+tst_isa.c:792    10EE  FFC9  
+tst_isa.c:793    10F0  E413    rl(r1, r0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:793    10F2  FFC6  
+tst_isa.c:793    10F4  FFC0  
+tst_isa.c:793    10F6  FFC2  
+tst_isa.c:793    10F8  FFC9  
+tst_isa.c:794    10FA  E593    rl(r1, r3), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:794    10FC  FFC6  
+tst_isa.c:794    10FE  FFC0  
+tst_isa.c:794    1100  FFC2  
+tst_isa.c:794    1102  FFC9  
+tst_isa.c:795    1104  E090    sr(r0, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:795    1106  FFC6  
+tst_isa.c:795    1108  FFC0  
+tst_isa.c:795    110A  FFC2  
+tst_isa.c:795    110C  FFC1  
+tst_isa.c:796    110E  EC90    sr(r3, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:796    1110  FFC6  
+tst_isa.c:796    1112  FFC0  
+tst_isa.c:796    1114  FFCA  
+tst_isa.c:796    1116  FFC1  
+tst_isa.c:797    1118  E490    sr(r1, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:797    111A  FFC6  
+tst_isa.c:797    111C  FFC0  
+tst_isa.c:797    111E  FFC2  
+tst_isa.c:797    1120  FFC9  
+tst_isa.c:798    1122  E410    sr(r1, r0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:798    1124  FFC6  
+tst_isa.c:798    1126  FFC0  
+tst_isa.c:798    1128  FFC2  
+tst_isa.c:798    112A  FFC9  
+tst_isa.c:799    112C  E590    sr(r1, r3), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:799    112E  FFC6  
+tst_isa.c:799    1130  FFC0  
+tst_isa.c:799    1132  FFC2  
+tst_isa.c:799    1134  FFC9  
+tst_isa.c:800    1136  E091    sl(r0, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:800    1138  FFC6  
+tst_isa.c:800    113A  FFC0  
+tst_isa.c:800    113C  FFC2  
+tst_isa.c:800    113E  FFC1  
+tst_isa.c:801    1140  EC91    sl(r3, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:801    1142  FFC6  
+tst_isa.c:801    1144  FFC0  
+tst_isa.c:801    1146  FFCA  
+tst_isa.c:801    1148  FFC1  
+tst_isa.c:802    114A  E491    sl(r1, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:802    114C  FFC6  
+tst_isa.c:802    114E  FFC0  
+tst_isa.c:802    1150  FFC2  
+tst_isa.c:802    1152  FFC9  
+tst_isa.c:803    1154  E411    sl(r1, r0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:803    1156  FFC6  
+tst_isa.c:803    1158  FFC0  
+tst_isa.c:803    115A  FFC2  
+tst_isa.c:803    115C  FFC9  
+tst_isa.c:804    115E  E591    sl(r1, r3), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:804    1160  FFC6  
+tst_isa.c:804    1162  FFC0  
+tst_isa.c:804    1164  FFC2  
+tst_isa.c:804    1166  FFC9  
+tst_isa.c:805    1168  E094    asr(r0, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:805    116A  FFC6  
+tst_isa.c:805    116C  FFC0  
+tst_isa.c:805    116E  FFC2  
+tst_isa.c:805    1170  FFC1  
+tst_isa.c:806    1172  EC94    asr(r3, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:806    1174  FFC6  
+tst_isa.c:806    1176  FFC0  
+tst_isa.c:806    1178  FFCA  
+tst_isa.c:806    117A  FFC1  
+tst_isa.c:807    117C  E494    asr(r1, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:807    117E  FFC6  
+tst_isa.c:807    1180  FFC0  
+tst_isa.c:807    1182  FFC2  
+tst_isa.c:807    1184  FFC9  
+tst_isa.c:808    1186  E414    asr(r1, r0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:808    1188  FFC6  
+tst_isa.c:808    118A  FFC0  
+tst_isa.c:808    118C  FFC2  
+tst_isa.c:808    118E  FFC9  
+tst_isa.c:809    1190  E594    asr(r1, r3), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:809    1192  FFC6  
+tst_isa.c:809    1194  FFC0  
+tst_isa.c:809    1196  FFC2  
+tst_isa.c:809    1198  FFC9  
+tst_isa.c:810    119A  EC14    asr(r3, r0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:810    119C  FFC6  
+tst_isa.c:810    119E  FFC0  
+tst_isa.c:810    11A0  FFCA  
+tst_isa.c:810    11A2  FFC1  
+tst_isa.c:811    11A4  ED94    asr(r3, r3), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:811    11A6  FFC6  
+tst_isa.c:811    11A8  FFC0  
+tst_isa.c:811    11AA  FFCA  
+tst_isa.c:811    11AC  FFC1  
+tst_isa.c:812    11AE  E191    sl(r0, r3), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:812    11B0  FFC6  
+tst_isa.c:812    11B2  FFC0  
+tst_isa.c:812    11B4  FFCA  
+tst_isa.c:812    11B6  FFC1  
+tst_isa.c:813    11B8  E190    sr(r0, r3), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:813    11BA  FFC6  
+tst_isa.c:813    11BC  FFC0  
+tst_isa.c:813    11BE  FFC2  
+tst_isa.c:813    11C0  FFC1  
+tst_isa.c:814    11C2  CC85    sli(r1, 2), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:814    11C4  FFC6  
+tst_isa.c:814    11C6  FFC0  
+tst_isa.c:814    11C8  FFC2  
+tst_isa.c:814    11CA  FFC9  
+tst_isa.c:815    11CC  CC1F    sli(r0, 15), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:815    11CE  FFC6  
+tst_isa.c:815    11D0  FFC0  
+tst_isa.c:815    11D2  FFCA  
+tst_isa.c:815    11D4  FFC1  
+tst_isa.c:816    11D6  C81F    sri(r0, 15), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:816    11D8  FFC6  
+tst_isa.c:816    11DA  FFC0  
+tst_isa.c:816    11DC  FFC2  
+tst_isa.c:816    11DE  FFC1  
+tst_isa.c:817    11E0  C883    sri(r1, 1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:817    11E2  FFC6  
+tst_isa.c:817    11E4  FFC0  
+tst_isa.c:817    11E6  FFC2  
+tst_isa.c:817    11E8  FFC9  
+tst_isa.c:818    11EA  C083    asri(r1, 1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:818    11EC  FFC6  
+tst_isa.c:818    11EE  FFC0  
+tst_isa.c:818    11F0  FFC2  
+tst_isa.c:818    11F2  FFC9  
+tst_isa.c:819    11F4  C183    asri(r3, 1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:819    11F6  FFC6  
+tst_isa.c:819    11F8  FFC0  
+tst_isa.c:819    11FA  FFCA  
+tst_isa.c:819    11FC  FFC1  
+tst_isa.c:820    11FE  C19F    asri(r3, 15), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:820    1200  FFC6  
+tst_isa.c:820    1202  FFC0  
+tst_isa.c:820    1204  FFCA  
+tst_isa.c:820    1206  FFC1  
+tst_isa.c:821    1208  C483    rli(r1, 1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:821    120A  FFC6  
+tst_isa.c:821    120C  FFC0  
+tst_isa.c:821    120E  FFC2  
+tst_isa.c:821    1210  FFC9  
+tst_isa.c:822    1212  C41F    rli(r0, -1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:822    1214  FFC6  
+tst_isa.c:822    1216  FFC0  
+tst_isa.c:822    1218  FFCA  
+tst_isa.c:822    121A  FFC1  
+tst_isa.c:823    121C  C403    rli(r0, 1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:823    121E  FFC6  
+tst_isa.c:823    1220  FFC0  
+tst_isa.c:823    1222  FFC2  
+tst_isa.c:823    1224  FFC1  
+tst_isa.c:825    1226  B0FE    li16(r4, 0x7FFF),
+tst_isa.c:825    1228  B1FF  
+tst_isa.c:826    122A  9601    addi(r5, r4, 1),
+tst_isa.c:827    122C  E3CF    neg(r0), expect_no(), expect_c(), expect_s(), expect_nz(), neg_(100,r0),
+tst_isa.c:827    122E  FFC6  
+tst_isa.c:827    1230  FFC8  
+tst_isa.c:827    1232  FFCA  
+tst_isa.c:827    1234  FFC1  
+tst_isa.c:827    1236  E3CF  
+tst_isa.c:828    1238  E7CF    neg(r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:828    123A  FFC6  
+tst_isa.c:828    123C  FFC0  
+tst_isa.c:828    123E  FFC2  
+tst_isa.c:828    1240  FFC9  
+tst_isa.c:829    1242  EFCF    neg(r3), expect_no(), expect_c(), expect_ns(), expect_nz(), neg_(100,r3),
+tst_isa.c:829    1244  FFC6  
+tst_isa.c:829    1246  FFC8  
+tst_isa.c:829    1248  FFC2  
+tst_isa.c:829    124A  FFC1  
+tst_isa.c:829    124C  EFCF  
+tst_isa.c:830    124E  F3CF    neg(r4), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:830    1250  FFC6  
+tst_isa.c:830    1252  FFC8  
+tst_isa.c:830    1254  FFCA  
+tst_isa.c:830    1256  FFC1  
+tst_isa.c:831    1258  F3CF    neg(r4), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:831    125A  FFC6  
+tst_isa.c:831    125C  FFC8  
+tst_isa.c:831    125E  FFC2  
+tst_isa.c:831    1260  FFC1  
+tst_isa.c:832    1262  F7CF    neg(r5), expect_o(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:832    1264  FFC7  
+tst_isa.c:832    1266  FFC8  
+tst_isa.c:832    1268  FFCA  
+tst_isa.c:832    126A  FFC1  
+tst_isa.c:834    126C  E01C    clc(),
+tst_isa.c:835    126E  BC7E    adcz(r0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:835    1270  FFC6  
+tst_isa.c:835    1272  FFC0  
+tst_isa.c:835    1274  FFC2  
+tst_isa.c:835    1276  FFC1  
+tst_isa.c:836    1278  BCFE    adcz(r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:836    127A  FFC6  
+tst_isa.c:836    127C  FFC0  
+tst_isa.c:836    127E  FFC2  
+tst_isa.c:836    1280  FFC9  
+tst_isa.c:837    1282  BDFE    adcz(r3), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:837    1284  FFC6  
+tst_isa.c:837    1286  FFC0  
+tst_isa.c:837    1288  FFCA  
+tst_isa.c:837    128A  FFC1  
+tst_isa.c:838    128C  5FFF    stc(), adcz(r0), expect_no(), expect_nc(), expect_ns(), expect_nz(), addi(r0, r0, -1),
+tst_isa.c:838    128E  BC7E  
+tst_isa.c:838    1290  FFC6  
+tst_isa.c:838    1292  FFC0  
+tst_isa.c:838    1294  FFC2  
+tst_isa.c:838    1296  FFC1  
+tst_isa.c:838    1298  807F  
+tst_isa.c:839    129A  5FFF    stc(), adcz(r1), expect_no(), expect_nc(), expect_ns(), expect_nz(), addi(r1, r1, -1),
+tst_isa.c:839    129C  BCFE  
+tst_isa.c:839    129E  FFC6  
+tst_isa.c:839    12A0  FFC0  
+tst_isa.c:839    12A2  FFC2  
+tst_isa.c:839    12A4  FFC1  
+tst_isa.c:839    12A6  84FF  
+tst_isa.c:840    12A8  5FFF    stc(), adcz(r3), expect_no(), expect_c(), expect_ns(), expect_z(), addi(r3, r3, -1),
+tst_isa.c:840    12AA  BDFE  
+tst_isa.c:840    12AC  FFC6  
+tst_isa.c:840    12AE  FFC8  
+tst_isa.c:840    12B0  FFC2  
+tst_isa.c:840    12B2  FFC9  
+tst_isa.c:840    12B4  8DFF  
+tst_isa.c:842    12B6  807F    expect_r16(r0, 1),
+tst_isa.c:842    12B8  A001  
+tst_isa.c:842    12BA  FFC9  
+tst_isa.c:842    12BC  A002  
+tst_isa.c:842    12BE  A001  
+tst_isa.c:843    12C0  8480    expect_r16(r1, 0),
+tst_isa.c:843    12C2  A401  
+tst_isa.c:843    12C4  FFC9  
+tst_isa.c:843    12C6  A400  
+tst_isa.c:843    12C8  A401  
+tst_isa.c:844    12CA  8D81    expect_r16(r3, -1),
+tst_isa.c:844    12CC  AC01  
+tst_isa.c:844    12CE  FFC9  
+tst_isa.c:844    12D0  ACFE  
+tst_isa.c:844    12D2  AFFF  
+tst_isa.c:845    12D4  9201    expect_r16(r4, 0x7FFF),
+tst_isa.c:845    12D6  B201  
+tst_isa.c:845    12D8  FFC9  
+tst_isa.c:845    12DA  B0FE  
+tst_isa.c:845    12DC  B1FF  
+tst_isa.c:846    12DE  9680    expect_r16(r5, 0x8000),
+tst_isa.c:846    12E0  B601  
+tst_isa.c:846    12E2  FFC9  
+tst_isa.c:846    12E4  B400  
+tst_isa.c:846    12E6  B601  
+tst_isa.c:848    12E8  A800    li(r2, 0), addu(r2, 0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:848    12EA  A801  
+tst_isa.c:848    12EC  FFC6  
+tst_isa.c:848    12EE  FFC0  
+tst_isa.c:848    12F0  FFC2  
+tst_isa.c:848    12F2  FFC9  
+tst_isa.c:849    12F4  A800    li(r2, 0), addu(r2, 1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:849    12F6  A803  
+tst_isa.c:849    12F8  FFC6  
+tst_isa.c:849    12FA  FFC0  
+tst_isa.c:849    12FC  FFC2  
+tst_isa.c:849    12FE  FFC1  
+tst_isa.c:850    1300  A8FE    li(r2, 0x7F), addu(r2, 0x1FF), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:850    1302  ABFF  
+tst_isa.c:850    1304  FFC6  
+tst_isa.c:850    1306  FFC0  
+tst_isa.c:850    1308  FFCA  
+tst_isa.c:850    130A  FFC1  
+tst_isa.c:851    130C  A900    li(r2, 0x80), addu(r2, 0x1FF), expect_no(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:851    130E  ABFF  
+tst_isa.c:851    1310  FFC6  
+tst_isa.c:851    1312  FFC8  
+tst_isa.c:851    1314  FFC2  
+tst_isa.c:851    1316  FFC9  
+tst_isa.c:852    1318  A800    li16(r2, 0x8000), addu(r2, 0x100), expect_o(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:852    131A  AA01  
+tst_isa.c:852    131C  AA01  
+tst_isa.c:852    131E  FFC7  
+tst_isa.c:852    1320  FFC8  
+tst_isa.c:852    1322  FFC2  
+tst_isa.c:852    1324  FFC9  
+tst_isa.c:854    1326  A800    li(r2, 0), sac(r2, r2, 1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:854    1328  E921  
+tst_isa.c:854    132A  FFC6  
+tst_isa.c:854    132C  FFC0  
+tst_isa.c:854    132E  FFC2  
+tst_isa.c:854    1330  FFC9  
+tst_isa.c:855    1332  A802    li(r2, 1), sac(r2, r2, 15), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:855    1334  E92F  
+tst_isa.c:855    1336  FFC6  
+tst_isa.c:855    1338  FFC0  
+tst_isa.c:855    133A  FFCA  
+tst_isa.c:855    133C  FFC1  
+tst_isa.c:856    133E  A802    li(r2, 1), li16(r5, 0x7FFF), sac(r2, r5, 1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:856    1340  B4FE  
+tst_isa.c:856    1342  B5FF  
+tst_isa.c:856    1344  EAA1  
+tst_isa.c:856    1346  FFC6  
+tst_isa.c:856    1348  FFC0  
+tst_isa.c:856    134A  FFCA  
+tst_isa.c:856    134C  FFC1  
+tst_isa.c:857    134E  A804    li(r2, 2), li16(r5, 0x7FFF), sac(r2, r5, 1), expect_no(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:857    1350  B4FE  
+tst_isa.c:857    1352  B5FF  
+tst_isa.c:857    1354  EAA1  
+tst_isa.c:857    1356  FFC6  
+tst_isa.c:857    1358  FFC8  
+tst_isa.c:857    135A  FFC2  
+tst_isa.c:857    135C  FFC9  
+tst_isa.c:858    135E  A800    li16(r2, 0x8000), li16_(100,101,r5, 0x4000), sac(r2, r5, 1), expect_o(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:858    1360  AA01  
+tst_isa.c:858    1362  B400  
+tst_isa.c:858    1364  B501  
+tst_isa.c:858    1366  EAA1  
+tst_isa.c:858    1368  FFC7  
+tst_isa.c:858    136A  FFC8  
+tst_isa.c:858    136C  FFC2  
+tst_isa.c:858    136E  FFC9  
+tst_isa.c:860    1370  A800    li(r2, 0), add(r2, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:860    1372  E89A  
+tst_isa.c:860    1374  FFC6  
+tst_isa.c:860    1376  FFC0  
+tst_isa.c:860    1378  FFC2  
+tst_isa.c:860    137A  FFC9  
+tst_isa.c:861    137C  A800    li(r2, 0), add(r2, r0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:861    137E  E81A  
+tst_isa.c:861    1380  FFC6  
+tst_isa.c:861    1382  FFC0  
+tst_isa.c:861    1384  FFC2  
+tst_isa.c:861    1386  FFC1  
+tst_isa.c:862    1388  A800    li(r2, 0), add(r2, r3), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:862    138A  E99A  
+tst_isa.c:862    138C  FFC6  
+tst_isa.c:862    138E  FFC0  
+tst_isa.c:862    1390  FFCA  
+tst_isa.c:862    1392  FFC1  
+tst_isa.c:863    1394  A8FE    li16(r2, 0x7FFF), add(r2, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:863    1396  A9FF  
+tst_isa.c:863    1398  E89A  
+tst_isa.c:863    139A  FFC6  
+tst_isa.c:863    139C  FFC0  
+tst_isa.c:863    139E  FFC2  
+tst_isa.c:863    13A0  FFC1  
+tst_isa.c:864    13A2  A8FE    li16(r2, 0x7FFF), add(r2, r0), expect_o(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:864    13A4  A9FF  
+tst_isa.c:864    13A6  E81A  
+tst_isa.c:864    13A8  FFC7  
+tst_isa.c:864    13AA  FFC0  
+tst_isa.c:864    13AC  FFCA  
+tst_isa.c:864    13AE  FFC1  
+tst_isa.c:865    13B0  A8FE    li16(r2, 0x7FFF), add(r2, r3), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:865    13B2  A9FF  
+tst_isa.c:865    13B4  E99A  
+tst_isa.c:865    13B6  FFC6  
+tst_isa.c:865    13B8  FFC8  
+tst_isa.c:865    13BA  FFC2  
+tst_isa.c:865    13BC  FFC1  
+tst_isa.c:866    13BE  A800    li16(r2, 0x8000), add(r2, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:866    13C0  AA01  
+tst_isa.c:866    13C2  E89A  
+tst_isa.c:866    13C4  FFC6  
+tst_isa.c:866    13C6  FFC0  
+tst_isa.c:866    13C8  FFCA  
+tst_isa.c:866    13CA  FFC1  
+tst_isa.c:867    13CC  A800    li16(r2, 0x8000), add(r2, r0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:867    13CE  AA01  
+tst_isa.c:867    13D0  E81A  
+tst_isa.c:867    13D2  FFC6  
+tst_isa.c:867    13D4  FFC0  
+tst_isa.c:867    13D6  FFCA  
+tst_isa.c:867    13D8  FFC1  
+tst_isa.c:868    13DA  A800    li16(r2, 0x8000), add(r2, r3), expect_o(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:868    13DC  AA01  
+tst_isa.c:868    13DE  E99A  
+tst_isa.c:868    13E0  FFC7  
+tst_isa.c:868    13E2  FFC8  
+tst_isa.c:868    13E4  FFC2  
+tst_isa.c:868    13E6  FFC1  
+tst_isa.c:869    13E8  ABFE    li(r2, -1), add(r2, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:869    13EA  E89A  
+tst_isa.c:869    13EC  FFC6  
+tst_isa.c:869    13EE  FFC0  
+tst_isa.c:869    13F0  FFCA  
+tst_isa.c:869    13F2  FFC1  
+tst_isa.c:870    13F4  ABFE    li(r2, -1), add(r2, r0), expect_no(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:870    13F6  E81A  
+tst_isa.c:870    13F8  FFC6  
+tst_isa.c:870    13FA  FFC8  
+tst_isa.c:870    13FC  FFC2  
+tst_isa.c:870    13FE  FFC9  
+tst_isa.c:871    1400  ABFE    li(r2, -1), add(r2, r3), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:871    1402  E99A  
+tst_isa.c:871    1404  FFC6  
+tst_isa.c:871    1406  FFC8  
+tst_isa.c:871    1408  FFCA  
+tst_isa.c:871    140A  FFC1  
+tst_isa.c:873    140C  A800    li(r2, 0), addm(r2, sp, 0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:873    140E  3700  
+tst_isa.c:873    1410  EA9A  
+tst_isa.c:873    1412  FFC6  
+tst_isa.c:873    1414  FFC0  
+tst_isa.c:873    1416  FFC2  
+tst_isa.c:873    1418  FFC9  
+tst_isa.c:874    141A  A800    li(r2, 0), addm(r2, sp, 2), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:874    141C  3702  
+tst_isa.c:874    141E  EA9A  
+tst_isa.c:874    1420  FFC6  
+tst_isa.c:874    1422  FFC0  
+tst_isa.c:874    1424  FFC2  
+tst_isa.c:874    1426  FFC1  
+tst_isa.c:875    1428  A800    li(r2, 0), addm(r2, sp, 4), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:875    142A  3704  
+tst_isa.c:875    142C  EA9A  
+tst_isa.c:875    142E  FFC6  
+tst_isa.c:875    1430  FFC0  
+tst_isa.c:875    1432  FFCA  
+tst_isa.c:875    1434  FFC1  
+tst_isa.c:876    1436  A8FE    li16(r2, 0x7FFF), addm(r2, sp, 0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:876    1438  A9FF  
+tst_isa.c:876    143A  3700  
+tst_isa.c:876    143C  EA9A  
+tst_isa.c:876    143E  FFC6  
+tst_isa.c:876    1440  FFC0  
+tst_isa.c:876    1442  FFC2  
+tst_isa.c:876    1444  FFC1  
+tst_isa.c:877    1446  A8FE    li16(r2, 0x7FFF), addm(r2, sp, 2), expect_o(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:877    1448  A9FF  
+tst_isa.c:877    144A  3702  
+tst_isa.c:877    144C  EA9A  
+tst_isa.c:877    144E  FFC7  
+tst_isa.c:877    1450  FFC0  
+tst_isa.c:877    1452  FFCA  
+tst_isa.c:877    1454  FFC1  
+tst_isa.c:878    1456  A8FE    li16(r2, 0x7FFF), addm(r2, sp, 4), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:878    1458  A9FF  
+tst_isa.c:878    145A  3704  
+tst_isa.c:878    145C  EA9A  
+tst_isa.c:878    145E  FFC6  
+tst_isa.c:878    1460  FFC8  
+tst_isa.c:878    1462  FFC2  
+tst_isa.c:878    1464  FFC1  
+tst_isa.c:879    1466  A800    li16(r2, 0x8000), addm(r2, sp, 0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:879    1468  AA01  
+tst_isa.c:879    146A  3700  
+tst_isa.c:879    146C  EA9A  
+tst_isa.c:879    146E  FFC6  
+tst_isa.c:879    1470  FFC0  
+tst_isa.c:879    1472  FFCA  
+tst_isa.c:879    1474  FFC1  
+tst_isa.c:880    1476  A800    li16(r2, 0x8000), addm(r2, sp, 2), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:880    1478  AA01  
+tst_isa.c:880    147A  3702  
+tst_isa.c:880    147C  EA9A  
+tst_isa.c:880    147E  FFC6  
+tst_isa.c:880    1480  FFC0  
+tst_isa.c:880    1482  FFCA  
+tst_isa.c:880    1484  FFC1  
+tst_isa.c:881    1486  A800    li16(r2, 0x8000), addm(r2, sp, 4), expect_o(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:881    1488  AA01  
+tst_isa.c:881    148A  3704  
+tst_isa.c:881    148C  EA9A  
+tst_isa.c:881    148E  FFC7  
+tst_isa.c:881    1490  FFC8  
+tst_isa.c:881    1492  FFC2  
+tst_isa.c:881    1494  FFC1  
+tst_isa.c:882    1496  ABFE    li(r2, -1), addm(r2, sp, 0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:882    1498  3700  
+tst_isa.c:882    149A  EA9A  
+tst_isa.c:882    149C  FFC6  
+tst_isa.c:882    149E  FFC0  
+tst_isa.c:882    14A0  FFCA  
+tst_isa.c:882    14A2  FFC1  
+tst_isa.c:883    14A4  ABFE    li(r2, -1), addm(r2, sp, 2), expect_no(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:883    14A6  3702  
+tst_isa.c:883    14A8  EA9A  
+tst_isa.c:883    14AA  FFC6  
+tst_isa.c:883    14AC  FFC8  
+tst_isa.c:883    14AE  FFC2  
+tst_isa.c:883    14B0  FFC9  
+tst_isa.c:884    14B2  ABFE    li(r2, -1), addm(r2, sp, 4), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:884    14B4  3704  
+tst_isa.c:884    14B6  EA9A  
+tst_isa.c:884    14B8  FFC6  
+tst_isa.c:884    14BA  FFC8  
+tst_isa.c:884    14BC  FFCA  
+tst_isa.c:884    14BE  FFC1  
+tst_isa.c:886    14C0  A800    li(r2, 0), clc(), adc(r2, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:886    14C2  E01C  
+tst_isa.c:886    14C4  E898  
+tst_isa.c:886    14C6  FFC6  
+tst_isa.c:886    14C8  FFC0  
+tst_isa.c:886    14CA  FFC2  
+tst_isa.c:886    14CC  FFC9  
+tst_isa.c:887    14CE  A800    li(r2, 0), clc(), adc(r2, r0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:887    14D0  E01C  
+tst_isa.c:887    14D2  E818  
+tst_isa.c:887    14D4  FFC6  
+tst_isa.c:887    14D6  FFC0  
+tst_isa.c:887    14D8  FFC2  
+tst_isa.c:887    14DA  FFC1  
+tst_isa.c:888    14DC  A800    li(r2, 0), clc(), adc(r2, r3), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:888    14DE  E01C  
+tst_isa.c:888    14E0  E998  
+tst_isa.c:888    14E2  FFC6  
+tst_isa.c:888    14E4  FFC0  
+tst_isa.c:888    14E6  FFCA  
+tst_isa.c:888    14E8  FFC1  
+tst_isa.c:889    14EA  A8FE    li16(r2, 0x7FFF), clc(), adc(r2, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:889    14EC  A9FF  
+tst_isa.c:889    14EE  E01C  
+tst_isa.c:889    14F0  E898  
+tst_isa.c:889    14F2  FFC6  
+tst_isa.c:889    14F4  FFC0  
+tst_isa.c:889    14F6  FFC2  
+tst_isa.c:889    14F8  FFC1  
+tst_isa.c:890    14FA  A8FE    li16(r2, 0x7FFF), clc(), adc(r2, r0), expect_o(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:890    14FC  A9FF  
+tst_isa.c:890    14FE  E01C  
+tst_isa.c:890    1500  E818  
+tst_isa.c:890    1502  FFC7  
+tst_isa.c:890    1504  FFC0  
+tst_isa.c:890    1506  FFCA  
+tst_isa.c:890    1508  FFC1  
+tst_isa.c:891    150A  A8FE    li16(r2, 0x7FFF), clc(), adc(r2, r3), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:891    150C  A9FF  
+tst_isa.c:891    150E  E01C  
+tst_isa.c:891    1510  E998  
+tst_isa.c:891    1512  FFC6  
+tst_isa.c:891    1514  FFC8  
+tst_isa.c:891    1516  FFC2  
+tst_isa.c:891    1518  FFC1  
+tst_isa.c:892    151A  A800    li16(r2, 0x8000), clc(), adc(r2, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:892    151C  AA01  
+tst_isa.c:892    151E  E01C  
+tst_isa.c:892    1520  E898  
+tst_isa.c:892    1522  FFC6  
+tst_isa.c:892    1524  FFC0  
+tst_isa.c:892    1526  FFCA  
+tst_isa.c:892    1528  FFC1  
+tst_isa.c:893    152A  A800    li16(r2, 0x8000), clc(), adc(r2, r0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:893    152C  AA01  
+tst_isa.c:893    152E  E01C  
+tst_isa.c:893    1530  E818  
+tst_isa.c:893    1532  FFC6  
+tst_isa.c:893    1534  FFC0  
+tst_isa.c:893    1536  FFCA  
+tst_isa.c:893    1538  FFC1  
+tst_isa.c:894    153A  A800    li16(r2, 0x8000), clc(), adc(r2, r3), expect_o(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:894    153C  AA01  
+tst_isa.c:894    153E  E01C  
+tst_isa.c:894    1540  E998  
+tst_isa.c:894    1542  FFC7  
+tst_isa.c:894    1544  FFC8  
+tst_isa.c:894    1546  FFC2  
+tst_isa.c:894    1548  FFC1  
+tst_isa.c:895    154A  ABFE    li(r2, -1), clc(), adc(r2, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:895    154C  E01C  
+tst_isa.c:895    154E  E898  
+tst_isa.c:895    1550  FFC6  
+tst_isa.c:895    1552  FFC0  
+tst_isa.c:895    1554  FFCA  
+tst_isa.c:895    1556  FFC1  
+tst_isa.c:896    1558  ABFE    li(r2, -1), clc(), adc(r2, r0), expect_no(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:896    155A  E01C  
+tst_isa.c:896    155C  E818  
+tst_isa.c:896    155E  FFC6  
+tst_isa.c:896    1560  FFC8  
+tst_isa.c:896    1562  FFC2  
+tst_isa.c:896    1564  FFC9  
+tst_isa.c:897    1566  ABFE    li(r2, -1), clc(), adc(r2, r3), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:897    1568  E01C  
+tst_isa.c:897    156A  E998  
+tst_isa.c:897    156C  FFC6  
+tst_isa.c:897    156E  FFC8  
+tst_isa.c:897    1570  FFCA  
+tst_isa.c:897    1572  FFC1  
+tst_isa.c:899    1574  A800    li(r2, 0), stc(), adc(r2, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:899    1576  5FFF  
+tst_isa.c:899    1578  E898  
+tst_isa.c:899    157A  FFC6  
+tst_isa.c:899    157C  FFC0  
+tst_isa.c:899    157E  FFC2  
+tst_isa.c:899    1580  FFC1  
+tst_isa.c:900    1582  A800    li(r2, 0), stc(), adc(r2, r0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:900    1584  5FFF  
+tst_isa.c:900    1586  E818  
+tst_isa.c:900    1588  FFC6  
+tst_isa.c:900    158A  FFC0  
+tst_isa.c:900    158C  FFC2  
+tst_isa.c:900    158E  FFC1  
+tst_isa.c:901    1590  A800    li(r2, 0), stc(), adc(r2, r3), expect_no(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:901    1592  5FFF  
+tst_isa.c:901    1594  E998  
+tst_isa.c:901    1596  FFC6  
+tst_isa.c:901    1598  FFC8  
+tst_isa.c:901    159A  FFC2  
+tst_isa.c:901    159C  FFC9  
+tst_isa.c:902    159E  A8FE    li16(r2, 0x7FFF), stc(), adc(r2, r1), expect_o(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:902    15A0  A9FF  
+tst_isa.c:902    15A2  5FFF  
+tst_isa.c:902    15A4  E898  
+tst_isa.c:902    15A6  FFC7  
+tst_isa.c:902    15A8  FFC0  
+tst_isa.c:902    15AA  FFCA  
+tst_isa.c:902    15AC  FFC1  
+tst_isa.c:903    15AE  A8FE    li16(r2, 0x7FFF), stc(), adc(r2, r0), expect_o(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:903    15B0  A9FF  
+tst_isa.c:903    15B2  5FFF  
+tst_isa.c:903    15B4  E818  
+tst_isa.c:903    15B6  FFC7  
+tst_isa.c:903    15B8  FFC0  
+tst_isa.c:903    15BA  FFCA  
+tst_isa.c:903    15BC  FFC1  
+tst_isa.c:904    15BE  A8FE    li16(r2, 0x7FFF), stc(), adc(r2, r3), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:904    15C0  A9FF  
+tst_isa.c:904    15C2  5FFF  
+tst_isa.c:904    15C4  E998  
+tst_isa.c:904    15C6  FFC6  
+tst_isa.c:904    15C8  FFC8  
+tst_isa.c:904    15CA  FFC2  
+tst_isa.c:904    15CC  FFC1  
+tst_isa.c:905    15CE  A800    li16(r2, 0x8000), stc(), adc(r2, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:905    15D0  AA01  
+tst_isa.c:905    15D2  5FFF  
+tst_isa.c:905    15D4  E898  
+tst_isa.c:905    15D6  FFC6  
+tst_isa.c:905    15D8  FFC0  
+tst_isa.c:905    15DA  FFCA  
+tst_isa.c:905    15DC  FFC1  
+tst_isa.c:906    15DE  A800    li16(r2, 0x8000), stc(), adc(r2, r0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:906    15E0  AA01  
+tst_isa.c:906    15E2  5FFF  
+tst_isa.c:906    15E4  E818  
+tst_isa.c:906    15E6  FFC6  
+tst_isa.c:906    15E8  FFC0  
+tst_isa.c:906    15EA  FFCA  
+tst_isa.c:906    15EC  FFC1  
+tst_isa.c:907    15EE  A800    li16(r2, 0x8000), stc(), adc(r2, r3), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:907    15F0  AA01  
+tst_isa.c:907    15F2  5FFF  
+tst_isa.c:907    15F4  E998  
+tst_isa.c:907    15F6  FFC6  
+tst_isa.c:907    15F8  FFC8  
+tst_isa.c:907    15FA  FFCA  
+tst_isa.c:907    15FC  FFC1  
+tst_isa.c:908    15FE  ABFE    li(r2, -1), stc(), adc(r2, r1), expect_no(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:908    1600  5FFF  
+tst_isa.c:908    1602  E898  
+tst_isa.c:908    1604  FFC6  
+tst_isa.c:908    1606  FFC8  
+tst_isa.c:908    1608  FFC2  
+tst_isa.c:908    160A  FFC9  
+tst_isa.c:909    160C  ABFE    li(r2, -1), stc(), adc(r2, r0), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:909    160E  5FFF  
+tst_isa.c:909    1610  E818  
+tst_isa.c:909    1612  FFC6  
+tst_isa.c:909    1614  FFC8  
+tst_isa.c:909    1616  FFC2  
+tst_isa.c:909    1618  FFC1  
+tst_isa.c:910    161A  ABFE    li(r2, -1), stc(), adc(r2, r3), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:910    161C  5FFF  
+tst_isa.c:910    161E  E998  
+tst_isa.c:910    1620  FFC6  
+tst_isa.c:910    1622  FFC8  
+tst_isa.c:910    1624  FFCA  
+tst_isa.c:910    1626  FFC1  
+tst_isa.c:912    1628  A800    li(r2, 0), addi(r2, r2, +0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:912    162A  8900  
+tst_isa.c:912    162C  FFC6  
+tst_isa.c:912    162E  FFC0  
+tst_isa.c:912    1630  FFC2  
+tst_isa.c:912    1632  FFC9  
+tst_isa.c:913    1634  A800    li(r2, 0), addi(r2, r2, +1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:913    1636  8901  
+tst_isa.c:913    1638  FFC6  
+tst_isa.c:913    163A  FFC0  
+tst_isa.c:913    163C  FFC2  
+tst_isa.c:913    163E  FFC1  
+tst_isa.c:914    1640  A800    li(r2, 0), addi(r2, r2, -1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:914    1642  897F  
+tst_isa.c:914    1644  FFC6  
+tst_isa.c:914    1646  FFC0  
+tst_isa.c:914    1648  FFCA  
+tst_isa.c:914    164A  FFC1  
+tst_isa.c:915    164C  A8FE    li16(r2, 0x7FFF), addi(r2, r2, +0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:915    164E  A9FF  
+tst_isa.c:915    1650  8900  
+tst_isa.c:915    1652  FFC6  
+tst_isa.c:915    1654  FFC0  
+tst_isa.c:915    1656  FFC2  
+tst_isa.c:915    1658  FFC1  
+tst_isa.c:916    165A  A8FE    li16(r2, 0x7FFF), addi(r2, r2, +1), expect_o(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:916    165C  A9FF  
+tst_isa.c:916    165E  8901  
+tst_isa.c:916    1660  FFC7  
+tst_isa.c:916    1662  FFC0  
+tst_isa.c:916    1664  FFCA  
+tst_isa.c:916    1666  FFC1  
+tst_isa.c:917    1668  A8FE    li16(r2, 0x7FFF), addi(r2, r2, -1), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:917    166A  A9FF  
+tst_isa.c:917    166C  897F  
+tst_isa.c:917    166E  FFC6  
+tst_isa.c:917    1670  FFC8  
+tst_isa.c:917    1672  FFC2  
+tst_isa.c:917    1674  FFC1  
+tst_isa.c:918    1676  A800    li16(r2, 0x8000), addi(r2, r2, +0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:918    1678  AA01  
+tst_isa.c:918    167A  8900  
+tst_isa.c:918    167C  FFC6  
+tst_isa.c:918    167E  FFC0  
+tst_isa.c:918    1680  FFCA  
+tst_isa.c:918    1682  FFC1  
+tst_isa.c:919    1684  A800    li16(r2, 0x8000), addi(r2, r2, +1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:919    1686  AA01  
+tst_isa.c:919    1688  8901  
+tst_isa.c:919    168A  FFC6  
+tst_isa.c:919    168C  FFC0  
+tst_isa.c:919    168E  FFCA  
+tst_isa.c:919    1690  FFC1  
+tst_isa.c:920    1692  A800    li16(r2, 0x8000), addi(r2, r2, -1), expect_o(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:920    1694  AA01  
+tst_isa.c:920    1696  897F  
+tst_isa.c:920    1698  FFC7  
+tst_isa.c:920    169A  FFC8  
+tst_isa.c:920    169C  FFC2  
+tst_isa.c:920    169E  FFC1  
+tst_isa.c:921    16A0  ABFE    li(r2, -1), addi(r2, r2, +0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:921    16A2  8900  
+tst_isa.c:921    16A4  FFC6  
+tst_isa.c:921    16A6  FFC0  
+tst_isa.c:921    16A8  FFCA  
+tst_isa.c:921    16AA  FFC1  
+tst_isa.c:922    16AC  ABFE    li(r2, -1), addi(r2, r2, +1), expect_no(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:922    16AE  8901  
+tst_isa.c:922    16B0  FFC6  
+tst_isa.c:922    16B2  FFC8  
+tst_isa.c:922    16B4  FFC2  
+tst_isa.c:922    16B6  FFC9  
+tst_isa.c:923    16B8  ABFE    li(r2, -1), addi(r2, r2, -1), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:923    16BA  897F  
+tst_isa.c:923    16BC  FFC6  
+tst_isa.c:923    16BE  FFC8  
+tst_isa.c:923    16C0  FFCA  
+tst_isa.c:923    16C2  FFC1  
+tst_isa.c:925    16C4  A800    li(r2, 0), sub(r2, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:925    16C6  E89B  
+tst_isa.c:925    16C8  FFC6  
+tst_isa.c:925    16CA  FFC0  
+tst_isa.c:925    16CC  FFC2  
+tst_isa.c:925    16CE  FFC9  
+tst_isa.c:926    16D0  A800    li(r2, 0), sub(r2, r0), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:926    16D2  E81B  
+tst_isa.c:926    16D4  FFC6  
+tst_isa.c:926    16D6  FFC8  
+tst_isa.c:926    16D8  FFCA  
+tst_isa.c:926    16DA  FFC1  
+tst_isa.c:927    16DC  A800    li(r2, 0), sub(r2, r3), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:927    16DE  E99B  
+tst_isa.c:927    16E0  FFC6  
+tst_isa.c:927    16E2  FFC8  
+tst_isa.c:927    16E4  FFC2  
+tst_isa.c:927    16E6  FFC1  
+tst_isa.c:928    16E8  A8FE    li16(r2, 0x7FFF), sub(r2, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:928    16EA  A9FF  
+tst_isa.c:928    16EC  E89B  
+tst_isa.c:928    16EE  FFC6  
+tst_isa.c:928    16F0  FFC0  
+tst_isa.c:928    16F2  FFC2  
+tst_isa.c:928    16F4  FFC1  
+tst_isa.c:929    16F6  A8FE    li16(r2, 0x7FFF), sub(r2, r0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:929    16F8  A9FF  
+tst_isa.c:929    16FA  E81B  
+tst_isa.c:929    16FC  FFC6  
+tst_isa.c:929    16FE  FFC0  
+tst_isa.c:929    1700  FFC2  
+tst_isa.c:929    1702  FFC1  
+tst_isa.c:930    1704  A8FE    li16(r2, 0x7FFF), sub(r2, r3), expect_o(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:930    1706  A9FF  
+tst_isa.c:930    1708  E99B  
+tst_isa.c:930    170A  FFC7  
+tst_isa.c:930    170C  FFC8  
+tst_isa.c:930    170E  FFCA  
+tst_isa.c:930    1710  FFC1  
+tst_isa.c:931    1712  A800    li16(r2, 0x8000), sub(r2, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:931    1714  AA01  
+tst_isa.c:931    1716  E89B  
+tst_isa.c:931    1718  FFC6  
+tst_isa.c:931    171A  FFC0  
+tst_isa.c:931    171C  FFCA  
+tst_isa.c:931    171E  FFC1  
+tst_isa.c:932    1720  A800    li16(r2, 0x8000), sub(r2, r0), expect_o(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:932    1722  AA01  
+tst_isa.c:932    1724  E81B  
+tst_isa.c:932    1726  FFC7  
+tst_isa.c:932    1728  FFC0  
+tst_isa.c:932    172A  FFC2  
+tst_isa.c:932    172C  FFC1  
+tst_isa.c:933    172E  A800    li16(r2, 0x8000), sub(r2, r3), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:933    1730  AA01  
+tst_isa.c:933    1732  E99B  
+tst_isa.c:933    1734  FFC6  
+tst_isa.c:933    1736  FFC8  
+tst_isa.c:933    1738  FFCA  
+tst_isa.c:933    173A  FFC1  
+tst_isa.c:934    173C  ABFE    li(r2, -1), sub(r2, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:934    173E  E89B  
+tst_isa.c:934    1740  FFC6  
+tst_isa.c:934    1742  FFC0  
+tst_isa.c:934    1744  FFCA  
+tst_isa.c:934    1746  FFC1  
+tst_isa.c:935    1748  ABFE    li(r2, -1), sub(r2, r0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:935    174A  E81B  
+tst_isa.c:935    174C  FFC6  
+tst_isa.c:935    174E  FFC0  
+tst_isa.c:935    1750  FFCA  
+tst_isa.c:935    1752  FFC1  
+tst_isa.c:936    1754  ABFE    li(r2, -1), sub(r2, r3), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:936    1756  E99B  
+tst_isa.c:936    1758  FFC6  
+tst_isa.c:936    175A  FFC0  
+tst_isa.c:936    175C  FFC2  
+tst_isa.c:936    175E  FFC9  
+tst_isa.c:938    1760  A800    li(r2, 0), subm(r2, sp, 0), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:938    1762  3700  
+tst_isa.c:938    1764  EA9B  
+tst_isa.c:938    1766  FFC6  
+tst_isa.c:938    1768  FFC0  
+tst_isa.c:938    176A  FFC2  
+tst_isa.c:938    176C  FFC9  
+tst_isa.c:939    176E  A800    li(r2, 0), subm(r2, sp, 2), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:939    1770  3702  
+tst_isa.c:939    1772  EA9B  
+tst_isa.c:939    1774  FFC6  
+tst_isa.c:939    1776  FFC8  
+tst_isa.c:939    1778  FFCA  
+tst_isa.c:939    177A  FFC1  
+tst_isa.c:940    177C  A800    li(r2, 0), subm(r2, sp, 4), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:940    177E  3704  
+tst_isa.c:940    1780  EA9B  
+tst_isa.c:940    1782  FFC6  
+tst_isa.c:940    1784  FFC8  
+tst_isa.c:940    1786  FFC2  
+tst_isa.c:940    1788  FFC1  
+tst_isa.c:941    178A  A8FE    li16(r2, 0x7FFF), subm(r2, sp, 0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:941    178C  A9FF  
+tst_isa.c:941    178E  3700  
+tst_isa.c:941    1790  EA9B  
+tst_isa.c:941    1792  FFC6  
+tst_isa.c:941    1794  FFC0  
+tst_isa.c:941    1796  FFC2  
+tst_isa.c:941    1798  FFC1  
+tst_isa.c:942    179A  A8FE    li16(r2, 0x7FFF), subm(r2, sp, 2), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:942    179C  A9FF  
+tst_isa.c:942    179E  3702  
+tst_isa.c:942    17A0  EA9B  
+tst_isa.c:942    17A2  FFC6  
+tst_isa.c:942    17A4  FFC0  
+tst_isa.c:942    17A6  FFC2  
+tst_isa.c:942    17A8  FFC1  
+tst_isa.c:943    17AA  A8FE    li16(r2, 0x7FFF), subm(r2, sp, 4), expect_o(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:943    17AC  A9FF  
+tst_isa.c:943    17AE  3704  
+tst_isa.c:943    17B0  EA9B  
+tst_isa.c:943    17B2  FFC7  
+tst_isa.c:943    17B4  FFC8  
+tst_isa.c:943    17B6  FFCA  
+tst_isa.c:943    17B8  FFC1  
+tst_isa.c:944    17BA  A800    li16(r2, 0x8000), subm(r2, sp, 0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:944    17BC  AA01  
+tst_isa.c:944    17BE  3700  
+tst_isa.c:944    17C0  EA9B  
+tst_isa.c:944    17C2  FFC6  
+tst_isa.c:944    17C4  FFC0  
+tst_isa.c:944    17C6  FFCA  
+tst_isa.c:944    17C8  FFC1  
+tst_isa.c:945    17CA  A800    li16(r2, 0x8000), subm(r2, sp, 2), expect_o(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:945    17CC  AA01  
+tst_isa.c:945    17CE  3702  
+tst_isa.c:945    17D0  EA9B  
+tst_isa.c:945    17D2  FFC7  
+tst_isa.c:945    17D4  FFC0  
+tst_isa.c:945    17D6  FFC2  
+tst_isa.c:945    17D8  FFC1  
+tst_isa.c:946    17DA  A800    li16(r2, 0x8000), subm(r2, sp, 4), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:946    17DC  AA01  
+tst_isa.c:946    17DE  3704  
+tst_isa.c:946    17E0  EA9B  
+tst_isa.c:946    17E2  FFC6  
+tst_isa.c:946    17E4  FFC8  
+tst_isa.c:946    17E6  FFCA  
+tst_isa.c:946    17E8  FFC1  
+tst_isa.c:947    17EA  ABFE    li(r2, -1), subm(r2, sp, 0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:947    17EC  3700  
+tst_isa.c:947    17EE  EA9B  
+tst_isa.c:947    17F0  FFC6  
+tst_isa.c:947    17F2  FFC0  
+tst_isa.c:947    17F4  FFCA  
+tst_isa.c:947    17F6  FFC1  
+tst_isa.c:948    17F8  ABFE    li(r2, -1), subm(r2, sp, 2), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:948    17FA  3702  
+tst_isa.c:948    17FC  EA9B  
+tst_isa.c:948    17FE  FFC6  
+tst_isa.c:948    1800  FFC0  
+tst_isa.c:948    1802  FFCA  
+tst_isa.c:948    1804  FFC1  
+tst_isa.c:949    1806  ABFE    li(r2, -1), subm(r2, sp, 4), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:949    1808  3704  
+tst_isa.c:949    180A  EA9B  
+tst_isa.c:949    180C  FFC6  
+tst_isa.c:949    180E  FFC0  
+tst_isa.c:949    1810  FFC2  
+tst_isa.c:949    1812  FFC9  
+tst_isa.c:951    1814  A800    li(r2, 0), clc(), sbb(r2, r1), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:951    1816  E01C  
+tst_isa.c:951    1818  E899  
+tst_isa.c:951    181A  FFC6  
+tst_isa.c:951    181C  FFC0  
+tst_isa.c:951    181E  FFC2  
+tst_isa.c:951    1820  FFC9  
+tst_isa.c:952    1822  A800    li(r2, 0), clc(), sbb(r2, r0), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:952    1824  E01C  
+tst_isa.c:952    1826  E819  
+tst_isa.c:952    1828  FFC6  
+tst_isa.c:952    182A  FFC8  
+tst_isa.c:952    182C  FFCA  
+tst_isa.c:952    182E  FFC1  
+tst_isa.c:953    1830  A800    li(r2, 0), clc(), sbb(r2, r3), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:953    1832  E01C  
+tst_isa.c:953    1834  E999  
+tst_isa.c:953    1836  FFC6  
+tst_isa.c:953    1838  FFC8  
+tst_isa.c:953    183A  FFC2  
+tst_isa.c:953    183C  FFC1  
+tst_isa.c:954    183E  A8FE    li16(r2, 0x7FFF), clc(), sbb(r2, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:954    1840  A9FF  
+tst_isa.c:954    1842  E01C  
+tst_isa.c:954    1844  E899  
+tst_isa.c:954    1846  FFC6  
+tst_isa.c:954    1848  FFC0  
+tst_isa.c:954    184A  FFC2  
+tst_isa.c:954    184C  FFC1  
+tst_isa.c:955    184E  A8FE    li16(r2, 0x7FFF), clc(), sbb(r2, r0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:955    1850  A9FF  
+tst_isa.c:955    1852  E01C  
+tst_isa.c:955    1854  E819  
+tst_isa.c:955    1856  FFC6  
+tst_isa.c:955    1858  FFC0  
+tst_isa.c:955    185A  FFC2  
+tst_isa.c:955    185C  FFC1  
+tst_isa.c:956    185E  A8FE    li16(r2, 0x7FFF), clc(), sbb(r2, r3), expect_o(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:956    1860  A9FF  
+tst_isa.c:956    1862  E01C  
+tst_isa.c:956    1864  E999  
+tst_isa.c:956    1866  FFC7  
+tst_isa.c:956    1868  FFC8  
+tst_isa.c:956    186A  FFCA  
+tst_isa.c:956    186C  FFC1  
+tst_isa.c:957    186E  A800    li16(r2, 0x8000), clc(), sbb(r2, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:957    1870  AA01  
+tst_isa.c:957    1872  E01C  
+tst_isa.c:957    1874  E899  
+tst_isa.c:957    1876  FFC6  
+tst_isa.c:957    1878  FFC0  
+tst_isa.c:957    187A  FFCA  
+tst_isa.c:957    187C  FFC1  
+tst_isa.c:958    187E  A800    li16(r2, 0x8000), clc(), sbb(r2, r0), expect_o(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:958    1880  AA01  
+tst_isa.c:958    1882  E01C  
+tst_isa.c:958    1884  E819  
+tst_isa.c:958    1886  FFC7  
+tst_isa.c:958    1888  FFC0  
+tst_isa.c:958    188A  FFC2  
+tst_isa.c:958    188C  FFC1  
+tst_isa.c:959    188E  A800    li16(r2, 0x8000), clc(), sbb(r2, r3), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:959    1890  AA01  
+tst_isa.c:959    1892  E01C  
+tst_isa.c:959    1894  E999  
+tst_isa.c:959    1896  FFC6  
+tst_isa.c:959    1898  FFC8  
+tst_isa.c:959    189A  FFCA  
+tst_isa.c:959    189C  FFC1  
+tst_isa.c:960    189E  ABFE    li(r2, -1), clc(), sbb(r2, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:960    18A0  E01C  
+tst_isa.c:960    18A2  E899  
+tst_isa.c:960    18A4  FFC6  
+tst_isa.c:960    18A6  FFC0  
+tst_isa.c:960    18A8  FFCA  
+tst_isa.c:960    18AA  FFC1  
+tst_isa.c:961    18AC  ABFE    li(r2, -1), clc(), sbb(r2, r0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:961    18AE  E01C  
+tst_isa.c:961    18B0  E819  
+tst_isa.c:961    18B2  FFC6  
+tst_isa.c:961    18B4  FFC0  
+tst_isa.c:961    18B6  FFCA  
+tst_isa.c:961    18B8  FFC1  
+tst_isa.c:962    18BA  ABFE    li(r2, -1), clc(), sbb(r2, r3), expect_no(), expect_nc(), expect_ns(), expect_z(),
+tst_isa.c:962    18BC  E01C  
+tst_isa.c:962    18BE  E999  
+tst_isa.c:962    18C0  FFC6  
+tst_isa.c:962    18C2  FFC0  
+tst_isa.c:962    18C4  FFC2  
+tst_isa.c:962    18C6  FFC9  
+tst_isa.c:964    18C8  A800    li(r2, 0), stc(), sbb(r2, r1), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:964    18CA  5FFF  
+tst_isa.c:964    18CC  E899  
+tst_isa.c:964    18CE  FFC6  
+tst_isa.c:964    18D0  FFC8  
+tst_isa.c:964    18D2  FFCA  
+tst_isa.c:964    18D4  FFC1  
+tst_isa.c:965    18D6  A800    li(r2, 0), stc(), sbb(r2, r0), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:965    18D8  5FFF  
+tst_isa.c:965    18DA  E819  
+tst_isa.c:965    18DC  FFC6  
+tst_isa.c:965    18DE  FFC8  
+tst_isa.c:965    18E0  FFCA  
+tst_isa.c:965    18E2  FFC1  
+tst_isa.c:966    18E4  A800    li(r2, 0), stc(), sbb(r2, r3), expect_no(), expect_c(), expect_ns(), expect_z(),
+tst_isa.c:966    18E6  5FFF  
+tst_isa.c:966    18E8  E999  
+tst_isa.c:966    18EA  FFC6  
+tst_isa.c:966    18EC  FFC8  
+tst_isa.c:966    18EE  FFC2  
+tst_isa.c:966    18F0  FFC9  
+tst_isa.c:967    18F2  A8FE    li16(r2, 0x7FFF), stc(), sbb(r2, r1), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:967    18F4  A9FF  
+tst_isa.c:967    18F6  5FFF  
+tst_isa.c:967    18F8  E899  
+tst_isa.c:967    18FA  FFC6  
+tst_isa.c:967    18FC  FFC0  
+tst_isa.c:967    18FE  FFC2  
+tst_isa.c:967    1900  FFC1  
+tst_isa.c:968    1902  A8FE    li16(r2, 0x7FFF), stc(), sbb(r2, r0), expect_no(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:968    1904  A9FF  
+tst_isa.c:968    1906  5FFF  
+tst_isa.c:968    1908  E819  
+tst_isa.c:968    190A  FFC6  
+tst_isa.c:968    190C  FFC0  
+tst_isa.c:968    190E  FFC2  
+tst_isa.c:968    1910  FFC1  
+tst_isa.c:969    1912  A8FE    li16(r2, 0x7FFF), stc(), sbb(r2, r3), expect_no(), expect_c(), expect_ns(), expect_nz(),
+tst_isa.c:969    1914  A9FF  
+tst_isa.c:969    1916  5FFF  
+tst_isa.c:969    1918  E999  
+tst_isa.c:969    191A  FFC6  
+tst_isa.c:969    191C  FFC8  
+tst_isa.c:969    191E  FFC2  
+tst_isa.c:969    1920  FFC1  
+tst_isa.c:970    1922  A800    li16(r2, 0x8000), stc(), sbb(r2, r1), expect_o(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:970    1924  AA01  
+tst_isa.c:970    1926  5FFF  
+tst_isa.c:970    1928  E899  
+tst_isa.c:970    192A  FFC7  
+tst_isa.c:970    192C  FFC0  
+tst_isa.c:970    192E  FFC2  
+tst_isa.c:970    1930  FFC1  
+tst_isa.c:971    1932  A800    li16(r2, 0x8000), stc(), sbb(r2, r0), expect_o(), expect_nc(), expect_ns(), expect_nz(),
+tst_isa.c:971    1934  AA01  
+tst_isa.c:971    1936  5FFF  
+tst_isa.c:971    1938  E819  
+tst_isa.c:971    193A  FFC7  
+tst_isa.c:971    193C  FFC0  
+tst_isa.c:971    193E  FFC2  
+tst_isa.c:971    1940  FFC1  
+tst_isa.c:972    1942  A800    li16(r2, 0x8000), stc(), sbb(r2, r3), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:972    1944  AA01  
+tst_isa.c:972    1946  5FFF  
+tst_isa.c:972    1948  E999  
+tst_isa.c:972    194A  FFC6  
+tst_isa.c:972    194C  FFC8  
+tst_isa.c:972    194E  FFCA  
+tst_isa.c:972    1950  FFC1  
+tst_isa.c:973    1952  ABFE    li(r2, -1), stc(), sbb(r2, r1), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:973    1954  5FFF  
+tst_isa.c:973    1956  E899  
+tst_isa.c:973    1958  FFC6  
+tst_isa.c:973    195A  FFC0  
+tst_isa.c:973    195C  FFCA  
+tst_isa.c:973    195E  FFC1  
+tst_isa.c:974    1960  ABFE    li(r2, -1), stc(), sbb(r2, r0), expect_no(), expect_nc(), expect_s(), expect_nz(),
+tst_isa.c:974    1962  5FFF  
+tst_isa.c:974    1964  E819  
+tst_isa.c:974    1966  FFC6  
+tst_isa.c:974    1968  FFC0  
+tst_isa.c:974    196A  FFCA  
+tst_isa.c:974    196C  FFC1  
+tst_isa.c:975    196E  ABFE    li(r2, -1), stc(), sbb(r2, r3), expect_no(), expect_c(), expect_s(), expect_nz(),
+tst_isa.c:975    1970  5FFF  
+tst_isa.c:975    1972  E999  
+tst_isa.c:975    1974  FFC6  
+tst_isa.c:975    1976  FFC8  
+tst_isa.c:975    1978  FFCA  
+tst_isa.c:975    197A  FFC1  
+tst_isa.c:977    197C  9B06    addi(sp, sp, 3 * 2),
+tst_isa.c:978    197E  807F    expect_r16(r0, 1),
+tst_isa.c:978    1980  A001  
+tst_isa.c:978    1982  FFC9  
+tst_isa.c:978    1984  A002  
+tst_isa.c:978    1986  A001  
+tst_isa.c:979    1988  8480    expect_r16(r1, 0),
+tst_isa.c:979    198A  A401  
+tst_isa.c:979    198C  FFC9  
+tst_isa.c:979    198E  A400  
+tst_isa.c:979    1990  A401  
+tst_isa.c:980    1992  8D81    expect_r16(r3, -1),
+tst_isa.c:980    1994  AC01  
+tst_isa.c:980    1996  FFC9  
+tst_isa.c:980    1998  ACFE  
+tst_isa.c:980    199A  AFFF  
+tst_isa.c:985    199C  AC90    li16(r3, 200/*00C8*/),
+tst_isa.c:985    199E  AC03  
+tst_isa.c:986    19A0  B058    li16(r4, 300/*012C*/),
+tst_isa.c:986    19A2  B005  
+tst_isa.c:987    19A4  D400    lurpc(r5, 0),
+tst_isa.c:988    19A6  9E8F    addi(pc, r5, 14 + 1), // call mul sub; 60000/*EA60*/
+tst_isa.c:989    19A8  8920    expect_r16(r2, 0xEA60),
+tst_isa.c:989    19AA  A857  
+tst_isa.c:989    19AC  FFC9  
+tst_isa.c:989    19AE  A8C0  
+tst_isa.c:989    19B0  ABA9  
+tst_isa.c:993    19B2  BC1D    j(7), // skip over mul sub
+tst_isa.c:997    19B4  A800    li(r2, 0),
+tst_isa.c:998    19B6  A020    li(r0, 16),
+tst_isa.c:1008   19B8  FFE8    add22adc33(),
+tst_isa.c:1009   19BA  FFE9    cadd24(),
+tst_isa.c:1010   19BC  807F    addi(r0, r0, -1),
+tst_isa.c:1011   19BE  FF09    jnz(-4),
+tst_isa.c:1014   19C0  9E80    addi(pc, r5, 0),
+tst_isa.c:1019   19C2  AC30    li16(r3, 65432/*FF98*/),
+tst_isa.c:1019   19C4  AFFF  
+tst_isa.c:1020   19C6  B062    li16(r4, 54321/*D431*/),
+tst_isa.c:1020   19C8  B351  
+tst_isa.c:1021   19CA  D400    lurpc(r5, 0),
+tst_isa.c:1022   19CC  9E99    addi(pc, r5, 24 + 1), // call mul sub; 3554331672/*D3DACC18*/
+tst_isa.c:1023   19CE  8968    expect_r16(r2, 0xCC18),
+tst_isa.c:1023   19D0  A8D1  
+tst_isa.c:1023   19D2  FFC9  
+tst_isa.c:1023   19D4  A830  
+tst_isa.c:1023   19D6  AB31  
+tst_isa.c:1024   19D8  8DA6    expect_r16(r3, 0xD3DA),
+tst_isa.c:1024   19DA  ACB1  
+tst_isa.c:1024   19DC  FFC9  
+tst_isa.c:1024   19DE  ACB4  
+tst_isa.c:1024   19E0  AF4F  
+tst_isa.c:1028   19E2  BC1D    j(7), // skip over mul sub
+tst_isa.c:1032   19E4  A800    li(r2, 0),
+tst_isa.c:1033   19E6  A020    li(r0, 16),
+tst_isa.c:1044   19E8  FFE8    add22adc33(),
+tst_isa.c:1045   19EA  FFEA    cadd24adc3z(),
+tst_isa.c:1046   19EC  807F    addi(r0, r0, -1),
+tst_isa.c:1047   19EE  FF09    jnz(-4),
+tst_isa.c:1050   19F0  9E80    addi(pc, r5, 0),
+tst_isa.c:1055   19F2  A888    li16(r2, 60100/*EAC4*/),
+tst_isa.c:1055   19F4  ABAB  
+tst_isa.c:1056   19F6  B058    li16(r4, 300/*012C*/),
+tst_isa.c:1056   19F8  B005  
+tst_isa.c:1057   19FA  D80B    jal(11), // call div sub; 200/*00C8*/, 100/*64*/
+tst_isa.c:1058   19FC  8938    expect_r16(r2, 0x00C8),
+tst_isa.c:1058   19FE  ABFD  
+tst_isa.c:1058   1A00  FFC9  
+tst_isa.c:1058   1A02  A890  
+tst_isa.c:1058   1A04  A803  
+tst_isa.c:1059   1A06  8D9C    expect_r16(r3, 0x0064),
+tst_isa.c:1059   1A08  AFFF  
+tst_isa.c:1059   1A0A  FFC9  
+tst_isa.c:1059   1A0C  ACC8  
+tst_isa.c:1059   1A0E  AC01  
+tst_isa.c:1063   1A10  BC25    j(9), // skip over div sub
+tst_isa.c:1067   1A12  AC00    li(r3, 0),
+tst_isa.c:1068   1A14  A020    li(r0, 16),
+tst_isa.c:1080   1A16  FFE8    add22adc33(),
+tst_isa.c:1081   1A18  FFEB    csub34(),
+tst_isa.c:1082   1A1A  BD7E    adcz(r2),
+tst_isa.c:1083   1A1C  807F    addi(r0, r0, -1),
+tst_isa.c:1084   1A1E  FEC9    jnz(-5),
+tst_isa.c:1085   1A20  EB8F    cpl(r2),
+tst_isa.c:1088   1A22  9E80    addi(pc, r5, 0),
+tst_isa.c:1093   1A24  AC86    li16(r3, 65091/*FE43*/),
+tst_isa.c:1093   1A26  AFF9  
+tst_isa.c:1094   1A28  D80F    jal(15), // call bin2bcd sub; 20625/*5091*/, 6/*6*/
+tst_isa.c:1095   1A2A  806F    expect_r16(r0, 0x5091),
+tst_isa.c:1095   1A2C  A2BF  
+tst_isa.c:1095   1A2E  FFC9  
+tst_isa.c:1095   1A30  A022  
+tst_isa.c:1095   1A32  A143  
+tst_isa.c:1096   1A34  8DFA    expect_r16(r3, 0x0006),
+tst_isa.c:1096   1A36  AC01  
+tst_isa.c:1096   1A38  FFC9  
+tst_isa.c:1096   1A3A  AC0C  
+tst_isa.c:1096   1A3C  AC01  
+tst_isa.c:1097   1A3E  BC65    j(25), // skip over bin2bcd sub
+tst_isa.c:1100   1A40  03E8    const16x4(1000, 100, 10, 0), // subtrahends
+tst_isa.c:1100   1A42  0064  
+tst_isa.c:1100   1A44  000A  
+tst_isa.c:1100   1A46  0000  
+tst_isa.c:1101   1A48  87F6    addi(r1, pc, -10), // address of second subtrahend (1000) in lwp below
+tst_isa.c:1102   1A4A  B020    li16(r4, 10000), // r4 = first subtrahend
+tst_isa.c:1102   1A4C  B09D  
+tst_isa.c:1105   1A4E  A3FE    li(r0, -1), // current digit
+tst_isa.c:1108   1A50  8001      addi(r0, r0, 1),
+tst_isa.c:1109   1A52  FFEB      csub34(),
+tst_isa.c:1110   1A54  FF48      jnc(-3),
+tst_isa.c:1113   1A56  E3E7    push(r0), // save/push digit
+tst_isa.c:1114   1A58  F0E1    lwp(r4, r1), // r4 = next subtrahend
+tst_isa.c:1115   1A5A  8482    addi(r1, r1, 2),
+tst_isa.c:1116   1A5C  F217    or(r4, r4),
+tst_isa.c:1117   1A5E  FDC9    jnz(-9),       // repeat if non-zero subtrahend
+tst_isa.c:1121   1A60  E19D    mov(r0, r3),
+tst_isa.c:1123   1A62  B008    li(r4, 4),
+tst_isa.c:1126   1A64  EFE3    pop(r3),
+tst_isa.c:1127   1A66  C419    rli(r0, -4),
+tst_isa.c:1128   1A68  E195    xor(r0, r3),
+tst_isa.c:1130   1A6A  927F    addi(r4, r4, -1),
+tst_isa.c:1131   1A6C  FEC9    jnz(-5),
+tst_isa.c:1134   1A6E  E195    xor(r0, r3),
+tst_isa.c:1136   1A70  9E80    addi(pc, r5, 0),
+tst_isa.c:1139   1A72  D804    jal_label(msg_end)
+tst_isa.c:1140   1A74  4150    const8x8('P','A','S','S','!','\r','\n','\0'),
+tst_isa.c:1140   1A76  5353  
+tst_isa.c:1140   1A78  0D21  
+tst_isa.c:1140   1A7A  000A  
+tst_isa.c:1142   1A7C  E29D    mov(r0, r5),
+tst_isa.c:1143   1A7E  D81A    jal_label(uart_print_pstr)
+tst_isa.c:1146   1A80  3F80    j_abs(0), // go back to the boot loader
+tst_isa.c:1146   1A82  0000  
+tst_isa.c:1156   1A84  A042    li16(r0, 0x4321),
+tst_isa.c:1156   1A86  A10D  
+tst_isa.c:1157   1A88  977E    addi(r5, sp, -2), // r5 points to return address and interrupt enable flag on stack
+tst_isa.c:1158   1A8A  2680    lw(r1, r5, 0),
+tst_isa.c:1159   1A8C  8482    addi(r1, r1, 2),
+tst_isa.c:1160   1A8E  6680    sw(r1, r5, 0),
+tst_isa.c:1161   1A90  FFA0    reti(), // must restore interrupt enabledness
+tst_isa.c:1170   1A92  9B7E    addi(sp, sp, -2), // sp points to return address and interrupt enable flag on stack; preserves flags
+tst_isa.c:1171   1A94  6B00    sw(r2, sp, 0),    // update return address
+tst_isa.c:1172   1A96  D7FF    m2f(),            // read flags
+tst_isa.c:1173   1A98  9B02    addi(sp, sp, 2),  // preserves flags
+tst_isa.c:1174   1A9A  FFA0    reti(),           // must restore interrupt enabledness
+inc/uart_print_char.h:11     1A9C  E7E7    push(r1),
+inc/uart_print_char.h:12     1A9E  E3E7    push(r0),
+inc/uart_print_char.h:14     1AA0  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_print_char.h:14     1AA2  A415  
+inc/uart_print_char.h:17     1AA4  E09F      mrs(r0, r1), // read UART status
+inc/uart_print_char.h:18     1AA6  1802      andi(r0, 2), // check tx_ready
+inc/uart_print_char.h:19     1AA8  FF41      jz_label(uart_print_char_wait_tx_ready) // loop until can transmit data
+inc/uart_print_char.h:21     1AAA  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_print_char.h:23     1AAC  E3E3    pop(r0),
+inc/uart_print_char.h:24     1AAE  E09E    msr(r1, r0), // output char to UART
+inc/uart_print_char.h:26     1AB0  E7E3    pop(r1),
+inc/uart_print_char.h:27     1AB2  9E80    addi(pc, r5, 0),
+inc/uart_print_pstr.h:11     1AB4  9B7A    addi(sp, sp, -6),
+inc/uart_print_pstr.h:12     1AB6  7704    sw(r5, sp, 4),
+inc/uart_print_pstr.h:13     1AB8  6702    sw(r1, sp, 2),
+inc/uart_print_pstr.h:14     1ABA  6300    sw(r0, sp, 0),
+inc/uart_print_pstr.h:16     1ABC  E41D    mov(r1, r0),
+inc/uart_print_pstr.h:19     1ABE  E0E0      lbp(r0, r1),
+inc/uart_print_pstr.h:20     1AC0  E017      or(r0, r0),
+inc/uart_print_pstr.h:21     1AC2  E101      jz_label(uart_print_pstr_1)
+inc/uart_print_pstr.h:22     1AC4  8481      addi(r1, r1, 1),
+inc/uart_print_pstr.h:24     1AC6  D400      jal15_label(uart_print_char)
+inc/uart_print_pstr.h:24     1AC8  9ED5  
+inc/uart_print_pstr.h:25     1ACA  BFE5      j_label(uart_print_pstr_0)
+inc/uart_print_pstr.h:28     1ACC  2300    lw(r0, sp, 0),
+inc/uart_print_pstr.h:29     1ACE  2702    lw(r1, sp, 2),
+inc/uart_print_pstr.h:30     1AD0  3704    lw(r5, sp, 4),
+inc/uart_print_pstr.h:31     1AD2  BB86    last(6),

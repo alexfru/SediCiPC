@@ -1,0 +1,259 @@
+tst_scroll.c:30     0000  A000    li16(r0, START_SP),
+tst_scroll.c:30     0002  A101  
+tst_scroll.c:31     0004  9800    addi(sp, r0, 0),
+tst_scroll.c:32     0006  A500    li(r1, 0x80),
+tst_scroll.c:33     0008  A008    li(r0, 4),
+tst_scroll.c:34     000A  E41E    msr(r0, r1),
+tst_scroll.c:36     000C  D814    jal_label(msg_end)
+tst_scroll.c:37     000E  6854    const8x8('T','h','i','s',' ','w','i','l'),
+tst_scroll.c:37     0010  7369  
+tst_scroll.c:37     0012  7720  
+tst_scroll.c:37     0014  6C69  
+tst_scroll.c:38     0016  206C    const8x8('l',' ','s','c','r','o','l','l'),
+tst_scroll.c:38     0018  6373  
+tst_scroll.c:38     001A  6F72  
+tst_scroll.c:38     001C  6C6C  
+tst_scroll.c:39     001E  7320    const8x8(' ','s','c','r','e','e','n',' '),
+tst_scroll.c:39     0020  7263  
+tst_scroll.c:39     0022  6565  
+tst_scroll.c:39     0024  206E  
+tst_scroll.c:40     0026  7075    const8x8('u','p',' ','o','n','e',' ','l'),
+tst_scroll.c:40     0028  6F20  
+tst_scroll.c:40     002A  656E  
+tst_scroll.c:40     002C  6C20  
+tst_scroll.c:41     002E  6E69    const8x8('i','n','e','.','\r','\n','\0','\0'),
+tst_scroll.c:41     0030  2E65  
+tst_scroll.c:41     0032  0A0D  
+tst_scroll.c:41     0034  0000  
+tst_scroll.c:43     0036  E29D    mov(r0, r5),
+tst_scroll.c:44     0038  D8D6    jal_label(uart_print_pstr)
+tst_scroll.c:46     003A  A05C    li16(r0, '.' + 0x1E00), // yellow . on blue
+tst_scroll.c:46     003C  A079  
+tst_scroll.c:47     003E  D802    jal_label(text_scroll)
+tst_scroll.c:50     0040  3F80    j_abs(0),
+tst_scroll.c:50     0042  0000  
+inc/text_scroll.h:12     0044  9B74    addi(sp, sp, -12),
+inc/text_scroll.h:13     0046  770A    sw(r5, sp, 10),
+inc/text_scroll.h:14     0048  7308    sw(r4, sp, 8),
+inc/text_scroll.h:15     004A  6F06    sw(r3, sp, 6),
+inc/text_scroll.h:16     004C  6B04    sw(r2, sp, 4),
+inc/text_scroll.h:17     004E  6702    sw(r1, sp, 2),
+inc/text_scroll.h:18     0050  6300    sw(r0, sp, 0), // char & attr
+inc/text_scroll.h:20     0052  D402    jal15_label(text_get_effective_rows)
+inc/text_scroll.h:20     0054  9EC3  
+inc/text_scroll.h:21     0056  E017    or(r0, r0), // r0 = rows
+inc/text_scroll.h:22     0058  E5C1    jz_label(text_scroll_end) // not text mode
+inc/text_scroll.h:24     005A  B042    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_H_DIM),
+inc/text_scroll.h:24     005C  B01D  
+inc/text_scroll.h:25     005E  EE1F    mrs(r3, r4), // r3 = columns (80 or 40)
+inc/text_scroll.h:29     0060  907F    addi(r4, r0, -1), // rows - 1
+inc/text_scroll.h:30     0062  F222    sac(r4, r4, 2), // (rows - 1) * 5
+inc/text_scroll.h:31     0064  CE07    sli(r4, 3), // word_count = (rows - 1) * 40
+inc/text_scroll.h:32     0066  5DA8    cmpi(r3, 40),
+inc/text_scroll.h:33     0068  E041    je_label(text_scroll_word_block_40)
+inc/text_scroll.h:34     006A  F21A    add(r4, r4), // word_count = (rows - 1) * 80
+inc/text_scroll.h:36     006C  E99D    mov(r2, r3),
+inc/text_scroll.h:37     006E  E91A    add(r2, r2), // src_ofs
+inc/text_scroll.h:38     0070  A000    li(r0, 0), // dst_ofs
+inc/text_scroll.h:39     0072  A500    li(r1, 0x80), // dst_block
+inc/text_scroll.h:40     0074  AD00    li(r3, 0x80), // src_block
+inc/text_scroll.h:41     0076  D402    jal15_label(word_block_copy)
+inc/text_scroll.h:41     0078  9ECD  
+inc/text_scroll.h:44     007A  E21D    mov(r0, r4),
+inc/text_scroll.h:45     007C  E01A    add(r0, r0), // dst_ofs
+inc/text_scroll.h:46     007E  ED1D    mov(r3, r2),
+inc/text_scroll.h:47     0080  C983    sri(r3, 1), // word_count
+inc/text_scroll.h:49     0082  2B00    lw(r2, sp, 0), // char & attr
+inc/text_scroll.h:50     0084  D404    jal15_label(word_block_set)
+inc/text_scroll.h:50     0086  9EF7  
+inc/text_scroll.h:53     0088  2300    lw(r0, sp, 0),
+inc/text_scroll.h:54     008A  2702    lw(r1, sp, 2),
+inc/text_scroll.h:55     008C  2B04    lw(r2, sp, 4),
+inc/text_scroll.h:56     008E  2F06    lw(r3, sp, 6),
+inc/text_scroll.h:57     0090  3308    lw(r4, sp, 8),
+inc/text_scroll.h:58     0092  370A    lw(r5, sp, 10),
+inc/text_scroll.h:59     0094  BB8C    last(12),
+inc/text_get_effective_rows.h:11     0096  9B7C    addi(sp, sp, -4),
+inc/text_get_effective_rows.h:12     0098  7302    sw(r4, sp, 2),
+inc/text_get_effective_rows.h:13     009A  6F00    sw(r3, sp, 0),
+inc/text_get_effective_rows.h:15     009C  B044    li16(r4, VGA_BASE_ADDR + VGA_REG_INFO_V_DIM),
+inc/text_get_effective_rows.h:15     009E  B01D  
+inc/text_get_effective_rows.h:16     00A0  EE1F    mrs(r3, r4), // vertical dimension (30 or 60)
+inc/text_get_effective_rows.h:17     00A2  5D9E    cmpi(r3, 30),
+inc/text_get_effective_rows.h:18     00A4  E0C1    je_label(text_get_effective_rows_1)
+inc/text_get_effective_rows.h:19     00A6  A000    li(r0, 0), // return 0 if unexpected vertical dimension
+inc/text_get_effective_rows.h:20     00A8  5DBC    cmpi(r3, 60),
+inc/text_get_effective_rows.h:21     00AA  E249    jne_label(text_get_effective_rows_done)
+inc/text_get_effective_rows.h:24     00AC  9260    addi(r4, r4, VGA_REG_V_LINES - VGA_REG_INFO_V_DIM),
+inc/text_get_effective_rows.h:25     00AE  E21F    mrs(r0, r4), // visible pixel lines
+inc/text_get_effective_rows.h:26     00B0  C807    sri(r0, 3), // visible rows of text, if chars are 8 pixels tall
+inc/text_get_effective_rows.h:27     00B2  5DBC    cmpi(r3, 60),
+inc/text_get_effective_rows.h:28     00B4  E041    je_label(text_get_effective_rows_2)
+inc/text_get_effective_rows.h:29     00B6  C803    sri(r0, 1), // visible rows of text, if chars are 16 pixels tall
+inc/text_get_effective_rows.h:32     00B8  E19C    cmp(r0, r3),
+inc/text_get_effective_rows.h:33     00BA  E040    jlu_label(text_get_effective_rows_done)
+inc/text_get_effective_rows.h:34     00BC  E19D    mov(r0, r3), // actual visible rows of text
+inc/text_get_effective_rows.h:37     00BE  2F00    lw(r3, sp, 0),
+inc/text_get_effective_rows.h:38     00C0  3302    lw(r4, sp, 2),
+inc/text_get_effective_rows.h:39     00C2  BB84    last(4),
+inc/word_block_copy.h:17     00C4  9B6C    addi(sp, sp, -20),
+inc/word_block_copy.h:22     00C6  770A    sw(r5, sp, 10),
+inc/word_block_copy.h:23     00C8  7308    sw(r4, sp, 8), // word_count
+inc/word_block_copy.h:24     00CA  6F06    sw(r3, sp, 6), // src_block
+inc/word_block_copy.h:25     00CC  6B04    sw(r2, sp, 4), // src_ofs
+inc/word_block_copy.h:26     00CE  6702    sw(r1, sp, 2), // dst_block
+inc/word_block_copy.h:27     00D0  6300    sw(r0, sp, 0), // dst_ofs
+inc/word_block_copy.h:29     00D2  F217    or(r4, r4),
+inc/word_block_copy.h:30     00D4  E049    jnz_label(word_block_copy_start)
+inc/word_block_copy.h:31     00D6  BD2D    j_label(word_block_copy_done2)
+inc/word_block_copy.h:47     00D8  B400    li16(r5, 40960),
+inc/word_block_copy.h:47     00DA  B681  
+inc/word_block_copy.h:48     00DC  9300    addi(r4, sp, 0),
+inc/word_block_copy.h:49     00DE  F61C    cmp(r5, r4),
+inc/word_block_copy.h:50     00E0  B00A    li(r4, 5),
+inc/word_block_copy.h:51     00E2  E040    jlu_label(word_block_copy_dst_sel)
+inc/word_block_copy.h:52     00E4  B00E    li(r4, 7),
+inc/word_block_copy.h:54     00E6  7310    sw(r4, sp, 16),
+inc/word_block_copy.h:55     00E8  E21F    mrs(r0, r4),
+inc/word_block_copy.h:56     00EA  6312    sw(r0, sp, 18),
+inc/word_block_copy.h:57     00EC  2302    lw(r0, sp, 2),
+inc/word_block_copy.h:58     00EE  E21E    msr(r4, r0), // sel[5 or 7] = dst_block
+inc/word_block_copy.h:72     00F0  8F80    addi(r3, pc, 0),
+inc/word_block_copy.h:73     00F2  F59C    cmp(r5, r3),
+inc/word_block_copy.h:74     00F4  AC02    li(r3, 1),
+inc/word_block_copy.h:75     00F6  E040    jlu_label(word_block_copy_src_sel)
+inc/word_block_copy.h:76     00F8  AC06    li(r3, 3),
+inc/word_block_copy.h:78     00FA  6F0C    sw(r3, sp, 12),
+inc/word_block_copy.h:79     00FC  E59F    mrs(r1, r3),
+inc/word_block_copy.h:80     00FE  670E    sw(r1, sp, 14),
+inc/word_block_copy.h:81     0100  2706    lw(r1, sp, 6),
+inc/word_block_copy.h:82     0102  E59E    msr(r3, r1), // sel[1 or 3] = src_block
+inc/word_block_copy.h:85     0104  E09C    cmp(r0, r1),
+inc/word_block_copy.h:86     0106  E049    jne_label(word_block_copy_different_blks)
+inc/word_block_copy.h:87     0108  BC41    j_label(word_block_copy_same_blk)
+inc/word_block_copy.h:91     010A  3700    lw(r5, sp, 0), // dst_ofs
+inc/word_block_copy.h:92     010C  CE85    sli(r5, 2),
+inc/word_block_copy.h:93     010E  CA85    sri(r5, 2),
+inc/word_block_copy.h:94     0110  F62E    sac(r5, r4, 14),
+inc/word_block_copy.h:97     0112  3304    lw(r4, sp, 4), // src_ofs
+inc/word_block_copy.h:98     0114  CE05    sli(r4, 2),
+inc/word_block_copy.h:99     0116  CA05    sri(r4, 2),
+inc/word_block_copy.h:100    0118  F1AE    sac(r4, r3, 14),
+inc/word_block_copy.h:102    011A  2F08    lw(r3, sp, 8), // word_count
+inc/word_block_copy.h:104    011C  EA61      lwp(r2, r4),
+inc/word_block_copy.h:105    011E  6A80      sw(r2, r5, 0),
+inc/word_block_copy.h:106    0120  9202      addi(r4, r4, 2),
+inc/word_block_copy.h:107    0122  9682      addi(r5, r5, 2),
+inc/word_block_copy.h:108    0124  8DFF      addi(r3, r3, -1),
+inc/word_block_copy.h:109    0126  FE89      jnz_label(word_block_copy_1)
+inc/word_block_copy.h:111    0128  BC71    j_label(word_block_copy_done)
+inc/word_block_copy.h:115    012A  3700    lw(r5, sp, 0), // dst_ofs
+inc/word_block_copy.h:116    012C  CE85    sli(r5, 2),
+inc/word_block_copy.h:117    012E  CA85    sri(r5, 2),
+inc/word_block_copy.h:118    0130  F62E    sac(r5, r4, 14),
+inc/word_block_copy.h:119    0132  EE1D    mov(r3, r4),
+inc/word_block_copy.h:120    0134  3304    lw(r4, sp, 4), // src_ofs
+inc/word_block_copy.h:121    0136  CE05    sli(r4, 2),
+inc/word_block_copy.h:122    0138  CA05    sri(r4, 2),
+inc/word_block_copy.h:123    013A  F1AE    sac(r4, r3, 14),
+inc/word_block_copy.h:126    013C  F61C    cmp(r5, r4),
+inc/word_block_copy.h:127    013E  E208    jgeu_label(word_block_copy_backwards)
+inc/word_block_copy.h:129    0140  2F08    lw(r3, sp, 8), // word_count
+inc/word_block_copy.h:131    0142  2A00      lw(r2, r4, 0),
+inc/word_block_copy.h:132    0144  6A80      sw(r2, r5, 0),
+inc/word_block_copy.h:133    0146  9202      addi(r4, r4, 2),
+inc/word_block_copy.h:134    0148  9682      addi(r5, r5, 2),
+inc/word_block_copy.h:135    014A  8DFF      addi(r3, r3, -1),
+inc/word_block_copy.h:136    014C  FE89      jnz_label(word_block_copy_2)
+inc/word_block_copy.h:138    014E  BC25    j_label(word_block_copy_done)
+inc/word_block_copy.h:142    0150  2F08    lw(r3, sp, 8), // word_count
+inc/word_block_copy.h:143    0152  F1A1    sac(r4, r3, 1),
+inc/word_block_copy.h:144    0154  F5A1    sac(r5, r3, 1),
+inc/word_block_copy.h:146    0156  927E      addi(r4, r4, -2),
+inc/word_block_copy.h:147    0158  96FE      addi(r5, r5, -2),
+inc/word_block_copy.h:148    015A  2A00      lw(r2, r4, 0),
+inc/word_block_copy.h:149    015C  6A80      sw(r2, r5, 0),
+inc/word_block_copy.h:150    015E  8DFF      addi(r3, r3, -1),
+inc/word_block_copy.h:151    0160  FE89      jnz_label(word_block_copy_3)
+inc/word_block_copy.h:154    0162  2F0C    lw(r3, sp, 12),
+inc/word_block_copy.h:155    0164  270E    lw(r1, sp, 14),
+inc/word_block_copy.h:156    0166  E59E    msr(r3, r1), // sel[1 or 3] = src_old_block
+inc/word_block_copy.h:158    0168  3310    lw(r4, sp, 16),
+inc/word_block_copy.h:159    016A  2312    lw(r0, sp, 18),
+inc/word_block_copy.h:160    016C  E21E    msr(r4, r0), // sel[5 or 7] = dst_old_block
+inc/word_block_copy.h:163    016E  2300    lw(r0, sp, 0),
+inc/word_block_copy.h:164    0170  2702    lw(r1, sp, 2),
+inc/word_block_copy.h:165    0172  2B04    lw(r2, sp, 4),
+inc/word_block_copy.h:166    0174  2F06    lw(r3, sp, 6),
+inc/word_block_copy.h:167    0176  3308    lw(r4, sp, 8),
+inc/word_block_copy.h:168    0178  370A    lw(r5, sp, 10),
+inc/word_block_copy.h:169    017A  BB94    last(20),
+inc/word_block_set.h:14     017C  9B70    addi(sp, sp, -16),
+inc/word_block_set.h:17     017E  770A    sw(r5, sp, 10),
+inc/word_block_set.h:18     0180  7308    sw(r4, sp, 8),
+inc/word_block_set.h:19     0182  6F06    sw(r3, sp, 6), // word_count
+inc/word_block_set.h:20     0184  6B04    sw(r2, sp, 4), // value
+inc/word_block_set.h:21     0186  6702    sw(r1, sp, 2), // dst_block
+inc/word_block_set.h:22     0188  6300    sw(r0, sp, 0), // dst_ofs
+inc/word_block_set.h:24     018A  ED97    or(r3, r3),
+inc/word_block_set.h:25     018C  E641    jz_label(word_block_set_done)
+inc/word_block_set.h:39     018E  B400    li16(r5, 40960),
+inc/word_block_set.h:39     0190  B681  
+inc/word_block_set.h:40     0192  9300    addi(r4, sp, 0),
+inc/word_block_set.h:41     0194  F61C    cmp(r5, r4),
+inc/word_block_set.h:42     0196  B00A    li(r4, 5),
+inc/word_block_set.h:43     0198  E040    jlu_label(word_block_set_dst_sel)
+inc/word_block_set.h:44     019A  B00E    li(r4, 7),
+inc/word_block_set.h:46     019C  730C    sw(r4, sp, 12),
+inc/word_block_set.h:47     019E  E21F    mrs(r0, r4),
+inc/word_block_set.h:48     01A0  630E    sw(r0, sp, 14),
+inc/word_block_set.h:49     01A2  2302    lw(r0, sp, 2),
+inc/word_block_set.h:50     01A4  E21E    msr(r4, r0), // sel[5 or 7] = dst_block
+inc/word_block_set.h:53     01A6  3700    lw(r5, sp, 0), // dst_ofs
+inc/word_block_set.h:54     01A8  CE85    sli(r5, 2),
+inc/word_block_set.h:55     01AA  CA85    sri(r5, 2),
+inc/word_block_set.h:56     01AC  F62E    sac(r5, r4, 14),
+inc/word_block_set.h:58     01AE  2F06    lw(r3, sp, 6), // word_count
+inc/word_block_set.h:59     01B0  2B04    lw(r2, sp, 4), // value
+inc/word_block_set.h:61     01B2  6A80      sw(r2, r5, 0),
+inc/word_block_set.h:62     01B4  9682      addi(r5, r5, 2),
+inc/word_block_set.h:63     01B6  8DFF      addi(r3, r3, -1),
+inc/word_block_set.h:64     01B8  FF09      jnz_label(word_block_set_1)
+inc/word_block_set.h:66     01BA  330C    lw(r4, sp, 12),
+inc/word_block_set.h:67     01BC  230E    lw(r0, sp, 14),
+inc/word_block_set.h:68     01BE  E21E    msr(r4, r0), // sel[5 or 7] = dst_old_block
+inc/word_block_set.h:71     01C0  2300    lw(r0, sp, 0),
+inc/word_block_set.h:72     01C2  2702    lw(r1, sp, 2),
+inc/word_block_set.h:73     01C4  2B04    lw(r2, sp, 4),
+inc/word_block_set.h:74     01C6  2F06    lw(r3, sp, 6),
+inc/word_block_set.h:75     01C8  3308    lw(r4, sp, 8),
+inc/word_block_set.h:76     01CA  370A    lw(r5, sp, 10),
+inc/word_block_set.h:77     01CC  BB90    last(16),
+inc/uart_print_char.h:11     01CE  E7E7    push(r1),
+inc/uart_print_char.h:12     01D0  E3E7    push(r0),
+inc/uart_print_char.h:14     01D2  A402    li16(r1, UART_BASE_ADDR + UART_REG_STATUS), // UART status reg addr, r-o: bit1=tx_ready, bit0=rx_valid
+inc/uart_print_char.h:14     01D4  A415  
+inc/uart_print_char.h:17     01D6  E09F      mrs(r0, r1), // read UART status
+inc/uart_print_char.h:18     01D8  1802      andi(r0, 2), // check tx_ready
+inc/uart_print_char.h:19     01DA  FF41      jz_label(uart_print_char_wait_tx_ready) // loop until can transmit data
+inc/uart_print_char.h:21     01DC  84FF    addi(r1, r1, UART_REG_DATA - UART_REG_STATUS), // UART data reg addr, r/w
+inc/uart_print_char.h:23     01DE  E3E3    pop(r0),
+inc/uart_print_char.h:24     01E0  E09E    msr(r1, r0), // output char to UART
+inc/uart_print_char.h:26     01E2  E7E3    pop(r1),
+inc/uart_print_char.h:27     01E4  9E80    addi(pc, r5, 0),
+inc/uart_print_pstr.h:11     01E6  9B7A    addi(sp, sp, -6),
+inc/uart_print_pstr.h:12     01E8  7704    sw(r5, sp, 4),
+inc/uart_print_pstr.h:13     01EA  6702    sw(r1, sp, 2),
+inc/uart_print_pstr.h:14     01EC  6300    sw(r0, sp, 0),
+inc/uart_print_pstr.h:16     01EE  E41D    mov(r1, r0),
+inc/uart_print_pstr.h:19     01F0  E0E0      lbp(r0, r1),
+inc/uart_print_pstr.h:20     01F2  E017      or(r0, r0),
+inc/uart_print_pstr.h:21     01F4  E101      jz_label(uart_print_pstr_1)
+inc/uart_print_pstr.h:22     01F6  8481      addi(r1, r1, 1),
+inc/uart_print_pstr.h:24     01F8  D400      jal15_label(uart_print_char)
+inc/uart_print_pstr.h:24     01FA  9ED5  
+inc/uart_print_pstr.h:25     01FC  BFE5      j_label(uart_print_pstr_0)
+inc/uart_print_pstr.h:28     01FE  2300    lw(r0, sp, 0),
+inc/uart_print_pstr.h:29     0200  2702    lw(r1, sp, 2),
+inc/uart_print_pstr.h:30     0202  3704    lw(r5, sp, 4),
+inc/uart_print_pstr.h:31     0204  BB86    last(6),
