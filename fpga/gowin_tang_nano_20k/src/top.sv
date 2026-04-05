@@ -116,6 +116,9 @@ module top
   output tmds_clk_p, tmds_clk_n,
   output [2:0] tmds_data_p, tmds_data_n,
 
+  inout ps2_clk__usb_d_plus,
+  inout ps2_data__usb_d_minus,
+
   output sd_clk,
   output sd_cmd,
   input sd_dat0,
@@ -437,6 +440,30 @@ module top
     .vga_r(vga_r),
     .vga_g(vga_g),
     .vga_b(vga_b),
+    .addr(sys_reg_addr),
+    .iodata(data_bus),
+    .oe(sys_reg_oe),
+    .we(sys_reg_we)
+  );
+`endif
+
+`ifdef UNDEFINED
+  assign ps2_clk__usb_d_plus = 'z;
+  assign ps2_data__usb_d_minus = 'z;
+`else
+  Ps2KeyboardAdapter
+  #(
+    .CLK_RATE(`CLK_RATE),
+    .BASE_ADDR(`PS2_KBD_BASE_ADDR),
+    .RX_FIFO_LENGTH(`PS2_KBD_RX_FIFO_LENGTH)
+  ) ips2kbd
+  (
+    .clk(`CLK),
+    .rst(rst),
+
+    .ps2_clk(ps2_clk__usb_d_plus),
+    .ps2_data(ps2_data__usb_d_minus),
+
     .addr(sys_reg_addr),
     .iodata(data_bus),
     .oe(sys_reg_oe),

@@ -24,6 +24,7 @@
         <File path="../../rtl/devices/debouncer.sv" type="file.verilog" enable="1"/>
         <File path="../../rtl/devices/hwregs.vh" type="file.verilog" enable="1"/>
         <File path="../../rtl/devices/leds.sv" type="file.verilog" enable="1"/>
+        <File path="../../rtl/devices/ps2kbd.sv" type="file.verilog" enable="1"/>
         <File path="../../rtl/devices/sdcard.sv" type="file.verilog" enable="1"/>
         <File path="../../rtl/devices/sysinfo.sv" type="file.verilog" enable="1"/>
         <File path="../../rtl/devices/timer.sv" type="file.verilog" enable="1"/>
