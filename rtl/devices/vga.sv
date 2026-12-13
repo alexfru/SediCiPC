@@ -575,6 +575,9 @@ module VgaAdapter
    * addr=BASE_ADDR+32 r/o, bit 15=text=!gfx, bit4...bit0=bits per pixel
    * addr=BASE_ADDR+33 r/o, horizontal dimention in pixels or characters
    * addr=BASE_ADDR+34 r/o, vertical dimention in pixels or characters
+   * addr=BASE_ADDR+35 r/o, pixel to 16-color palette mapping for 1bpp &
+   *                   2bpp modes:
+   *                   {pal idx for pixel=3, ditto =2, ditto =1, ditto =0}
    */
   input [15:0] addr,
   inout [15:0] iodata,
@@ -674,6 +677,15 @@ module VgaAdapter
     /*VGA_MODE_320X240X2BPP_COOL*/'d240,
     /*VGA_MODE_320X240X4BPP     */'d240
   };
+  wire [15:0] info_pix2pal[VGA_MODE_COUNT] = '{
+    /*VGA_MODE_TEXT80X30        */'h0,
+    /*VGA_MODE_TEXT80X60        */'h0,
+    /*VGA_MODE_TEXT40X30        */'h0,
+    /*VGA_MODE_320X240X1BPP     */'h00F0,
+    /*VGA_MODE_320X240X2BPP_WARM*/'hECA0,
+    /*VGA_MODE_320X240X2BPP_COOL*/'hFDB0,
+    /*VGA_MODE_320X240X4BPP     */'h0
+  };
 
   logic [15:0] val;
   always_comb begin
@@ -706,6 +718,7 @@ module VgaAdapter
       `VGA_REG_INFO_MODE: val = info_mode[mode];
       `VGA_REG_INFO_H_DIM: val = info_h_dim[mode];
       `VGA_REG_INFO_V_DIM: val = info_v_dim[mode];
+      `VGA_REG_INFO_PIX2PAL: val = info_pix2pal[mode];
     endcase
   end
 

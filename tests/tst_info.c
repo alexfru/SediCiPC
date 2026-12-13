@@ -67,7 +67,7 @@ label(video_mode_loop)
   li16(r4, VGA_BASE_ADDR + VGA_REG_MODE_CNT),
   mrs(r5, r4),
   cmp(r3, r5),
-  jgeu_label(video_mode_end_loop)
+  jgeu11_label(video_mode_end_loop)
 
   // Set new mode
   addi(r4, r4, VGA_REG_MODE - VGA_REG_MODE_CNT),
@@ -118,6 +118,7 @@ label(mode_is_text)
   pop(r1), // pop info
   or(r1, r1),
   js_label(mode_is_text2)
+  push(r1), // push info, we'll need it again
   larpc15_label(r0, msg_space_x_space)
   jal_label(uart_print_pstr)
   andi(r1, 0x1F),
@@ -129,8 +130,39 @@ label(mode_is_text)
   addi(sp, sp, 8),
   larpc15_label(r0, msg_bpp)
   jal_label(uart_print_pstr)
-label(mode_is_text2)
 
+  // Print pixel to palette mapping for 1BPP and 2BPP modes
+  pop(r1), // pop info
+  andi(r1, 0x1F), // bits per pixel
+  cmpi(r1, 2),
+  jgu_label(pix2pal_end)
+  larpc15_label(r0, msg_space_lparen_pal_idx_space)
+  jal_label(uart_print_pstr)
+  addi(r4, r4, VGA_REG_INFO_PIX2PAL - VGA_REG_INFO_V_DIM),
+  mrs(r5, r4), // pixel to palette mapping
+  li(r4, 1),
+  sl(r4, r1), // number of colors
+  mov(r1, r5),
+label(pix2pal_loop)
+  push(r1),
+  andi(r1, 0xF),
+  addi(sp, sp, -8),
+  mov(r0, sp),
+  li(r2, 0),
+  jal_label(u16toa)
+  jal_label(uart_print_str)
+  addi(sp, sp, 8),
+  larpc15_label(r0, msg_space)
+  jal_label(uart_print_pstr)
+  pop(r1),
+  rli(r1, -4),
+  addi(r4, r4, -1),
+  jnz_label(pix2pal_loop)
+  larpc15_label(r0, msg_rparen)
+  jal_label(uart_print_pstr)
+label(pix2pal_end)
+
+label(mode_is_text2)
   jal_label(uart_print_new_line)
   addi(r3, r3, 1), // new mode += 1
   j_label(video_mode_loop)
@@ -158,11 +190,19 @@ label(msg_text_space)
   const8x8('t','e','x','t',' ','\0','\0','\0'),
 label(msg_gfx_space)
   const8x8('g','r','a','p','h','i','c','s'),
+  // fall through
+label(msg_space)
   const8x2(' ','\0'),
 label(msg_space_x_space)
   const8x4(' ','x',' ','\0'),
 label(msg_bpp)
   const8x4('B','P','P','\0'),
+label(msg_space_lparen_pal_idx_space)
+  const8x8(' ','(',' ','p','a','l',' ','i'),
+  const8x8('n','d','i','c','e','s',':',' '),
+  const16('\0'),
+label(msg_rparen)
+  const8x2(')','\0'),
 
 #include "inc/uart_print_char.h"
 #include "inc/uart_print_space.h"
